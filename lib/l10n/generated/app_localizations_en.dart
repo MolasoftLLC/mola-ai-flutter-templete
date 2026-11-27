@@ -1347,6 +1347,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
+  String analyzeNextMenuBatch(int count) {
+    return 'Analyze next $count';
+  }
+
+  @override
   String sakeCount(int count) {
     return '$count sake entries';
   }

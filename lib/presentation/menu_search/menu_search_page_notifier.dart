@@ -55,6 +55,7 @@ abstract class MenuSearchPageState with _$MenuSearchPageState {
     File? sakeImage,
     String? geminiResponse,
     @Default([]) List<Sake> extractedSakes,
+    @Default(0) int displayedRowCount,
     SakeMenuRecognitionResponse? sakeMenuRecognitionResponse,
     String? errorMessage,
     List<Sake>? sakes,
@@ -76,6 +77,10 @@ abstract class MenuSearchPageState with _$MenuSearchPageState {
     // 店舗名の編集中かどうか
     @Default(false) bool isEditingStoreName,
   }) = _MenuSearchPageState;
+}
+
+extension MenuAnalysisBatch on MenuSearchPageState {
+  int get nextBatchSize => min(15, extractedSakes.length - displayedRowCount);
 }
 
 class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
@@ -361,6 +366,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       unverifiedNames: [],
       isMasterLookupComplete: false,
       extractedSakes: [],
+      displayedRowCount: 0,
       sakeMenuRecognitionResponse: null,
       sakes: <Sake>[],
       sakeLoadingStatus: {},
@@ -446,6 +452,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
         isMasterLookupComplete: false,
         errorMessage: null,
         extractedSakes: [],
+        displayedRowCount: 0,
         sakes: <Sake>[],
         sakeLoadingStatus: {},
         nameMapping: {},
@@ -501,7 +508,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
                       isAdLoading: false,
                       isLoading: false,
                     );
-                    _fetchSakeDetails(state.extractedSakes);
+                    _analyzeFirstBatch();
                   } else {
                     // 解析結果がない場合（エラーなど）
                     state = state.copyWith(
@@ -559,7 +566,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
                   );
                   if (state.extractedSakes.isNotEmpty &&
                       !state.isAnalyzingInBackground) {
-                    await _fetchSakeDetails(state.extractedSakes);
+                    await _analyzeFirstBatch();
                   }
                 }
 
@@ -656,9 +663,15 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
     return true;
   }
 
-  /// 日本酒の詳細情報を取得する
-  Future<void> _fetchSakeDetails(List<Sake> extractedSakes) async {
-    if (extractedSakes.isEmpty || _resolvingDetails) return;
+  Future<void> _analyzeFirstBatch() async {
+    if (!state.isMasterLookupComplete) await analyzeNextBatch();
+  }
+
+  Future<void> analyzeNextBatch() async {
+    if (_resolvingDetails || state.nextBatchSize == 0) return;
+    final start = state.displayedRowCount;
+    final end = start + state.nextBatchSize;
+    final extractedSakes = state.extractedSakes.sublist(start, end);
     final usageFlow = _usageFlow;
     AppAnalytics.instance.event(
       'menu',
@@ -667,20 +680,17 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       flowId: usageFlow,
     );
     _resolvingDetails = true;
-    final generation = ++_detailsGeneration;
+    final generation = _detailsGeneration;
     bool isCurrent() => mounted && generation == _detailsGeneration;
     state = state.copyWith(
       isGettingDetails: true,
-      isMasterLookupComplete: false,
+      errorMessage: null,
       sakeLoadingStatus: {
+        ...state.sakeLoadingStatus,
         for (final sake in extractedSakes)
           if (sake.name?.isNotEmpty == true)
             menuRowKey(sake.name, sake.type): true,
       },
-      resolutionCandidates: const {},
-      matchPercents: const {},
-      tasteProfiles: const {},
-      unverifiedNames: const [],
     );
     try {
       // DB-only pass: one slow external lookup cannot hold back known products.
@@ -720,7 +730,14 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       }
       // Stable partition once after DB lookup; later enrichment never moves rows.
       state = state.copyWith(
-        extractedSakes: [...ready, ...known, ...unresolved],
+        extractedSakes: [
+          ...state.extractedSakes.take(start),
+          ...ready,
+          ...known,
+          ...unresolved,
+          ...state.extractedSakes.skip(end),
+        ],
+        displayedRowCount: end,
         isMasterLookupComplete: true,
       );
       await addCurrentAnalysisToHistory(analysisStatus: 'details_pending');
@@ -783,6 +800,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
           isGettingDetails: false,
           isMasterLookupComplete: true,
           sakeLoadingStatus: {
+            ...state.sakeLoadingStatus,
             for (final sake in extractedSakes)
               if (sake.name?.isNotEmpty == true)
                 menuRowKey(sake.name, sake.type): false,
@@ -1076,7 +1094,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       await addCurrentAnalysisToHistory(analysisStatus: 'details_pending');
       if (!isCurrent()) return;
       // 詳細情報を取得
-      await _fetchSakeDetails(extractedSakes);
+      await _analyzeFirstBatch();
     } catch (e) {
       if (!isCurrent()) return;
       if (_usageFlow == usageFlow) _usageExtractionDone = true;
@@ -1175,7 +1193,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
           isLoading: false,
           isAnalyzingInBackground: false,
         );
-        await _fetchSakeDetails(extractedSakes);
+        await _analyzeFirstBatch();
       }
     } catch (e) {
       if (!isCurrent()) return;

@@ -21,6 +21,7 @@ import 'menu_search_page_notifier.dart';
 import 'menu_photo_flow_page.dart';
 import 'widgets/menu_capture_entry.dart';
 import 'widgets/menu_photo_style.dart';
+import 'widgets/menu_action_button.dart';
 import 'widgets/menu_sake_detail_rows.dart';
 import 'widgets/menu_result_place_field.dart';
 
@@ -142,6 +143,15 @@ class _MenuSearchPageState extends State<MenuSearchPage> {
     );
     final extractedSakes = context.select(
       (MenuSearchPageState state) => state.extractedSakes,
+    );
+    final displayedRowCount = context.select(
+      (MenuSearchPageState state) => state.displayedRowCount,
+    );
+    final nextBatchSize = context.select(
+      (MenuSearchPageState state) => state.nextBatchSize,
+    );
+    final isGettingDetails = context.select(
+      (MenuSearchPageState state) => state.isGettingDetails,
     );
     context.select((MenuSearchPageState state) => state.sakes);
     final myFavoriteList = context.select(
@@ -291,9 +301,7 @@ class _MenuSearchPageState extends State<MenuSearchPage> {
                           ListView.builder(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
-                            itemCount: isMasterLookupComplete
-                                ? extractedSakes.length
-                                : 0,
+                            itemCount: displayedRowCount,
                             itemBuilder: (context, index) {
                               final sake = extractedSakes[index];
                               final rowKey = menuRowKey(sake.name, sake.type);
@@ -563,6 +571,20 @@ class _MenuSearchPageState extends State<MenuSearchPage> {
                               );
                             },
                           ),
+                          if (isMasterLookupComplete && nextBatchSize > 0)
+                            Center(
+                              child: OutlinedButton(
+                                style: MenuActionButton.style(true),
+                                onPressed: isGettingDetails
+                                    ? null
+                                    : notifier.analyzeNextBatch,
+                                child: Text(
+                                  context.l10n.analyzeNextMenuBatch(
+                                    nextBatchSize,
+                                  ),
+                                ),
+                              ),
+                            ),
                         ],
                       ),
                     ),

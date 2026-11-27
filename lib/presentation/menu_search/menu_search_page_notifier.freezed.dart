@@ -27,6 +27,7 @@ mixin _$MenuSearchPageState {
   File? get sakeImage => throw _privateConstructorUsedError;
   String? get geminiResponse => throw _privateConstructorUsedError;
   List<Sake> get extractedSakes => throw _privateConstructorUsedError;
+  int get displayedRowCount => throw _privateConstructorUsedError;
   SakeMenuRecognitionResponse? get sakeMenuRecognitionResponse =>
       throw _privateConstructorUsedError;
   String? get errorMessage => throw _privateConstructorUsedError;
@@ -74,6 +75,7 @@ abstract class $MenuSearchPageStateCopyWith<$Res> {
       File? sakeImage,
       String? geminiResponse,
       List<Sake> extractedSakes,
+      int displayedRowCount,
       SakeMenuRecognitionResponse? sakeMenuRecognitionResponse,
       String? errorMessage,
       List<Sake>? sakes,
@@ -116,6 +118,7 @@ class _$MenuSearchPageStateCopyWithImpl<$Res, $Val extends MenuSearchPageState>
     Object? sakeImage = freezed,
     Object? geminiResponse = freezed,
     Object? extractedSakes = null,
+    Object? displayedRowCount = null,
     Object? sakeMenuRecognitionResponse = freezed,
     Object? errorMessage = freezed,
     Object? sakes = freezed,
@@ -176,6 +179,10 @@ class _$MenuSearchPageStateCopyWithImpl<$Res, $Val extends MenuSearchPageState>
           ? _value.extractedSakes
           : extractedSakes // ignore: cast_nullable_to_non_nullable
               as List<Sake>,
+      displayedRowCount: null == displayedRowCount
+          ? _value.displayedRowCount
+          : displayedRowCount // ignore: cast_nullable_to_non_nullable
+              as int,
       sakeMenuRecognitionResponse: freezed == sakeMenuRecognitionResponse
           ? _value.sakeMenuRecognitionResponse
           : sakeMenuRecognitionResponse // ignore: cast_nullable_to_non_nullable
@@ -269,6 +276,7 @@ abstract class _$$MenuSearchPageStateImplCopyWith<$Res>
       File? sakeImage,
       String? geminiResponse,
       List<Sake> extractedSakes,
+      int displayedRowCount,
       SakeMenuRecognitionResponse? sakeMenuRecognitionResponse,
       String? errorMessage,
       List<Sake>? sakes,
@@ -310,6 +318,7 @@ class __$$MenuSearchPageStateImplCopyWithImpl<$Res>
     Object? sakeImage = freezed,
     Object? geminiResponse = freezed,
     Object? extractedSakes = null,
+    Object? displayedRowCount = null,
     Object? sakeMenuRecognitionResponse = freezed,
     Object? errorMessage = freezed,
     Object? sakes = freezed,
@@ -370,6 +379,10 @@ class __$$MenuSearchPageStateImplCopyWithImpl<$Res>
           ? _value._extractedSakes
           : extractedSakes // ignore: cast_nullable_to_non_nullable
               as List<Sake>,
+      displayedRowCount: null == displayedRowCount
+          ? _value.displayedRowCount
+          : displayedRowCount // ignore: cast_nullable_to_non_nullable
+              as int,
       sakeMenuRecognitionResponse: freezed == sakeMenuRecognitionResponse
           ? _value.sakeMenuRecognitionResponse
           : sakeMenuRecognitionResponse // ignore: cast_nullable_to_non_nullable
@@ -445,6 +458,7 @@ class _$MenuSearchPageStateImpl implements _MenuSearchPageState {
       this.sakeImage,
       this.geminiResponse,
       final List<Sake> extractedSakes = const [],
+      this.displayedRowCount = 0,
       this.sakeMenuRecognitionResponse,
       this.errorMessage,
       final List<Sake>? sakes,
@@ -505,6 +519,9 @@ class _$MenuSearchPageStateImpl implements _MenuSearchPageState {
     return EqualUnmodifiableListView(_extractedSakes);
   }
 
+  @override
+  @JsonKey()
+  final int displayedRowCount;
   @override
   final SakeMenuRecognitionResponse? sakeMenuRecognitionResponse;
   @override
@@ -606,7 +623,7 @@ class _$MenuSearchPageStateImpl implements _MenuSearchPageState {
 
   @override
   String toString() {
-    return 'MenuSearchPageState(isLoading: $isLoading, isExtractingInfo: $isExtractingInfo, isGettingDetails: $isGettingDetails, isMasterLookupComplete: $isMasterLookupComplete, isAdLoading: $isAdLoading, isAnalyzingInBackground: $isAnalyzingInBackground, sakeName: $sakeName, hint: $hint, sakeImage: $sakeImage, geminiResponse: $geminiResponse, extractedSakes: $extractedSakes, sakeMenuRecognitionResponse: $sakeMenuRecognitionResponse, errorMessage: $errorMessage, sakes: $sakes, sakeLoadingStatus: $sakeLoadingStatus, nameMapping: $nameMapping, resolutionCandidates: $resolutionCandidates, matchPercents: $matchPercents, tasteProfiles: $tasteProfiles, unverifiedNames: $unverifiedNames, preferences: $preferences, hasScrolledToResults: $hasScrolledToResults, menuAnalysisHistory: $menuAnalysisHistory, selectedHistoryItemId: $selectedHistoryItemId, isEditingStoreName: $isEditingStoreName)';
+    return 'MenuSearchPageState(isLoading: $isLoading, isExtractingInfo: $isExtractingInfo, isGettingDetails: $isGettingDetails, isMasterLookupComplete: $isMasterLookupComplete, isAdLoading: $isAdLoading, isAnalyzingInBackground: $isAnalyzingInBackground, sakeName: $sakeName, hint: $hint, sakeImage: $sakeImage, geminiResponse: $geminiResponse, extractedSakes: $extractedSakes, displayedRowCount: $displayedRowCount, sakeMenuRecognitionResponse: $sakeMenuRecognitionResponse, errorMessage: $errorMessage, sakes: $sakes, sakeLoadingStatus: $sakeLoadingStatus, nameMapping: $nameMapping, resolutionCandidates: $resolutionCandidates, matchPercents: $matchPercents, tasteProfiles: $tasteProfiles, unverifiedNames: $unverifiedNames, preferences: $preferences, hasScrolledToResults: $hasScrolledToResults, menuAnalysisHistory: $menuAnalysisHistory, selectedHistoryItemId: $selectedHistoryItemId, isEditingStoreName: $isEditingStoreName)';
   }
 
   @override
@@ -636,6 +653,8 @@ class _$MenuSearchPageStateImpl implements _MenuSearchPageState {
                 other.geminiResponse == geminiResponse) &&
             const DeepCollectionEquality()
                 .equals(other._extractedSakes, _extractedSakes) &&
+            (identical(other.displayedRowCount, displayedRowCount) ||
+                other.displayedRowCount == displayedRowCount) &&
             (identical(other.sakeMenuRecognitionResponse,
                     sakeMenuRecognitionResponse) ||
                 other.sakeMenuRecognitionResponse ==
@@ -681,6 +700,7 @@ class _$MenuSearchPageStateImpl implements _MenuSearchPageState {
         sakeImage,
         geminiResponse,
         const DeepCollectionEquality().hash(_extractedSakes),
+        displayedRowCount,
         sakeMenuRecognitionResponse,
         errorMessage,
         const DeepCollectionEquality().hash(_sakes),
@@ -718,6 +738,7 @@ abstract class _MenuSearchPageState implements MenuSearchPageState {
       final File? sakeImage,
       final String? geminiResponse,
       final List<Sake> extractedSakes,
+      final int displayedRowCount,
       final SakeMenuRecognitionResponse? sakeMenuRecognitionResponse,
       final String? errorMessage,
       final List<Sake>? sakes,
@@ -755,6 +776,8 @@ abstract class _MenuSearchPageState implements MenuSearchPageState {
   String? get geminiResponse;
   @override
   List<Sake> get extractedSakes;
+  @override
+  int get displayedRowCount;
   @override
   SakeMenuRecognitionResponse? get sakeMenuRecognitionResponse;
   @override

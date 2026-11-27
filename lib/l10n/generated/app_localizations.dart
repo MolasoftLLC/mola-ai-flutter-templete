@@ -2552,6 +2552,12 @@ abstract class AppLocalizations {
   /// **'削除'**
   String get delete;
 
+  /// No description provided for @analyzeNextMenuBatch.
+  ///
+  /// In ja, this message translates to:
+  /// **'次の{count}件を解析'**
+  String analyzeNextMenuBatch(int count);
+
   /// No description provided for @sakeCount.
   ///
   /// In ja, this message translates to:

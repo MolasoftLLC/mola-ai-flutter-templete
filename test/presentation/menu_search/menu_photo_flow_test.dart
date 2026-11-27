@@ -874,6 +874,54 @@ void main() {
     notifier.dispose();
   });
 
+  testWidgets('34行は15行ずつ任意で照合し、失敗した続きだけ再試行できる', (tester) async {
+    final (notifier, repo, history) = await setupNotifier(tester);
+    MenuSearchPageState? state;
+    notifier.addListener((s) => state = s);
+    final rows = List.generate(34, (i) => Sake(name: '銘柄${i + 1}'));
+    var finished = false;
+    unawaited(
+      notifier.extractAndFetchSakeInfo(photo).then((_) => finished = true),
+    );
+    await settleUntil(tester, () => repo.requests.isNotEmpty);
+    repo.requests.single.complete(rows);
+    await settleUntil(tester, () => finished);
+    expect(repo.masterBatches.single, rows.take(15).toList());
+    expect(repo.detailRows, rows.take(15).toList());
+    expect(state!.displayedRowCount, 15);
+    expect(state!.nextBatchSize, 15);
+    expect(history.items.single.sakes.length, 34);
+    notifier.selectMenuCandidate(
+      menuRowKey(rows.first.name, null),
+      const MenuSakeCandidate(sake: Sake(sakeId: 42, name: '手動で選んだ酒')),
+      enrich: false,
+    );
+
+    repo.failNextMaster = true;
+    await notifier.analyzeNextBatch();
+    expect(state!.displayedRowCount, 15);
+    expect(state!.errorMessage, isNotNull);
+    await Future.wait([
+      notifier.analyzeNextBatch(),
+      notifier.analyzeNextBatch(),
+    ]);
+    expect(repo.masterBatches.length, 3);
+    expect(repo.masterBatches[1], rows.sublist(15, 30));
+    expect(repo.masterBatches[2], rows.sublist(15, 30));
+    expect(state!.nextBatchSize, 4);
+    expect(repo.detailRows, rows.take(30).toList());
+    await notifier.analyzeNextBatch();
+    await notifier.analyzeNextBatch();
+    expect(repo.masterBatches.length, 4);
+    expect(repo.masterBatches.last, rows.sublist(30));
+    expect(repo.detailRows, rows);
+    expect(state!.displayedRowCount, 34);
+    expect(state!.nextBatchSize, 0);
+    expect(history.items.single.sakes.first.sakeId, 42);
+    expect(repo.requests.length, 1);
+    notifier.dispose();
+  });
+
   testWidgets('中止後に届く解析結果を捨て、次の解析だけ保存する', (tester) async {
     final (notifier, repo, history) = await setupNotifier(tester);
     MenuSearchPageState? state;
@@ -958,6 +1006,9 @@ class _Preferences implements MyPageNotifier {
 
 class _Repository implements SakeMenuRecognitionRepository {
   final requests = <Completer<List<Sake>?>>[];
+  final masterBatches = <List<Sake>>[];
+  final detailRows = <Sake>[];
+  bool failNextMaster = false;
   final progressCallbacks = <void Function(MenuReadingProgress)>[];
   @override
   void cancelMenuExtraction() {}
@@ -985,7 +1036,19 @@ class _Repository implements SakeMenuRecognitionRepository {
     bool masterOnly = false,
     bool includeDescription = false,
     int? selectedSakeId,
-  }) async => [];
+  }) async {
+    if (masterOnly) {
+      masterBatches.add(sakes.toList());
+      if (failNextMaster) {
+        failNextMaster = false;
+        throw const SocketException('offline');
+      }
+    } else {
+      detailRows.addAll(sakes);
+    }
+    return [];
+  }
+
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

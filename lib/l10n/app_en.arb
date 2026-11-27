@@ -425,6 +425,8 @@
   "deleteConfirmation": "Confirm deletion",
   "deleteMenuHistoryConfirmation": "Delete this menu scan from history?",
   "delete": "Delete",
+  "analyzeNextMenuBatch": "Analyze next {count}",
+  "@analyzeNextMenuBatch": {"placeholders": {"count": {"type": "int"}}},
   "sakeCount": "{count} sake entries",
   "@sakeCount": {"placeholders": {"count": {"type": "int"}}},
   "enterStoreName": "Enter restaurant name",

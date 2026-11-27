@@ -1298,6 +1298,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get delete => '削除';
 
   @override
+  String analyzeNextMenuBatch(int count) {
+    return '次の$count件を解析';
+  }
+
+  @override
   String sakeCount(int count) {
     return '$count件の日本酒';
   }
