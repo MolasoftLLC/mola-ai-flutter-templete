@@ -1347,6 +1347,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
+  String menuPrintedName(String name) {
+    return 'On the menu: $name';
+  }
+
+  @override
   String analyzeNextMenuBatch(int count) {
     return 'Analyze next $count';
   }

@@ -711,11 +711,9 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
                   item.inputType == source.type,
             )
             .firstOrNull;
-        final hasTaste =
-            resolution != null &&
-            resolution.candidates.isNotEmpty &&
-            resolution.candidates.first.tasteProfile != null;
-        final isKnown = resolution != null && resolution.candidates.isNotEmpty;
+        final suggestion = resolution?.suggestedCandidate;
+        final hasTaste = suggestion?.tasteProfile != null;
+        final isKnown = suggestion != null;
         if (hasTaste) {
           ready.add(source);
         } else if (isKnown) {
@@ -822,7 +820,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
     required bool loading,
   }) {
     final name = menuRowKey(resolution.inputName, resolution.inputType);
-    if (resolution.canDiscover) {
+    if (resolution.canDiscover && resolution.suggestedCandidate == null) {
       discoverableRows.add(name);
     } else {
       discoverableRows.remove(name);
@@ -834,9 +832,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
     if (resolution.status == MenuSakeResolutionStatus.multiple) {
       choices[name] = resolution.candidates;
     }
-    final selected = resolution.candidates.isNotEmpty
-        ? resolution.candidates.first
-        : null;
+    final selected = resolution.suggestedCandidate;
     // Keep alternatives visible after a choice or its profile enrichment.
     if (selected != null && choices[name] != null) {
       choices[name] = choices[name]!
@@ -850,7 +846,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
     final unverified = {...state.unverifiedNames}..remove(name);
     if (selected == null && resolution.fallback != null) unverified.add(name);
     final sake = selected?.sake ?? resolution.fallback;
-    final profile = selected?.tasteProfile ?? resolution.fallbackTasteProfile;
+    final profile = resolution.suggestedTasteProfile;
     final mapped = {...state.nameMapping};
     final profiles = {...state.tasteProfiles}..remove(name);
     final scores = {...state.matchPercents}..remove(name);
@@ -945,16 +941,19 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
     }
   }
 
-  Future<void> confirmMenuDiscovery(Sake source) async {
+  Future<Sake?> confirmMenuDiscovery(Sake source) async {
     final key = menuRowKey(source.name, source.type);
-    if (!_confirmingDiscoveries.add(key)) return;
+    if (!_confirmingDiscoveries.add(key)) return null;
     final generation = _detailsGeneration;
     try {
       final prepared = await sakeMenuRecognitionRepository.prepareMenuDiscovery(
         source,
       );
-      if (!mounted || !context.mounted || generation != _detailsGeneration)
-        return;
+      if (!mounted ||
+          !context.mounted ||
+          generation != _detailsGeneration ||
+          _selectedMenuNames.contains(key))
+        return null;
       final candidate = Map<String, dynamic>.from(prepared['candidate'] as Map);
       final repository = context.read<SakeScanRepository>();
       final confirmed = await (repository as LensDiscoveryRepository)
@@ -962,13 +961,12 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
             prepared['scanSessionId'] as String,
             prepared['candidateKey'] as String,
           );
-      if (!mounted || generation != _detailsGeneration) return;
+      if (!mounted ||
+          generation != _detailsGeneration ||
+          _selectedMenuNames.contains(key))
+        return null;
       final sake = Sake.fromJson(candidate).copyWith(sakeId: confirmed.sakeId);
-      selectMenuCandidate(
-        key,
-        MenuSakeCandidate(sake: sake, tasteProfile: state.tasteProfiles[key]),
-        enrich: false,
-      );
+      selectMenuCandidate(key, MenuSakeCandidate(sake: sake), enrich: false);
       if (repository is LensDetailAnalysisRepository) {
         try {
           await (repository as LensDetailAnalysisRepository)
@@ -977,14 +975,50 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
           logger.warning('メニュー新発見の詳細補完開始に失敗しました: $e');
         }
       }
+      await refreshMenuProduct(key, confirmed.sakeId, generation);
+      if (!mounted ||
+          generation != _detailsGeneration ||
+          rowDetails[key]?.sakeId != confirmed.sakeId)
+        return null;
+      return rowDetails[key];
     } catch (error) {
       if (mounted && context.mounted && generation == _detailsGeneration) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text('追加できませんでした。$error')));
       }
+      return null;
     } finally {
       _confirmingDiscoveries.remove(key);
+    }
+  }
+
+  Future<void> refreshMenuProduct(
+    String key,
+    int id, [
+    int? expectedGeneration,
+  ]) async {
+    final generation = expectedGeneration ?? _detailsGeneration;
+    bool isCurrent() =>
+        mounted &&
+        generation == _detailsGeneration &&
+        rowDetails[key]?.sakeId == id;
+    if (!isCurrent()) return;
+    try {
+      final overview = await context.read<SakeScanRepository>().fetchOverview(
+        id,
+      );
+      if (!isCurrent() || overview.sake.sakeId != id) return;
+      selectMenuCandidate(
+        key,
+        MenuSakeCandidate(
+          sake: overview.sake,
+          tasteProfile: overview.master.tasteProfile,
+        ),
+        enrich: false,
+      );
+    } catch (error) {
+      logger.warning('メニュー商品の詳細を更新できませんでした: $error');
     }
   }
 

@@ -425,6 +425,8 @@
   "deleteConfirmation": "削除の確認",
   "deleteMenuHistoryConfirmation": "この解析履歴を削除してもよろしいですか？",
   "delete": "削除",
+  "menuPrintedName": "メニュー表記：{name}",
+  "@menuPrintedName": {"placeholders": {"name": {"type": "String"}}},
   "analyzeNextMenuBatch": "次の{count}件を解析",
   "@analyzeNextMenuBatch": {"placeholders": {"count": {"type": "int"}}},
   "sakeCount": "{count}件の日本酒",

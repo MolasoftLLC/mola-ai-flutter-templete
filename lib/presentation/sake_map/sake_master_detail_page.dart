@@ -17,6 +17,7 @@ import '../../common/access_url.dart';
 import '../../common/logger.dart';
 import '../../common/sake/master.dart' as sake_master;
 import '../../common/sake/taste_match.dart';
+import '../../common/sake/menu_taste_summary.dart';
 import '../common/widgets/sake_taste_widgets.dart';
 import '../common/dialogs/ai_data_consent_dialog.dart';
 import '../../common/utils/custom_image_picker.dart';
@@ -1120,7 +1121,11 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
     final profile = _headerOverview?.master.tasteProfile;
     final isProfileEnrichmentPending =
         _headerOverview?.masterEnrichmentPending == true && profile == null;
-    final preference = Provider.of<MyPageState?>(context)?.tasteProfile;
+    final myPage = Provider.of<MyPageState?>(context);
+    final preference = menuTastePreference(
+      profile: myPage?.tasteProfile,
+      preferences: myPage?.preferences,
+    );
     final matchPercent = profile == null || preference == null
         ? null
         : calculateSakeTastePreferenceMatchPercent(
@@ -1740,7 +1745,11 @@ class _Details extends StatelessWidget {
     final personalRecord = _findSavedSake(savedSakeNotifier, detailSake);
     final master = overview?.master ?? const SakeMasterDetails();
     final profile = master.tasteProfile;
-    final preference = Provider.of<MyPageState?>(context)?.tasteProfile;
+    final myPage = Provider.of<MyPageState?>(context);
+    final preference = menuTastePreference(
+      profile: myPage?.tasteProfile,
+      preferences: myPage?.preferences,
+    );
     final isLoggedIn = Provider.of<AuthState?>(context)?.user != null;
     final category =
         master.category ??

@@ -105,6 +105,7 @@ void main() {
     await tester.tap(find.text('天吹 雄町 火入れ'));
     await tester.pumpAndSettle();
     expect(selected.sake.sakeId, 2);
+    expect(find.text('メニュー表記：天吹 雄町'), findsOneWidget);
     expect(find.textContaining('58'), findsWidgets);
     expect(find.text('天吹 雄町 生'), findsOneWidget);
     expect(find.text('天吹 雄町 火入れ'), findsNWidgets(2));

@@ -352,6 +352,34 @@ class _MenuSearchPageState extends State<MenuSearchPage> {
                                             : sake.type),
                               );
 
+                              Future<void> openProduct(Sake product) async {
+                                final id = product.sakeId!;
+                                final historyId =
+                                    notifier.currentAnalysisHistoryId;
+                                await Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => SakeMasterDetailPage(
+                                      venueSake: VenueSake(
+                                        sakeId: id,
+                                        name: product.name ?? sake.name ?? '',
+                                        brewery: product.brewery,
+                                        type: product.type,
+                                        recordCount: 0,
+                                        primaryImageUrl:
+                                            product.primaryImageUrl,
+                                        thumbnailImageUrl:
+                                            product.thumbnailImageUrl,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                                if (context.mounted &&
+                                    notifier.currentAnalysisHistoryId ==
+                                        historyId) {
+                                  await notifier.refreshMenuProduct(rowKey, id);
+                                }
+                              }
+
                               return SakeResultTile(
                                 key: ValueKey('${sake.name}\u0000${sake.type}'),
                                 dark: true,
@@ -359,33 +387,11 @@ class _MenuSearchPageState extends State<MenuSearchPage> {
                                 onDiscover:
                                     notifier.discoverableRows.contains(rowKey)
                                     ? () async {
-                                        await notifier.confirmMenuDiscovery(
-                                          sake,
-                                        );
+                                        final product = await notifier
+                                            .confirmMenuDiscovery(sake);
                                         if (!context.mounted) return;
-                                        final discovered =
-                                            notifier.rowDetails[rowKey];
-                                        if ((discovered?.sakeId ?? 0) <= 0)
-                                          return;
-                                        Navigator.of(context).push(
-                                          MaterialPageRoute<void>(
-                                            builder: (_) =>
-                                                SakeMasterDetailPage(
-                                                  venueSake: VenueSake(
-                                                    sakeId: discovered!.sakeId,
-                                                    name:
-                                                        discovered.name ??
-                                                        sake.name ??
-                                                        '',
-                                                    brewery: discovered.brewery,
-                                                    type: discovered.type,
-                                                    recordCount: 0,
-                                                    primaryImageUrl: discovered
-                                                        .primaryImageUrl,
-                                                  ),
-                                                ),
-                                          ),
-                                        );
+                                        if ((product?.sakeId ?? 0) > 0)
+                                          await openProduct(product!);
                                       }
                                     : null,
                                 onSearchByName: () async {
@@ -440,26 +446,7 @@ class _MenuSearchPageState extends State<MenuSearchPage> {
                                 onCandidateSelected: (candidate) => notifier
                                     .selectMenuCandidate(rowKey, candidate),
                                 onOpenDetails: (detailedSake?.sakeId ?? 0) > 0
-                                    ? () => Navigator.of(context).push(
-                                        MaterialPageRoute<void>(
-                                          builder: (_) => SakeMasterDetailPage(
-                                            venueSake: VenueSake(
-                                              sakeId: detailedSake!.sakeId,
-                                              name:
-                                                  detailedSake.name ??
-                                                  sake.name ??
-                                                  '名称不明',
-                                              brewery: detailedSake.brewery,
-                                              type: detailedSake.type,
-                                              recordCount: 0,
-                                              primaryImageUrl:
-                                                  detailedSake.primaryImageUrl,
-                                              thumbnailImageUrl: detailedSake
-                                                  .thumbnailImageUrl,
-                                            ),
-                                          ),
-                                        ),
-                                      )
+                                    ? () => openProduct(detailedSake!)
                                     : null,
                                 onToggleFavorite: () async {
                                   if (detailedSake == null) return;

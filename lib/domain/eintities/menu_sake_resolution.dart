@@ -71,6 +71,14 @@ class MenuSakeResolution {
     );
   }
 
+  MenuSakeCandidate? get suggestedCandidate =>
+      candidates.firstOrNull ?? alternatives.firstOrNull;
+
+  SakeTasteProfileDetails? get suggestedTasteProfile {
+    final candidate = suggestedCandidate;
+    return candidate == null ? fallbackTasteProfile : candidate.tasteProfile;
+  }
+
   final String inputName;
   final String? inputType;
   final bool canDiscover;

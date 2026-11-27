@@ -21,6 +21,7 @@ void main() {
     });
     expect(result.candidates, isEmpty);
     expect(result.fallback?.name, '阿櫻 特別純米');
+    expect(result.suggestedCandidate?.sake.sakeId, 7921);
     expect(result.alternatives.single.sake.sakeId, 7921);
   });
 
@@ -40,6 +41,30 @@ void main() {
       '天吹 雄町 生',
       '天吹 雄町 火入れ',
     ]);
+  });
+
+  test('同銘柄の候補にプロフィールがなければ、別の推定値を流用しない', () {
+    final result = MenuSakeResolution.fromJson({
+      'inputName': '銘柄',
+      'status': 'unresolved',
+      'alternatives': [
+        {'sakeId': 18, 'name': '銘柄 純米'},
+      ],
+      'fallback': {
+        'name': '銘柄 生酒',
+        'tasteProfile': {
+          'fruity': .2,
+          'sweetness': .3,
+          'acidity': .4,
+          'umami': .5,
+          'kire': .6,
+          'dryness': .7,
+        },
+      },
+    });
+    expect(result.suggestedCandidate?.sake.sakeId, 18);
+    expect(result.fallbackTasteProfile, isNotNull);
+    expect(result.suggestedTasteProfile, isNull);
   });
 
   test('メニューと詳細画面で使う共通6軸計算は同一プロフィールなら100%', () {

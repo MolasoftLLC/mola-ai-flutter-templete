@@ -2552,6 +2552,12 @@ abstract class AppLocalizations {
   /// **'削除'**
   String get delete;
 
+  /// No description provided for @menuPrintedName.
+  ///
+  /// In ja, this message translates to:
+  /// **'メニュー表記：{name}'**
+  String menuPrintedName(String name);
+
   /// No description provided for @analyzeNextMenuBatch.
   ///
   /// In ja, this message translates to:

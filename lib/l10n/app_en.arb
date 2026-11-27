@@ -425,6 +425,8 @@
   "deleteConfirmation": "Confirm deletion",
   "deleteMenuHistoryConfirmation": "Delete this menu scan from history?",
   "delete": "Delete",
+  "menuPrintedName": "On the menu: {name}",
+  "@menuPrintedName": {"placeholders": {"name": {"type": "String"}}},
   "analyzeNextMenuBatch": "Analyze next {count}",
   "@analyzeNextMenuBatch": {"placeholders": {"count": {"type": "int"}}},
   "sakeCount": "{count} sake entries",

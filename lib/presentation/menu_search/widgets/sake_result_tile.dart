@@ -291,6 +291,22 @@ class _SakeResultTileState extends State<SakeResultTile> {
                         ),
                       ],
                     ),
+                    if (widget.hasDetails &&
+                        widget.sake.name?.isNotEmpty == true &&
+                        (widget.candidates.isNotEmpty ||
+                            widget.sake.name != widget.detailedSake?.name ||
+                            widget.sake.type != widget.detailedSake?.type))
+                      Text(
+                        context.l10n.menuPrintedName(
+                          [
+                            widget.sake.name!,
+                            if (widget.sake.type?.isNotEmpty == true &&
+                                widget.sake.type != widget.detailedSake?.type)
+                              widget.sake.type!,
+                          ].join(' '),
+                        ),
+                        style: TextStyle(fontSize: 13, color: _muted),
+                      ),
                     if (profile != null) ...[
                       const SizedBox(height: 8),
                       SingleChildScrollView(
@@ -347,7 +363,10 @@ class _SakeResultTileState extends State<SakeResultTile> {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       child: Text(
-                        widget.sake.type ?? context.l10n.unknownType,
+                        (widget.hasDetails
+                                ? widget.detailedSake?.type
+                                : widget.sake.type) ??
+                            context.l10n.unknownType,
                         style: TextStyle(fontSize: 14, color: _muted),
                       ),
                     ),
