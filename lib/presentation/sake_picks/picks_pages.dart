@@ -32,33 +32,49 @@ void openPickProduct(BuildContext context, SakePick pick) {
 }
 
 class PickPhoto extends StatelessWidget {
-  const PickPhoto(this.pick, {super.key, this.width = 56, this.height = 68});
+  const PickPhoto(
+    this.pick, {
+    super.key,
+    this.width = 56,
+    this.height = 68,
+    this.featured = false,
+  });
   final SakePick pick;
   final double width, height;
+  final bool featured;
   @override
   Widget build(BuildContext context) {
-    final path = preferredSakeImagePath(
-      thumbnailImageUrl: pick.sake.thumbnailImageUrl,
-      primaryImageUrl: pick.sake.primaryImageUrl,
-    );
+    final urls =
+        (featured
+                ? [pick.sake.primaryImageUrl, pick.sake.thumbnailImageUrl]
+                : [pick.sake.thumbnailImageUrl, pick.sake.primaryImageUrl])
+            .nonNulls
+            .map((url) => url.trim())
+            .where((url) => url.isNotEmpty && !isSakePlaceholderImagePath(url))
+            .toSet()
+            .toList();
     final fallback = Image.asset(
       'assets/images/sake_placeholder.png',
       fit: BoxFit.contain,
       excludeFromSemantics: true,
     );
+    Widget loadPhoto(int index) {
+      if (index == urls.length) return fallback;
+      return Image.network(
+        urls[index],
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => loadPhoto(index + 1),
+      );
+    }
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(10),
       child: Container(
         width: width,
         height: height,
         color: const Color(0xFFF2F3F5),
-        child: path == null || isSakePlaceholderImagePath(path)
-            ? fallback
-            : Image.network(
-                path,
-                fit: BoxFit.contain,
-                errorBuilder: (_, _, _) => fallback,
-              ),
+        child: loadPhoto(0),
       ),
     );
   }
@@ -200,6 +216,7 @@ class _UserCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final picks = list.slots.nonNulls.toList();
     final pick = picks.first;
+    final anchors = list.slots.take(3).nonNulls.toList();
     return Material(
       color: Colors.white,
       shape: RoundedRectangleBorder(
@@ -242,41 +259,80 @@ class _UserCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              Row(
-                children: [
-                  PickPhoto(pick, width: 62, height: 82),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          list.slots.take(3).nonNulls.isEmpty
-                              ? '推し4本から'
-                              : '不動の3本から',
-                          style: Theme.of(context).textTheme.labelSmall,
+              if (anchors.isNotEmpty) ...[
+                Text(
+                  '不動の3本',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelMedium?.copyWith(color: picksNavy),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final anchor in anchors) ...[
+                      if (anchor != anchors.first) const SizedBox(width: 6),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            PickPhoto(
+                              anchor,
+                              width: double.infinity,
+                              height: 126,
+                              featured: true,
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              anchor.sake.name,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: picksNavy,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                         ),
-                        Text(
-                          pick.sake.name,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 17,
-                            color: picksNavy,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        if (pick.note.isNotEmpty)
+                      ),
+                    ],
+                  ],
+                ),
+              ] else
+                Row(
+                  children: [
+                    PickPhoto(pick, width: 62, height: 82),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            pick.note,
+                            '推し4本から',
+                            style: Theme.of(context).textTheme.labelSmall,
+                          ),
+                          Text(
+                            pick.sake.name,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 17,
+                              color: picksNavy,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                      ],
+                          if (pick.note.isNotEmpty)
+                            Text(
+                              pick.note,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
             ],
           ),
         ),
@@ -353,24 +409,101 @@ class _PickProfilePageState extends State<PickProfilePage> {
                 ),
               ],
             ),
-            for (final start in [0, 3])
-              if (list.slots
-                  .skip(start)
-                  .take(start == 0 ? 3 : 4)
-                  .nonNulls
-                  .isNotEmpty) ...[
-                PicksHeading(start == 0 ? '不動の3本' : '推し4本'),
-                for (final pick
-                    in list.slots.skip(start).take(start == 0 ? 3 : 4).nonNulls)
-                  PickRow(
-                    pick: pick,
-                    onTap: () => openPickProduct(context, pick),
-                  ),
-              ],
+            if (list.slots.take(3).nonNulls.isNotEmpty) ...[
+              const PicksHeading('不動の3本'),
+              _FeaturedPicks(list.slots.take(3).nonNulls.toList()),
+            ],
+            if (list.slots.skip(3).nonNulls.isNotEmpty) ...[
+              const PicksHeading('推し4本'),
+              for (final pick in list.slots.skip(3).nonNulls)
+                PickRow(
+                  pick: pick,
+                  onTap: () => openPickProduct(context, pick),
+                ),
+            ],
           ],
         );
       },
     ),
+  );
+}
+
+class _FeaturedPicks extends StatelessWidget {
+  const _FeaturedPicks(this.picks);
+  final List<SakePick> picks;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      const gap = 12.0;
+      final available = constraints.maxWidth;
+      final width = picks.length == 1
+          ? available
+          : available >= picks.length * 210 + (picks.length - 1) * gap
+          ? (available - (picks.length - 1) * gap) / picks.length
+          : (available * .64).clamp(0.0, 280.0);
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final pick in picks) ...[
+              if (pick != picks.first) const SizedBox(width: gap),
+              SizedBox(
+                width: width,
+                child: Material(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => openPickProduct(context, pick),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        PickPhoto(
+                          pick,
+                          width: width,
+                          height: width.clamp(180.0, 245.0),
+                          featured: true,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                pick.sake.name,
+                                style: const TextStyle(
+                                  color: picksNavy,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              if (pick.sake.brewery?.isNotEmpty == true)
+                                Text(
+                                  pick.sake.brewery!,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.labelMedium,
+                                ),
+                              if (pick.note.isNotEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 6),
+                                  child: Text(pick.note),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
+    },
   );
 }
 

@@ -101,11 +101,17 @@ void main() {
   });
 
   testWidgets('ホームともっとみるから公開プロフィールの2グループを読める', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
     final collection = {
       'id': 7,
       'username': 'さくら',
       'picks': [
         pick(0, 21, '黒龍', '食事の始めに'),
+        pick(1, 23, '七田', '燗で飲みたい'),
+        pick(2, 24, '仙禽', '夏の定番'),
         pick(3, 22, '庭のうぐいす', 'ゆっくり飲みたい一本'),
       ],
     };
@@ -147,12 +153,21 @@ void main() {
     );
     await t.pumpAndSettle();
     expect(find.text('黒龍'), findsOneWidget);
+    expect(find.text('仙禽').hitTestable(), findsOneWidget);
     await t.tap(find.text('もっとみる'));
     await t.pumpAndSettle();
     await t.tap(find.text('さくら'));
     await t.pumpAndSettle();
     expect(find.text('さくらさんの推し'), findsOneWidget);
     expect(find.text('不動の3本'), findsOneWidget);
+    final gallery = find.ancestor(
+      of: find.text('仙禽'),
+      matching: find.byType(SingleChildScrollView),
+    );
+    await t.drag(gallery, const Offset(-600, 0));
+    await t.pumpAndSettle();
+    expect(find.text('仙禽').hitTestable(), findsOneWidget);
+    expect(find.text('夏の定番').hitTestable(), findsOneWidget);
     expect(find.text('推し4本'), findsOneWidget);
     expect(find.text('ゆっくり飲みたい一本'), findsOneWidget);
     expect(paths, ['/api/sake-picks', '/api/sake-picks', '/api/sake-picks/7']);
