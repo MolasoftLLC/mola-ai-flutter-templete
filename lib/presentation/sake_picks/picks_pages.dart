@@ -196,7 +196,7 @@ class _FeedState extends State<_Feed> {
                       padding: const EdgeInsets.only(right: 12),
                       child: SizedBox(
                         width: (c.maxWidth - 58).clamp(220.0, 410.0),
-                        child: _UserCard(list),
+                        child: _UserCard(list, homePreview: true),
                       ),
                     ),
                 ],
@@ -210,13 +210,15 @@ class _FeedState extends State<_Feed> {
 }
 
 class _UserCard extends StatelessWidget {
-  const _UserCard(this.list);
+  const _UserCard(this.list, {this.homePreview = false});
+  final bool homePreview;
   final SakePickList list;
   @override
   Widget build(BuildContext context) {
     final picks = list.slots.nonNulls.toList();
     final pick = picks.first;
     final anchors = list.slots.take(3).nonNulls.toList();
+    final photos = anchors.isEmpty ? [pick] : anchors;
     return Material(
       color: Colors.white,
       shape: RoundedRectangleBorder(
@@ -259,9 +261,9 @@ class _UserCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              if (anchors.isNotEmpty) ...[
+              if (homePreview || anchors.isNotEmpty) ...[
                 Text(
-                  '不動の3本',
+                  anchors.isEmpty ? '推し4本から' : '不動の3本',
                   style: Theme.of(
                     context,
                   ).textTheme.labelMedium?.copyWith(color: picksNavy),
@@ -270,8 +272,8 @@ class _UserCard extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final anchor in anchors) ...[
-                      if (anchor != anchors.first) const SizedBox(width: 6),
+                    for (final anchor in photos) ...[
+                      if (anchor != photos.first) const SizedBox(width: 6),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -282,23 +284,29 @@ class _UserCard extends StatelessWidget {
                               height: 126,
                               featured: true,
                             ),
-                            const SizedBox(height: 5),
-                            Text(
-                              anchor.sake.name,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: picksNavy,
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
+                            if (!homePreview) ...[
+                              const SizedBox(height: 5),
+                              Text(
+                                anchor.sake.name,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: picksNavy,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
-                            ),
+                            ],
                           ],
                         ),
                       ),
                     ],
                   ],
                 ),
+                if (homePreview) ...[
+                  const SizedBox(height: 8),
+                  _HomePickNames(picks),
+                ],
               ] else
                 Row(
                   children: [
@@ -337,6 +345,42 @@ class _UserCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _HomePickNames extends StatelessWidget {
+  const _HomePickNames(this.picks);
+  final List<SakePick> picks;
+
+  String _names(int limit) {
+    final names = picks.take(limit).map((pick) => pick.sake.name).join('、');
+    return picks.length > limit ? '$names ほか' : names;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.bodySmall?.copyWith(
+      color: const Color(0xFF536579),
+      fontSize: 12,
+      height: 1.45,
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        var names = _names(4);
+        if (picks.length >= 4) {
+          final measure = TextPainter(
+            text: TextSpan(text: names, style: style),
+            maxLines: 2,
+            textDirection: Directionality.of(context),
+            textScaler: MediaQuery.textScalerOf(context),
+            locale: Localizations.maybeLocaleOf(context),
+          )..layout(maxWidth: constraints.maxWidth);
+          if (measure.didExceedMaxLines) names = _names(3);
+          measure.dispose();
+        }
+        return Text(names, style: style);
+      },
     );
   }
 }

@@ -113,6 +113,7 @@ void main() {
         pick(1, 23, '七田', '燗で飲みたい'),
         pick(2, 24, '仙禽', '夏の定番'),
         pick(3, 22, '庭のうぐいす', 'ゆっくり飲みたい一本'),
+        pick(4, 25, '山本', ''),
       ],
     };
     final paths = <String>[];
@@ -130,7 +131,14 @@ void main() {
                   detail
                       ? collection
                       : {
-                          'lists': [collection],
+                          'lists': [
+                            collection,
+                            {
+                              'id': 8,
+                              'username': 'はる',
+                              'picks': [pick(3, 26, '春鹿', '公開コメント')],
+                            },
+                          ],
                           'nextCursor': null,
                         },
                 ),
@@ -152,8 +160,9 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    expect(find.text('黒龍'), findsOneWidget);
-    expect(find.text('仙禽').hitTestable(), findsOneWidget);
+    expect(find.text('黒龍、七田、仙禽、庭のうぐいす ほか').hitTestable(), findsOneWidget);
+    expect(find.text('春鹿'), findsOneWidget);
+    expect(find.text('公開コメント'), findsNothing);
     await t.tap(find.text('もっとみる'));
     await t.pumpAndSettle();
     await t.tap(find.text('さくら'));
