@@ -32,10 +32,12 @@ class HomeSectionTitle extends StatelessWidget {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    // The picks artwork has transparent margins. These tightly
+                    // cropped headings need the same visible inset and ink height.
+                    padding: const EdgeInsets.fromLTRB(15, 9, 0, 9),
                     child: Image.asset(
                       japaneseTitleAsset!,
-                      height: 33,
+                      height: 27,
                       fit: BoxFit.contain,
                       alignment: Alignment.centerLeft,
                       excludeFromSemantics: true,
