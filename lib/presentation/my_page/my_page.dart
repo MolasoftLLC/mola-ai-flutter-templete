@@ -30,6 +30,8 @@ import '../../domain/repository/sake_scan_repository.dart';
 import '../../domain/eintities/sake_label_scan.dart';
 import '../sake_map/sake_master_detail_page.dart';
 import '../sake_picks/picks_editor.dart';
+import '../../domain/repository/sake_picks_repository.dart';
+import 'widgets/my_picks_preview.dart';
 import 'account_settings_page.dart';
 import 'my_records_page.dart';
 import 'widgets/blocked_users_dialog.dart';
@@ -282,6 +284,8 @@ class _MyPageState extends State<MyPage> {
     }
 
     Future<void> handleRefresh() async {
+      if (isLoggedIn && !authUser.isAnonymous)
+        context.read<SakePicksRepository>().refresh();
       await Future.wait([
         notifier.refreshPreferencesFromServer(),
         notifier.fetchUserProfile(),
@@ -444,6 +448,20 @@ class _MyPageState extends State<MyPage> {
                                 });
                           },
                         ),
+                      ),
+                      MyPicksPreview(
+                        ownerUid: isLoggedIn && !authUser.isAnonymous
+                            ? authUser.uid
+                            : null,
+                        onTap: isLoggedIn && !authUser.isAnonymous
+                            ? () => Navigator.push(
+                                context,
+                                MaterialPageRoute<void>(
+                                  builder: (_) =>
+                                      PicksEditor(ownerUid: authUser.uid),
+                                ),
+                              )
+                            : openLogin,
                       ),
                       // 保存したお酒セクション
                       Container(
@@ -708,35 +726,6 @@ class _MyPageState extends State<MyPage> {
                         ),
                         const SizedBox(height: 16),
                       ],
-                      Card(
-                        color: Colors.white,
-                        elevation: 0,
-                        child: ListTile(
-                          leading: const Icon(
-                            Icons.bookmarks_outlined,
-                            color: Color(0xFF173A60),
-                          ),
-                          title: const Text(
-                            'わたしの推し7本',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF173A60),
-                            ),
-                          ),
-                          subtitle: const Text('不動の3本・推し4本'),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: isLoggedIn && !authUser.isAnonymous
-                              ? () => Navigator.push(
-                                  context,
-                                  MaterialPageRoute<void>(
-                                    builder: (_) =>
-                                        PicksEditor(ownerUid: authUser.uid),
-                                  ),
-                                )
-                              : openLogin,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
                       _MyTimelineEntryTile(
                         isLoggedIn: isLoggedIn,
                         onLoginRequested: openLogin,

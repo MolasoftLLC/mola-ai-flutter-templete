@@ -1,0 +1,142 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../../domain/repository/sake_picks_repository.dart';
+import '../../sake_picks/picks_pages.dart';
+
+class MyPicksPreview extends StatefulWidget {
+  MyPicksPreview({required String? ownerUid, required this.onTap})
+    : signedIn = ownerUid != null,
+      super(key: ValueKey(ownerUid));
+
+  final bool signedIn;
+  final VoidCallback onTap;
+
+  @override
+  State<MyPicksPreview> createState() => _MyPicksPreviewState();
+}
+
+class _MyPicksPreviewState extends State<MyPicksPreview> {
+  Future<SakePickList>? _picks;
+  int? _version;
+  SakePicksRepository? _repository;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!widget.signedIn) return;
+    final repository = context.watch<SakePicksRepository>();
+    if (_repository != repository || _version != repository.version) {
+      _repository = repository;
+      _version = repository.version;
+      _picks = repository.mine();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    child: Material(
+      color: Colors.white.withValues(alpha: .1),
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: widget.onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Row(
+                children: [
+                  Icon(Icons.bookmarks_outlined, color: Colors.amber, size: 24),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'わたしの推し7本',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, color: Colors.white70, size: 22),
+                ],
+              ),
+              const SizedBox(height: 12),
+              FutureBuilder<SakePickList>(
+                future: _picks,
+                builder: (context, snapshot) {
+                  final slots = snapshot.data?.slots;
+                  final loading =
+                      snapshot.connectionState == ConnectionState.waiting;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          for (var i = 0; i < 7; i++) ...[
+                            if (i > 0) SizedBox(width: i == 3 ? 8 : 4),
+                            Expanded(
+                              child: AspectRatio(
+                                aspectRatio: 0.78,
+                                child: slots?[i] != null
+                                    ? Semantics(
+                                        label: slots![i]!.sake.name,
+                                        child: PickPhoto(
+                                          slots[i]!,
+                                          width: double.infinity,
+                                          height: double.infinity,
+                                        ),
+                                      )
+                                    : DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          color: Colors.white.withValues(
+                                            alpha: .055,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                          border: Border.all(
+                                            color: Colors.white12,
+                                          ),
+                                        ),
+                                        child: loading || snapshot.hasError
+                                            ? null
+                                            : const ExcludeSemantics(
+                                                child: Icon(
+                                                  Icons.add,
+                                                  size: 15,
+                                                  color: Colors.white38,
+                                                ),
+                                              ),
+                                      ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      if (snapshot.hasError)
+                        TextButton.icon(
+                          onPressed: () => setState(() {
+                            _picks = _repository!.mine();
+                          }),
+                          icon: const Icon(Icons.refresh, size: 16),
+                          label: const Text('写真を読み込み直す'),
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.white70,
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:mola_gemini_flutter_template/presentation/my_page/widgets/my_picks_preview.dart';
 import 'package:mola_gemini_flutter_template/domain/notifier/my_page/my_page_notifier.dart';
 import 'package:mola_gemini_flutter_template/domain/eintities/preferences/taste_preference_profile.dart';
 import 'package:mola_gemini_flutter_template/domain/repository/sake_scan_repository.dart';
@@ -98,6 +99,76 @@ void main() {
     expect(result.count, 2);
     expect(result.profile.toJson().values, everyElement(.5));
     expect(tasteFromPicks([2, 4], {4: zero}), isNull);
+  });
+
+  testWidgets('マイページで7枠を同じ行に表示し、変更とログアウトを反映する', (t) async {
+    t.view.physicalSize = const Size(320, 640);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    var count = 7;
+    var requests = 0;
+    var taps = 0;
+    var fail = false;
+    final repo = SakePicksRepository(
+      ApiClient.create(
+        ChopperClient(
+          baseUrl: Uri.parse('https://test.invalid/api'),
+          converter: const JsonConverter(),
+          client: MockClient((req) async {
+            expect(req.url.path, '/api/sake-picks/me');
+            requests++;
+            if (fail) return http.Response('', 503);
+            return http.Response.bytes(
+              utf8.encode(
+                jsonEncode({
+                  'username': 'さくら',
+                  'picks': [
+                    for (var i = 0; i < count; i++) pick(i, i + 1, '推し$i', ''),
+                  ],
+                }),
+              ),
+              200,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        ),
+      ),
+    );
+    Widget view(String? uid) => ChangeNotifierProvider.value(
+      value: repo,
+      child: MaterialApp(
+        home: Scaffold(
+          body: MyPicksPreview(ownerUid: uid, onTap: () => taps++),
+        ),
+      ),
+    );
+    await t.pumpWidget(view('me'));
+    await t.pumpAndSettle();
+    final photos = find.byType(PickPhoto);
+    expect(photos, findsNWidgets(7));
+    expect(t.getTopLeft(photos.first).dy, t.getTopLeft(photos.last).dy);
+    expect(t.getBottomRight(photos.last).dx, lessThanOrEqualTo(304));
+    await t.tap(photos.last);
+    expect(taps, 1);
+    count = 2;
+    repo.refresh();
+    await t.pumpAndSettle();
+    expect(photos, findsNWidgets(2));
+    expect(find.byIcon(Icons.add), findsNWidgets(5));
+    await t.pumpWidget(view(null));
+    await t.pumpAndSettle();
+    expect(photos, findsNothing);
+    expect(find.byIcon(Icons.add), findsNWidgets(7));
+    expect(requests, 2);
+    fail = true;
+    await t.pumpWidget(view('other'));
+    await t.pumpAndSettle();
+    expect(find.text('写真を読み込み直す'), findsOneWidget);
+    fail = false;
+    await t.tap(find.text('写真を読み込み直す'));
+    await t.pumpAndSettle();
+    expect(photos, findsNWidgets(2));
   });
 
   testWidgets('ホームともっとみるから公開プロフィールの2グループを読める', (t) async {
