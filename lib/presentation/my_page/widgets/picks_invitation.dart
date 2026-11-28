@@ -75,7 +75,7 @@ class _InvitationDialog extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           const Text(
-            '保存酒から「不動の3本」と「推し4本」を選んで公開できます。まずは1本から。',
+            'あなたの好きな日本酒top7をみんなに教えてあげよう！',
             style: TextStyle(color: Colors.white, fontSize: 15, height: 1.6),
           ),
           const SizedBox(height: 20),
