@@ -463,7 +463,7 @@ class _PickProfilePageState extends State<PickProfilePage> {
       builder: (context, s) => Scaffold(
         backgroundColor: picksIndigo,
         appBar: PrimaryAppBar(
-          title: '公開プロフィール',
+          title: 'みんなの推し',
           actions: [
             if (s.connectionState == ConnectionState.done &&
                 s.data?.isOwner == true &&
