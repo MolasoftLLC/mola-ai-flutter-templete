@@ -6,6 +6,7 @@ import '../../domain/repository/place_map_repository.dart';
 import '../../domain/repository/sake_picks_repository.dart';
 import '../../domain/repository/sake_scan_repository.dart';
 import '../common/widgets/primary_app_bar.dart';
+import '../common/widgets/taste_analysis_button.dart';
 import 'picks_sake_picker.dart';
 import '../my_page/widgets/taste_profile_edit_dialog.dart';
 import 'picks_pages.dart';
@@ -455,17 +456,11 @@ class _PicksEditorState extends State<PicksEditor> {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          disabledForegroundColor: Colors.white54,
-                          side: const BorderSide(color: Color(0xFF566884)),
-                        ),
+                      TasteAnalysisButton(
+                        label: '推しから好みを解析',
                         onPressed: dirty || busy || slots.nonNulls.isEmpty
                             ? null
                             : analyze,
-                        icon: const Icon(Icons.tune),
-                        label: const Text('推しから好みを解析'),
                       ),
                       const SizedBox(height: 10),
                     ],

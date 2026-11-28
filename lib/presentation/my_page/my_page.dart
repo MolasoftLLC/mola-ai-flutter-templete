@@ -1,3 +1,4 @@
+import '../common/widgets/taste_analysis_button.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:io';
 import 'dart:math' as math;
@@ -903,10 +904,10 @@ class _MyPageState extends State<MyPage> {
                             ),
                             const SizedBox(height: 12),
                             // お酒診断ボタン
-                            Container(
-                              width: double.infinity,
-                              margin: const EdgeInsets.symmetric(vertical: 8),
-                              child: ElevatedButton.icon(
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: TasteAnalysisButton(
+                                label: context.l10n.favoriteDiagnosis,
                                 onPressed: isLoading || isSavingPreferences
                                     ? null
                                     : () async {
@@ -958,22 +959,6 @@ class _MyPageState extends State<MyPage> {
                                           );
                                         }
                                       },
-                                icon: const Icon(Icons.psychology),
-                                label: Text(
-                                  context.l10n.favoriteDiagnosis,
-                                  style: TextStyle(fontWeight: FontWeight.w700),
-                                ),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.amber.shade700,
-                                  foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 24,
-                                    vertical: 12,
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                ),
                               ),
                             ),
 
