@@ -2,7 +2,7 @@ import 'package:chopper/chopper.dart' as chopper;
 import 'package:flutter/foundation.dart';
 import '../../infrastructure/api_client/api_client.dart';
 import '../eintities/preferences/taste_preference_profile.dart';
-import '../eintities/sake_label_scan.dart';
+import 'dart:convert';
 import 'place_map_repository.dart';
 
 class SakePick {
@@ -50,6 +50,30 @@ class SakePickList {
   final List<SakePick?> slots;
 }
 
+class PickTasteAnalysis {
+  const PickTasteAnalysis(this.token, this.profile, this.preference);
+  final String token;
+  final TastePreferenceProfile profile;
+  final String preference;
+
+  factory PickTasteAnalysis.fromJson(Map<String, dynamic> json) {
+    final raw = json['profile'];
+    final profile = raw is Map<String, dynamic>
+        ? TastePreferenceProfile.tryFromJson(raw)
+        : null;
+    final text = json['preference'];
+    final token = json['token'];
+    if (profile == null ||
+        text is! String ||
+        text.trim().isEmpty ||
+        token is! String ||
+        token.isEmpty) {
+      throw const PicksException('解析結果を読み込めませんでした。もう一度お試しください。');
+    }
+    return PickTasteAnalysis(token, profile, text.trim());
+  }
+}
+
 class PicksException implements Exception {
   const PicksException(this.message);
   final String message;
@@ -67,6 +91,7 @@ class SakePicksRepository extends ChangeNotifier {
     int? before,
     bool similar = false,
     bool includeRelated = false,
+    Duration timeout = const Duration(seconds: 25),
   }) async {
     final client = api.client;
     final res = await client
@@ -83,9 +108,16 @@ class SakePicksRepository extends ChangeNotifier {
             },
           ),
         )
-        .timeout(const Duration(seconds: 25));
+        .timeout(timeout);
     if (!res.isSuccessful || res.body == null) {
-      final error = res.error;
+      Object? error = res.error;
+      if (error is String) {
+        try {
+          error = jsonDecode(error);
+        } on FormatException {
+          /* Non-JSON error page. */
+        }
+      }
       throw PicksException(
         error is Map && error['error'] is String
             ? error['error']
@@ -136,37 +168,32 @@ class SakePicksRepository extends ChangeNotifier {
     return SakePickList.fromJson(json);
   }
 
+  Future<PickTasteAnalysis> analyze(String uid, int revision) async =>
+      PickTasteAnalysis.fromJson(
+        await _request(
+          'POST',
+          '/me/analysis',
+          timeout: const Duration(seconds: 65),
+          body: {'ownerUid': uid, 'revision': revision},
+        ),
+      );
+
+  Future<void> registerAnalysis(
+    String uid,
+    int revision,
+    PickTasteAnalysis result,
+  ) async {
+    await _request(
+      'PUT',
+      '/me/analysis',
+      body: {'ownerUid': uid, 'revision': revision, 'token': result.token},
+    );
+    refresh();
+  }
+
   int version = 0;
   void refresh() {
     version++;
     notifyListeners();
   }
-}
-
-({TastePreferenceProfile profile, int count})? tasteFromPicks(
-  Iterable<int> ids,
-  Map<int, SakeTasteProfileDetails> profiles,
-) {
-  final rows = <TastePreferenceProfile>[];
-  for (final id in ids.toSet()) {
-    final p = profiles[id];
-    if (p == null) continue;
-    final row = TastePreferenceProfile.tryFromJson({
-      'fruity': p.fruity,
-      'sweetness': p.sweetness,
-      'acidity': p.acidity,
-      'umami': p.umami,
-      'kire': p.kire,
-      'spiciness': p.dryness,
-    });
-    if (row != null && row.toJson().values.any((v) => v > 0)) rows.add(row);
-  }
-  if (rows.isEmpty) return null;
-  final axes = {
-    for (final key in rows.first.toJson().keys)
-      key:
-          rows.fold<double>(0, (v, r) => v + (r.toJson()[key] as double)) /
-          rows.length,
-  };
-  return (profile: TastePreferenceProfile.fromJson(axes), count: rows.length);
 }

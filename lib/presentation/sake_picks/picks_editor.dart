@@ -4,11 +4,11 @@ import '../../domain/notifier/auth/auth_notifier.dart';
 import '../../domain/notifier/my_page/my_page_notifier.dart';
 import '../../domain/repository/place_map_repository.dart';
 import '../../domain/repository/sake_picks_repository.dart';
-import '../../domain/repository/sake_scan_repository.dart';
+
 import '../common/widgets/primary_app_bar.dart';
 import '../common/widgets/taste_analysis_button.dart';
 import 'picks_sake_picker.dart';
-import '../my_page/widgets/taste_profile_edit_dialog.dart';
+import 'pick_taste_analysis_dialog.dart';
 import 'picks_pages.dart';
 
 class PicksEditor extends StatefulWidget {
@@ -154,36 +154,30 @@ class _PicksEditorState extends State<PicksEditor> {
 
   Future<void> analyze() async {
     if (!sameOwner || busy || dirty) return;
-    final ids = slots.nonNulls
-        .where((p) => p.available)
-        .map((p) => p.sake.sakeId!)
-        .toList();
+    final repo = context.read<SakePicksRepository>();
+    final notifier = context.read<MyPageNotifier>();
+    final uid = widget.ownerUid;
+    final version = revision;
     setState(() => busy = true);
     try {
-      final profiles = await context
-          .read<SakeScanRepository>()
-          .fetchTasteProfiles(ids);
-      if (!mounted || !sameOwner) return;
-      final result = tasteFromPicks(ids, profiles);
-      if (result == null) {
-        message('選んだお酒の味わいデータがまだありません。');
-        return;
-      }
       final saved = await showDialog<bool>(
         context: context,
-        builder: (_) => TasteProfileEditDialog(
-          title: '推しから見たあなたの好み',
-          explanation:
-              '選んだ${slots.nonNulls.length}本のうち、味わいデータがある${result.count}本の平均です。保存すると好みマッチ度に反映されます。',
-          profile: result.profile,
-          onSave: (p) async =>
-              sameOwner &&
-              await context.read<MyPageNotifier>().saveTasteProfile(p),
+        barrierDismissible: false,
+        builder: (_) => PickTasteAnalysisDialog(
+          ownerUid: uid,
+          analyze: () => repo.analyze(uid, version),
+          register: (result) async {
+            if (!sameOwner) throw const PicksException('ログイン状態が変わりました。');
+            await repo.registerAnalysis(uid, version, result);
+            await notifier.applyRegisteredPickAnalysis(
+              uid,
+              result.profile,
+              result.preference,
+            );
+          },
         ),
       );
-      if (sameOwner && saved == true) message('好み判定に登録しました。');
-    } catch (_) {
-      if (mounted) message('味わいを読み込めませんでした。もう一度お試しください。');
+      if (sameOwner && saved == true) message('好みに登録しました。');
     } finally {
       if (mounted) setState(() => busy = false);
     }

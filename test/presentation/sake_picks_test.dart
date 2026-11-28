@@ -7,7 +7,6 @@ import 'package:mola_gemini_flutter_template/presentation/sake_picks/picks_sake_
 import 'package:mola_gemini_flutter_template/presentation/my_page/widgets/my_picks_preview.dart';
 import 'package:mola_gemini_flutter_template/domain/notifier/my_page/my_page_notifier.dart';
 import 'package:mola_gemini_flutter_template/domain/eintities/preferences/taste_preference_profile.dart';
-import 'package:mola_gemini_flutter_template/domain/repository/sake_scan_repository.dart';
 import 'package:mola_gemini_flutter_template/l10n/generated/app_localizations.dart';
 import 'package:chopper/chopper.dart';
 import 'package:firebase_auth/firebase_auth.dart' show User;
@@ -16,7 +15,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
-import 'package:mola_gemini_flutter_template/domain/eintities/sake_label_scan.dart';
 import 'package:mola_gemini_flutter_template/domain/notifier/auth/auth_notifier.dart';
 import 'package:mola_gemini_flutter_template/domain/repository/place_map_repository.dart';
 import 'package:mola_gemini_flutter_template/domain/repository/sake_picks_repository.dart';
@@ -24,31 +22,18 @@ import 'package:mola_gemini_flutter_template/infrastructure/api_client/api_clien
 import 'package:mola_gemini_flutter_template/presentation/sake_picks/picks_editor.dart';
 import 'package:mola_gemini_flutter_template/presentation/sake_picks/picks_pages.dart';
 
-class _TasteData extends Fake implements SakeScanRepository {
-  @override
-  Future<Map<int, SakeTasteProfileDetails>> fetchTasteProfiles(
-    List<int> ids,
-  ) async {
-    expect(ids, [22, 21]);
-    return {
-      21: const SakeTasteProfileDetails(
-        fruity: 1,
-        sweetness: .4,
-        acidity: .5,
-        umami: .5,
-        kire: .5,
-        dryness: .3,
-      ),
-    };
-  }
-}
-
 class _Preferences extends Fake implements MyPageNotifier {
   TastePreferenceProfile? result;
+  String? description;
   @override
-  Future<bool> saveTasteProfile(TastePreferenceProfile profile) async {
+  Future<void> applyRegisteredPickAnalysis(
+    String uid,
+    TastePreferenceProfile profile,
+    String text,
+  ) async {
+    expect(uid, 'me');
     result = profile;
-    return true;
+    description = text;
   }
 }
 
@@ -74,40 +59,6 @@ Map<String, dynamic> pick(int slot, int id, String name, String note) => {
   'available': true,
 };
 void main() {
-  test('好みは登録された商品の有効な六軸のみを一度ずつ集計する', () {
-    const a = SakeTasteProfileDetails(
-      fruity: 1,
-      sweetness: 0,
-      acidity: .4,
-      umami: .6,
-      kire: .2,
-      dryness: .8,
-    );
-    const b = SakeTasteProfileDetails(
-      fruity: 0,
-      sweetness: 1,
-      acidity: .6,
-      umami: .4,
-      kire: .8,
-      dryness: .2,
-    );
-    const zero = SakeTasteProfileDetails(
-      fruity: 0,
-      sweetness: 0,
-      acidity: 0,
-      umami: 0,
-      kire: 0,
-      dryness: 0,
-    );
-    final result = tasteFromPicks(
-      [1, 1, 2, 3, 4],
-      {1: a, 2: b, 4: zero, 5: a},
-    )!;
-    expect(result.count, 2);
-    expect(result.profile.toJson().values, everyElement(.5));
-    expect(tasteFromPicks([2, 4], {4: zero}), isNull);
-  });
-
   testWidgets('マイページで7枠を同じ行に表示し、変更とログアウトを反映する', (t) async {
     t.view.physicalSize = const Size(320, 640);
     t.view.devicePixelRatio = 1;
@@ -498,6 +449,20 @@ void main() {
     addTearDown(t.view.resetPhysicalSize);
     addTearDown(t.view.resetDevicePixelRatio);
     final preferences = _Preferences();
+    var registrations = 0;
+    const summary = 'すっきりした後口と、やさしい甘みが好みのようです。';
+    final result = {
+      'token': 'preview-token',
+      'preference': summary,
+      'profile': {
+        'fruity': .56,
+        'sweetness': .43,
+        'acidity': .52,
+        'umami': .48,
+        'kire': .6,
+        'spiciness': .32,
+      },
+    };
     final initial = pick(0, 21, '黒龍', '食事の始めに');
     var values = <Map<String, dynamic>>[initial];
     var revision = 1;
@@ -507,6 +472,22 @@ void main() {
           baseUrl: Uri.parse('https://test.invalid/api'),
           converter: const JsonConverter(),
           client: MockClient((req) async {
+            if (req.url.path.endsWith('/me/analysis')) {
+              final body = jsonDecode(req.body);
+              expect(body['revision'], revision);
+              expect(body['ownerUid'], 'me');
+              if (req.method == 'PUT') {
+                registrations++;
+                expect(body['token'], result['token']);
+              } else {
+                expect(req.method, 'POST');
+              }
+              return http.Response.bytes(
+                utf8.encode(jsonEncode(result)),
+                200,
+                headers: {'content-type': 'application/json'},
+              );
+            }
             if (req.method == 'PUT') {
               final body = jsonDecode(req.body);
               expect(body['revision'], revision);
@@ -555,7 +536,7 @@ void main() {
             ),
           ),
           Provider<PlaceMapRepository>.value(value: _Place()),
-          Provider<SakeScanRepository>.value(value: _TasteData()),
+
           Provider<MyPageNotifier>.value(value: preferences),
         ],
         child: const MaterialApp(
@@ -632,11 +613,22 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('推しから好みを解析'));
     await t.pumpAndSettle();
-    expect(find.textContaining('2本のうち、味わいデータがある1本'), findsOneWidget);
-    expect(preferences.result, isNull);
-    await t.tap(find.text('保存する'));
+    expect(find.byType(PreferenceRadarChart), findsOneWidget);
+    expect(
+      t.getRect(find.byType(PreferenceRadarChart)).bottom,
+      lessThan(t.getRect(find.text(summary)).top),
+    );
+    await t.tap(find.text('閉じる'));
     await t.pumpAndSettle();
-    expect(preferences.result?.spiciness, .3);
+    expect(registrations, 0);
+    expect(preferences.result, isNull);
+    await t.tap(find.text('推しから好みを解析'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('好みに登録する'));
+    await t.pumpAndSettle();
+    expect(registrations, 1);
+    expect(preferences.result?.spiciness, .32);
+    expect(preferences.description, summary);
     await t.tap(find.byTooltip('推しを編集').last);
     await t.pumpAndSettle();
     await t.tap(find.text('この枠から外す'));

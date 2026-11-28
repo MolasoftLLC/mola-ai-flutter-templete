@@ -451,6 +451,21 @@ class MyPageNotifier extends StateNotifier<MyPageState>
 
   int _tasteProfileRevision = 0;
 
+  Future<void> applyRegisteredPickAnalysis(
+    String uid,
+    TastePreferenceProfile profile,
+    String text,
+  ) async {
+    if (!mounted || _authRepository.currentUser?.uid != uid) return;
+    _tasteProfileRevision++;
+    state = state.copyWith(tasteProfile: profile, preferences: text);
+    if (_preferencesController.text != text) _preferencesController.text = text;
+    final prefs = await SharedPreferences.getInstance();
+    if (mounted && _authRepository.currentUser?.uid == uid) {
+      await prefs.setString('sake_preferences', text);
+    }
+  }
+
   Future<bool> saveTasteProfile(TastePreferenceProfile profile) async {
     AppAnalytics.instance.event('my_page', 'profile_edit');
     final userId = _authRepository.currentUser?.uid;
