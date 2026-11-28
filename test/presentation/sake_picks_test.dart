@@ -109,7 +109,7 @@ void main() {
       'id': 7,
       'username': 'さくら',
       'picks': [
-        pick(0, 21, '黒龍', '食事の始めに'),
+        pick(0, 21, '黒龍', '食事の始めに。\n冷やして。\n三口目も楽しめる。'),
         pick(1, 23, '七田', '燗で飲みたい'),
         pick(2, 24, '仙禽', '夏の定番'),
         pick(3, 22, '庭のうぐいす', 'ゆっくり飲みたい一本'),
@@ -168,7 +168,19 @@ void main() {
     await t.tap(find.text('さくら'));
     await t.pumpAndSettle();
     expect(find.text('さくらさんの推し'), findsOneWidget);
-    expect(find.text('不動の3本'), findsOneWidget);
+    expect(find.bySemanticsLabel('不動の3本'), findsOneWidget);
+    expect(find.text('至高の7本'), findsOneWidget);
+    final heights = [
+      for (final name in ['黒龍', '七田', '仙禽'])
+        t
+            .getSize(
+              find
+                  .ancestor(of: find.text(name), matching: find.byType(InkWell))
+                  .first,
+            )
+            .height,
+    ];
+    expect(heights.toSet(), hasLength(1));
     final gallery = find.ancestor(
       of: find.text('仙禽'),
       matching: find.byType(SingleChildScrollView),
@@ -177,7 +189,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('仙禽').hitTestable(), findsOneWidget);
     expect(find.text('夏の定番').hitTestable(), findsOneWidget);
-    expect(find.text('推し4本'), findsOneWidget);
+    expect(find.bySemanticsLabel('推し4本'), findsOneWidget);
     expect(find.text('ゆっくり飲みたい一本'), findsOneWidget);
     expect(paths, ['/api/sake-picks', '/api/sake-picks', '/api/sake-picks/7']);
   });
