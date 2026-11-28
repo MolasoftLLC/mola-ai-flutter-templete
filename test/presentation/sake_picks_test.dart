@@ -375,7 +375,21 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    await t.tap(find.text('1本目を選ぶ'));
+    expect(find.bySemanticsLabel('不動の3本'), findsOneWidget);
+    expect(find.bySemanticsLabel('推し4本'), findsOneWidget);
+    final top = t.getRect(find.bySemanticsLabel('不動の3本・2本目を選ぶ'));
+    final topRight = t.getRect(find.bySemanticsLabel('不動の3本・3本目を選ぶ'));
+    expect(top.top, topRight.top);
+    expect(top.size, topRight.size);
+    final lower = List.generate(
+      4,
+      (i) => t.getRect(find.bySemanticsLabel('推し4本・${i + 1}本目を選ぶ')),
+    );
+    expect(lower[0].top, lower[1].top);
+    expect(lower[0].left, lower[2].left);
+    expect(lower[2].top, lower[3].top);
+    expect(lower[2].top, greaterThan(lower[0].bottom));
+    await t.tap(find.bySemanticsLabel('推し4本・1本目を選ぶ'));
     await t.pumpAndSettle();
     expect(find.text('保存酒から選ぶ'), findsOneWidget);
     expect(find.text('同じ商品の別記録'), findsNothing);

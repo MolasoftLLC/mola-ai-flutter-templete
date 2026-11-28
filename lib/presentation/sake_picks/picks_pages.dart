@@ -9,6 +9,7 @@ import '../new_home/widgets/home_section_title.dart';
 import '../sake_map/sake_master_detail_page.dart';
 
 const picksNavy = Color(0xFF173A60);
+const picksIndigo = Color(0xFF101E36);
 const picksPaper = Color(0xFFF6F7F9);
 
 void openPickProduct(BuildContext context, SakePick pick) {
@@ -410,7 +411,7 @@ class _PickProfilePageState extends State<PickProfilePage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFF101E36),
+    backgroundColor: picksIndigo,
     appBar: const PrimaryAppBar(title: '公開プロフィール'),
     body: FutureBuilder<SakePickList>(
       future: data,
@@ -469,19 +470,11 @@ class _PickProfilePageState extends State<PickProfilePage> {
               ],
             ),
             if (list.slots.take(3).nonNulls.isNotEmpty) ...[
-              const _IllustratedHeading(
-                label: '不動の3本',
-                asset: 'assets/images/picks_signature_heading.webp',
-                width: 176,
-              ),
+              const PicksIllustratedHeading.signature(),
               _FeaturedPicks(list.slots.take(3).nonNulls.toList()),
             ],
             if (list.slots.skip(3).nonNulls.isNotEmpty) ...[
-              const _IllustratedHeading(
-                label: '推し4本',
-                asset: 'assets/images/picks_favorites_heading.webp',
-                width: 150,
-              ),
+              const PicksIllustratedHeading.favorites(),
               for (final pick in list.slots.skip(3).nonNulls)
                 PickRow(
                   pick: pick,
@@ -495,12 +488,15 @@ class _PickProfilePageState extends State<PickProfilePage> {
   );
 }
 
-class _IllustratedHeading extends StatelessWidget {
-  const _IllustratedHeading({
-    required this.label,
-    required this.asset,
-    required this.width,
-  });
+class PicksIllustratedHeading extends StatelessWidget {
+  const PicksIllustratedHeading.signature({super.key})
+    : label = '不動の3本',
+      asset = 'assets/images/picks_signature_heading.webp',
+      width = 176;
+  const PicksIllustratedHeading.favorites({super.key})
+    : label = '推し4本',
+      asset = 'assets/images/picks_favorites_heading.webp',
+      width = 150;
   final String label, asset;
   final double width;
 
@@ -615,29 +611,6 @@ class _FeaturedPicks extends StatelessWidget {
         ),
       );
     },
-  );
-}
-
-class PicksHeading extends StatelessWidget {
-  const PicksHeading(this.text, {super.key});
-  final String text;
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 22, bottom: 10),
-    child: Row(
-      children: [
-        Container(width: 4, height: 18, color: const Color(0xFFFFC642)),
-        const SizedBox(width: 8),
-        Text(
-          text,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: picksNavy,
-          ),
-        ),
-      ],
-    ),
   );
 }
 

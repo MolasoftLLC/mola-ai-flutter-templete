@@ -204,6 +204,171 @@ class _PicksEditorState extends State<PicksEditor> {
         false;
   }
 
+  Widget slotCard(int i, {required bool featured}) {
+    final pick = slots[i];
+    final position = i < 3 ? i + 1 : i - 2;
+    final group = featured ? '不動の3本' : '推し4本';
+    final label = '$group・$position本目を選ぶ';
+    final border = featured ? const Color(0xFFAA926A) : const Color(0xFF566884);
+    return Material(
+      color: const Color(0xFF1B2E49),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: pick == null
+          ? Semantics(
+              label: label,
+              button: true,
+              enabled: !busy,
+              child: InkWell(
+                onTap: busy ? null : () => choose(i),
+                child: const ExcludeSemantics(
+                  child: Center(
+                    child: SizedBox(
+                      width: 46,
+                      height: 43,
+                      child: Stack(
+                        children: [
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: Icon(
+                              Icons.photo_camera_outlined,
+                              size: 33,
+                              color: Color(0xFFDFD2B6),
+                            ),
+                          ),
+                          Positioned(
+                            right: 0,
+                            bottom: 1,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Color(0xFFE6D7B8),
+                              ),
+                              child: Icon(
+                                Icons.add,
+                                size: 18,
+                                color: picksIndigo,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : Stack(
+              fit: StackFit.expand,
+              children: [
+                InkWell(
+                  onTap: pick.available
+                      ? () => openPickProduct(context, pick)
+                      : null,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: PickPhoto(
+                          pick,
+                          featured: featured,
+                          width: double.infinity,
+                          height: double.infinity,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(8, 5, 8, 6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              pick.sake.name,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 13,
+                              ),
+                            ),
+                            if (!pick.available || pick.note.isNotEmpty)
+                              Text(
+                                pick.available ? pick.note : '現在は非公開',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Color(0xFFDFD2B6),
+                                  fontSize: 11,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: PopupMenuButton<String>(
+                    enabled: !busy,
+                    tooltip: '推しを編集',
+                    style: IconButton.styleFrom(
+                      backgroundColor: picksIndigo,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size(32, 32),
+                      padding: EdgeInsets.zero,
+                    ),
+                    icon: const Icon(Icons.more_horiz, size: 19),
+                    onSelected: (op) {
+                      switch (op) {
+                        case 'note':
+                          note(i);
+                        case 'swap':
+                          move(i);
+                        case 'change':
+                          choose(i);
+                        case 'remove':
+                          change(() => slots[i] = null);
+                      }
+                    },
+                    itemBuilder: (_) => const [
+                      PopupMenuItem(value: 'note', child: Text('ひとことを編集')),
+                      PopupMenuItem(value: 'swap', child: Text('順番・枠を入れ替える')),
+                      PopupMenuItem(value: 'change', child: Text('別のお酒を選ぶ')),
+                      PopupMenuItem(value: 'remove', child: Text('この枠から外す')),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+    );
+  }
+
+  Widget slotRow(int start, int count) {
+    final featured = count == 3;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = start; i < start + count; i++) ...[
+          if (i > start) const SizedBox(width: 10),
+          Flexible(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: featured ? 144 : 148),
+              child: AspectRatio(
+                aspectRatio: featured ? .73 : 1.04,
+                child: slotCard(i, featured: featured),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final owner =
@@ -215,7 +380,7 @@ class _PicksEditorState extends State<PicksEditor> {
         if (await leave() && context.mounted) Navigator.pop(context);
       },
       child: Scaffold(
-        backgroundColor: picksPaper,
+        backgroundColor: picksIndigo,
         appBar: const PrimaryAppBar(title: 'わたしの推し7本'),
         bottomNavigationBar: owner && dirty
             ? SafeArea(
@@ -241,16 +406,28 @@ class _PicksEditorState extends State<PicksEditor> {
               )
             : null,
         body: !owner
-            ? const Center(child: Text('ログインし直してください。'))
+            ? const Center(
+                child: Text(
+                  'ログインし直してください。',
+                  style: TextStyle(color: Colors.white),
+                ),
+              )
             : FutureBuilder<SakePickList>(
                 future: loading,
                 builder: (context, s) {
                   if (s.connectionState != ConnectionState.done) {
-                    return const Center(child: CircularProgressIndicator());
+                    return const Center(
+                      child: CircularProgressIndicator(
+                        color: Color(0xFFDEC59C),
+                      ),
+                    );
                   }
                   if (!s.hasData) {
                     return Center(
                       child: TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: Colors.white,
+                        ),
                         onPressed: () => setState(() => loading = _load()),
                         child: const Text('推しを読み込み直す'),
                       ),
@@ -262,66 +439,28 @@ class _PicksEditorState extends State<PicksEditor> {
                       vertical: 10,
                     ),
                     children: [
+                      const PicksIllustratedHeading.signature(),
+                      slotRow(0, 3),
+                      const PicksIllustratedHeading.favorites(),
+                      slotRow(3, 2),
+                      const SizedBox(height: 10),
+                      slotRow(5, 2),
+                      const SizedBox(height: 18),
                       const Text(
                         '選んだお酒とひとことが、あなたの名前で公開されます。',
-                        style: TextStyle(color: picksNavy),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Color(0xFFD1D9E5),
+                          fontSize: 12,
+                        ),
                       ),
-                      for (var i = 0; i < 7; i++) ...[
-                        if (i == 0 || i == 3)
-                          PicksHeading(i == 0 ? '不動の3本' : '推し4本'),
-                        if (slots[i] case final pick?)
-                          PickRow(
-                            pick: pick,
-                            onTap: pick.available
-                                ? () => openPickProduct(context, pick)
-                                : null,
-                            action: PopupMenuButton<String>(
-                              enabled: !busy,
-                              tooltip: '推しを編集',
-                              onSelected: (op) {
-                                switch (op) {
-                                  case 'note':
-                                    note(i);
-                                  case 'swap':
-                                    move(i);
-                                  case 'change':
-                                    choose(i);
-                                  case 'remove':
-                                    change(() => slots[i] = null);
-                                }
-                              },
-                              itemBuilder: (_) => const [
-                                PopupMenuItem(
-                                  value: 'note',
-                                  child: Text('ひとことを編集'),
-                                ),
-                                PopupMenuItem(
-                                  value: 'swap',
-                                  child: Text('順番・枠を入れ替える'),
-                                ),
-                                PopupMenuItem(
-                                  value: 'change',
-                                  child: Text('別のお酒を選ぶ'),
-                                ),
-                                PopupMenuItem(
-                                  value: 'remove',
-                                  child: Text('この枠から外す'),
-                                ),
-                              ],
-                            ),
-                          )
-                        else
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: OutlinedButton.icon(
-                              onPressed: busy ? null : () => choose(i),
-                              icon: const Icon(Icons.add, size: 18),
-                              label: Text('${i < 3 ? i + 1 : i - 2}本目を選ぶ'),
-                            ),
-                          ),
-                      ],
                       const SizedBox(height: 14),
                       OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          disabledForegroundColor: Colors.white54,
+                          side: const BorderSide(color: Color(0xFF566884)),
+                        ),
                         onPressed: dirty || busy || slots.nonNulls.isEmpty
                             ? null
                             : analyze,
