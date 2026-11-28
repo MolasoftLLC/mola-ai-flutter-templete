@@ -18,6 +18,10 @@ class SakePickList {
       username = json['username'] as String,
       iconUrl = json['iconUrl'] as String?,
       revision = json['revision'] as int? ?? 0,
+      sharesTaste = json['sharesTaste'] == true,
+      tasteProfile = json['tasteProfile'] is Map<String, dynamic>
+          ? TastePreferenceProfile.tryFromJson(json['tasteProfile'])
+          : null,
       slots = List.filled(7, null) {
     for (final p in json['picks'] as List) {
       slots[p['slot'] as int] = SakePick(
@@ -34,6 +38,8 @@ class SakePickList {
   final String username;
   final String? iconUrl;
   final int revision;
+  final bool sharesTaste;
+  final TastePreferenceProfile? tasteProfile;
   final List<SakePick?> slots;
 }
 
@@ -52,6 +58,7 @@ class SakePicksRepository extends ChangeNotifier {
     String path, {
     Map<String, dynamic>? body,
     int? before,
+    bool similar = false,
   }) async {
     final client = api.client;
     final res = await client
@@ -61,7 +68,10 @@ class SakePicksRepository extends ChangeNotifier {
             Uri.parse('/sake-picks$path'),
             client.baseUrl,
             body: body,
-            parameters: {if (before != null) 'before': before},
+            parameters: {
+              if (before != null) 'before': before,
+              if (similar) 'sort': 'similar',
+            },
           ),
         )
         .timeout(const Duration(seconds: 25));
@@ -76,8 +86,11 @@ class SakePicksRepository extends ChangeNotifier {
     return res.body!;
   }
 
-  Future<({List<SakePickList> lists, int? next})> feed({int? before}) async {
-    final json = await _request('GET', '', before: before);
+  Future<({List<SakePickList> lists, int? next})> feed({
+    int? before,
+    bool similar = false,
+  }) async {
+    final json = await _request('GET', '', before: before, similar: similar);
     return (
       lists: (json['lists'] as List)
           .map((v) => SakePickList.fromJson(v))
@@ -100,6 +113,7 @@ class SakePicksRepository extends ChangeNotifier {
       '/me',
       body: {
         'ownerUid': ownerUid,
+        'shareTaste': slots.nonNulls.isNotEmpty,
         'revision': revision,
         'picks': [
           for (var i = 0; i < slots.length; i++)

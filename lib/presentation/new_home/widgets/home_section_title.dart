@@ -7,9 +7,11 @@ class HomeSectionTitle extends StatelessWidget {
     this.onMoreTap,
     this.actionLabel = 'もっとみる',
     this.actionAsButton = false,
+    this.titleArt,
   });
 
   final String title;
+  final Widget? titleArt;
   final VoidCallback? onMoreTap;
   final String actionLabel;
   final bool actionAsButton;
@@ -20,17 +22,20 @@ class HomeSectionTitle extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          Container(width: 5, height: 17, color: const Color(0xFF494949)),
-          const SizedBox(width: 8),
+          if (titleArt == null)
+            Container(width: 5, height: 17, color: const Color(0xFF494949)),
+          if (titleArt == null) const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              title,
-              style: const TextStyle(
-                color: Color(0xFF404040),
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+            child:
+                titleArt ??
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Color(0xFF404040),
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
           ),
           if (onMoreTap != null)
             TextButton(

@@ -22,6 +22,7 @@ class _PicksEditorState extends State<PicksEditor> {
   late Future<SakePickList> loading;
   late List<SakePick?> slots;
   int revision = 0;
+  bool needsConsent = false;
   bool dirty = false, busy = false;
   @override
   void initState() {
@@ -31,8 +32,12 @@ class _PicksEditorState extends State<PicksEditor> {
 
   Future<SakePickList> _load() async {
     final list = await context.read<SakePicksRepository>().mine();
-    slots = List.of(list.slots);
-    revision = list.revision;
+    if (!mounted) return list;
+    setState(() {
+      slots = List.of(list.slots);
+      revision = list.revision;
+      needsConsent = list.slots.nonNulls.isNotEmpty && !list.sharesTaste;
+    });
     return list;
   }
 
@@ -135,6 +140,7 @@ class _PicksEditorState extends State<PicksEditor> {
         revision = list.revision;
         slots = List.of(list.slots);
         dirty = false;
+        needsConsent = list.slots.nonNulls.isNotEmpty && !list.sharesTaste;
       });
       message(slots.nonNulls.isEmpty ? '公開を取り下げました。' : '推しを保存しました。');
     } catch (e) {
@@ -383,24 +389,41 @@ class _PicksEditorState extends State<PicksEditor> {
       child: Scaffold(
         backgroundColor: picksIndigo,
         appBar: const PrimaryAppBar(title: 'わたしの推し7本'),
-        bottomNavigationBar: owner && dirty
+        bottomNavigationBar: owner && (dirty || needsConsent)
             ? SafeArea(
                 top: false,
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
                   child: SizedBox(
                     width: double.infinity,
-                    child: FilledButton(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFFFFD44A),
-                        foregroundColor: picksNavy,
-                      ),
-                      onPressed: busy || !dirty ? null : save,
-                      child: Text(
-                        slots.nonNulls.isEmpty && revision > 0
-                            ? '公開を取り下げる'
-                            : '公開して保存',
-                      ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (slots.nonNulls.isNotEmpty)
+                          const Padding(
+                            padding: EdgeInsets.only(bottom: 6),
+                            child: Text(
+                              '選んだお酒とひとこと、あなたの好みの傾向（マイページのチャート）が公開されます。',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                        FilledButton(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xFFFFD44A),
+                            foregroundColor: picksNavy,
+                          ),
+                          onPressed: busy ? null : save,
+                          child: Text(
+                            slots.nonNulls.isEmpty && revision > 0
+                                ? '公開を取り下げる'
+                                : '公開して保存',
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -447,15 +470,6 @@ class _PicksEditorState extends State<PicksEditor> {
                       const SizedBox(height: 10),
                       slotRow(5, 2),
                       const SizedBox(height: 18),
-                      const Text(
-                        '選んだお酒とひとことが、あなたの名前で公開されます。',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Color(0xFFD1D9E5),
-                          fontSize: 12,
-                        ),
-                      ),
-                      const SizedBox(height: 14),
                       TasteAnalysisButton(
                         label: '推しから好みを解析',
                         onPressed: dirty || busy || slots.nonNulls.isEmpty

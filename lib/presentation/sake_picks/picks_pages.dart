@@ -5,6 +5,7 @@ import '../../domain/notifier/auth/auth_notifier.dart';
 import '../../domain/repository/place_map_repository.dart';
 import '../../domain/repository/sake_picks_repository.dart';
 import '../common/widgets/primary_app_bar.dart';
+import '../common/widgets/preference_radar_chart.dart';
 import '../new_home/widgets/home_section_title.dart';
 import '../sake_map/sake_master_detail_page.dart';
 
@@ -104,27 +105,42 @@ class _FeedState extends State<_Feed> {
   int? next;
   bool busy = true;
   bool failed = false;
+  bool similar = false;
+  int request = 0;
+  String? error;
   @override
   void initState() {
     super.initState();
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load({bool? sort}) async {
+    final token = ++request;
     setState(() {
       busy = true;
       failed = false;
+      error = null;
+      if (sort != null) {
+        similar = sort;
+        next = null;
+        lists.clear();
+      }
     });
     try {
-      final page = await context.read<SakePicksRepository>().feed(before: next);
-      if (!mounted) return;
+      final page = await context.read<SakePicksRepository>().feed(
+        before: next,
+        similar: similar,
+      );
+      if (!mounted || request != token) return;
       setState(() {
-        lists.addAll(page.lists);
+        final seen = lists.map((l) => l.id).toSet();
+        lists.addAll(page.lists.where((l) => seen.add(l.id)));
         next = page.next;
         busy = false;
       });
-    } catch (_) {
-      if (mounted) {
+    } catch (e) {
+      if (mounted && request == token) {
+        error = e is PicksException ? e.message : null;
         setState(() {
           failed = true;
           busy = false;
@@ -144,12 +160,19 @@ class _FeedState extends State<_Feed> {
           )
         : failed
         ? Center(
-            child: TextButton(onPressed: _load, child: const Text('読み込み直す')),
+            child: Column(
+              children: [
+                if (error != null) Text(error!, textAlign: TextAlign.center),
+                TextButton(onPressed: _load, child: const Text('読み込み直す')),
+              ],
+            ),
           )
         : lists.isEmpty
-        ? const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-            child: Text('公開されている推しはまだありません。'),
+        ? Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            child: Text(
+              similar ? '好みのチャートを公開している他の人はまだいません。' : '公開されている推しはまだありません。',
+            ),
           )
         : const SizedBox.shrink();
     if (widget.fullPage) {
@@ -159,6 +182,18 @@ class _FeedState extends State<_Feed> {
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: SegmentedButton<bool>(
+                segments: const [
+                  ButtonSegment(value: false, label: Text('新着順')),
+                  ButtonSegment(value: true, label: Text('好みが近い順')),
+                ],
+                selected: {similar},
+                onSelectionChanged: (v) => _load(sort: v.single),
+              ),
+            ),
+            const SizedBox(height: 12),
             for (final list in lists)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -176,6 +211,16 @@ class _FeedState extends State<_Feed> {
       children: [
         HomeSectionTitle(
           title: 'みんなの推し7本',
+          titleArt: Align(
+            alignment: Alignment.centerLeft,
+            child: Image.asset(
+              'assets/images/picks_community_heading.webp',
+              width: 200,
+              height: 58,
+              semanticLabel: 'みんなの推し7本',
+              fit: BoxFit.contain,
+            ),
+          ),
           onMoreTap: () => Navigator.push(
             context,
             MaterialPageRoute<void>(
@@ -469,6 +514,18 @@ class _PickProfilePageState extends State<PickProfilePage> {
                 ),
               ],
             ),
+            if (list.tasteProfile case final profile?) ...[
+              const SizedBox(height: 20),
+              const Text(
+                '好みの傾向',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              PreferenceRadarChart(profile: profile),
+            ],
             if (list.slots.take(3).nonNulls.isNotEmpty) ...[
               const PicksIllustratedHeading.signature(),
               _FeaturedPicks(list.slots.take(3).nonNulls.toList()),

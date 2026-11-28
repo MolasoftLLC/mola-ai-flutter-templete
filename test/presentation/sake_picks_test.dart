@@ -271,7 +271,11 @@ void main() {
           baseUrl: Uri.parse('https://test.invalid/api'),
           converter: const JsonConverter(),
           client: MockClient((req) async {
-            paths.add(req.url.path);
+            paths.add(
+              req.url.hasQuery
+                  ? '${req.url.path}?${req.url.query}'
+                  : req.url.path,
+            );
             final detail = req.url.path.endsWith('/7');
             return http.Response.bytes(
               utf8.encode(
@@ -313,6 +317,12 @@ void main() {
     expect(find.text('公開コメント'), findsNothing);
     await t.tap(find.text('もっとみる'));
     await t.pumpAndSettle();
+    await t.tap(find.text('好みが近い順'));
+    await t.pumpAndSettle();
+    expect(paths.last, '/api/sake-picks?sort=similar');
+    await t.tap(find.text('新着順'));
+    await t.pumpAndSettle();
+    expect(paths.last, '/api/sake-picks');
     await t.tap(find.text('さくら'));
     await t.pumpAndSettle();
     expect(find.text('さくらさんの推し'), findsOneWidget);
@@ -339,7 +349,7 @@ void main() {
     expect(find.text('夏の定番').hitTestable(), findsOneWidget);
     expect(find.bySemanticsLabel('推し4本'), findsOneWidget);
     expect(find.text('ゆっくり飲みたい一本'), findsOneWidget);
-    expect(paths, ['/api/sake-picks', '/api/sake-picks', '/api/sake-picks/7']);
+    expect(paths.last, '/api/sake-picks/7');
   });
 
   testWidgets('保存酒が空でも検索でき、未紐付けの酒は名前で候補を確認できる', (t) async {
@@ -395,6 +405,7 @@ void main() {
               final body = jsonDecode(req.body);
               expect(body['revision'], revision);
               expect(body['ownerUid'], 'me');
+              expect(body['shareTaste'], (body['picks'] as List).isNotEmpty);
               revision++;
               values = [
                 for (final p in body['picks'])
@@ -412,6 +423,7 @@ void main() {
                   'id': 7,
                   'username': 'さくら',
                   'revision': revision,
+                  'sharesTaste': revision > 1,
                   'picks': values,
                 }),
               ),
@@ -451,6 +463,12 @@ void main() {
     await t.pumpAndSettle();
     expect(find.bySemanticsLabel('不動の3本'), findsOneWidget);
     expect(find.bySemanticsLabel('推し4本'), findsOneWidget);
+    expect(find.textContaining('マイページのチャート'), findsOneWidget);
+    // An existing list can consent without changing any picks.
+    await t.tap(find.text('公開して保存'));
+    await t.pumpAndSettle();
+    expect(revision, 2);
+    expect(find.text('公開して保存'), findsNothing);
     final top = t.getRect(find.bySemanticsLabel('不動の3本・2本目を選ぶ'));
     final topRight = t.getRect(find.bySemanticsLabel('不動の3本・3本目を選ぶ'));
     expect(top.top, topRight.top);
