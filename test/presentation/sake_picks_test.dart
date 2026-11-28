@@ -1,0 +1,268 @@
+import 'dart:convert';
+import 'package:mola_gemini_flutter_template/domain/notifier/my_page/my_page_notifier.dart';
+import 'package:mola_gemini_flutter_template/domain/eintities/preferences/taste_preference_profile.dart';
+import 'package:mola_gemini_flutter_template/domain/repository/sake_scan_repository.dart';
+import 'package:mola_gemini_flutter_template/l10n/generated/app_localizations.dart';
+import 'package:chopper/chopper.dart';
+import 'package:firebase_auth/firebase_auth.dart' show User;
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:provider/provider.dart';
+import 'package:mola_gemini_flutter_template/domain/eintities/sake_label_scan.dart';
+import 'package:mola_gemini_flutter_template/domain/notifier/auth/auth_notifier.dart';
+import 'package:mola_gemini_flutter_template/domain/repository/place_map_repository.dart';
+import 'package:mola_gemini_flutter_template/domain/repository/sake_picks_repository.dart';
+import 'package:mola_gemini_flutter_template/infrastructure/api_client/api_client.dart';
+import 'package:mola_gemini_flutter_template/presentation/sake_picks/picks_editor.dart';
+import 'package:mola_gemini_flutter_template/presentation/sake_picks/picks_pages.dart';
+
+class _TasteData extends Fake implements SakeScanRepository {
+  @override
+  Future<Map<int, SakeTasteProfileDetails>> fetchTasteProfiles(
+    List<int> ids,
+  ) async {
+    expect(ids, [22, 21]);
+    return {
+      21: const SakeTasteProfileDetails(
+        fruity: 1,
+        sweetness: .4,
+        acidity: .5,
+        umami: .5,
+        kire: .5,
+        dryness: .3,
+      ),
+    };
+  }
+}
+
+class _Preferences extends Fake implements MyPageNotifier {
+  TastePreferenceProfile? result;
+  @override
+  Future<bool> saveTasteProfile(TastePreferenceProfile profile) async {
+    result = profile;
+    return true;
+  }
+}
+
+class _User extends Fake implements User {
+  @override
+  String get uid => 'me';
+}
+
+class _Place extends Fake implements PlaceMapRepository {
+  @override
+  Future<List<SakeMapSearchResult>> searchSakeMasters(String query) async => [
+    const SakeMapSearchResult(sakeId: 22, name: '庭のうぐいす', isMaster: true),
+  ];
+}
+
+Map<String, dynamic> pick(int slot, int id, String name, String note) => {
+  'slot': slot,
+  'sakeId': id,
+  'name': name,
+  'note': note,
+  'available': true,
+};
+void main() {
+  test('好みは登録された商品の有効な六軸のみを一度ずつ集計する', () {
+    const a = SakeTasteProfileDetails(
+      fruity: 1,
+      sweetness: 0,
+      acidity: .4,
+      umami: .6,
+      kire: .2,
+      dryness: .8,
+    );
+    const b = SakeTasteProfileDetails(
+      fruity: 0,
+      sweetness: 1,
+      acidity: .6,
+      umami: .4,
+      kire: .8,
+      dryness: .2,
+    );
+    const zero = SakeTasteProfileDetails(
+      fruity: 0,
+      sweetness: 0,
+      acidity: 0,
+      umami: 0,
+      kire: 0,
+      dryness: 0,
+    );
+    final result = tasteFromPicks(
+      [1, 1, 2, 3, 4],
+      {1: a, 2: b, 4: zero, 5: a},
+    )!;
+    expect(result.count, 2);
+    expect(result.profile.toJson().values, everyElement(.5));
+    expect(tasteFromPicks([2, 4], {4: zero}), isNull);
+  });
+
+  testWidgets('ホームともっとみるから公開プロフィールの2グループを読める', (t) async {
+    final collection = {
+      'id': 7,
+      'username': 'さくら',
+      'picks': [
+        pick(0, 21, '黒龍', '食事の始めに'),
+        pick(3, 22, '庭のうぐいす', 'ゆっくり飲みたい一本'),
+      ],
+    };
+    final paths = <String>[];
+    final repo = SakePicksRepository(
+      ApiClient.create(
+        ChopperClient(
+          baseUrl: Uri.parse('https://test.invalid/api'),
+          converter: const JsonConverter(),
+          client: MockClient((req) async {
+            paths.add(req.url.path);
+            final detail = req.url.path.endsWith('/7');
+            return http.Response.bytes(
+              utf8.encode(
+                jsonEncode(
+                  detail
+                      ? collection
+                      : {
+                          'lists': [collection],
+                          'nextCursor': null,
+                        },
+                ),
+              ),
+              200,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        ),
+      ),
+    );
+    await t.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: repo),
+          Provider.value(value: const AuthState()),
+        ],
+        child: const MaterialApp(home: Scaffold(body: PicksFeed())),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('黒龍'), findsOneWidget);
+    await t.tap(find.text('もっとみる'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('さくら'));
+    await t.pumpAndSettle();
+    expect(find.text('さくらさんの推し'), findsOneWidget);
+    expect(find.text('不動の3本'), findsOneWidget);
+    expect(find.text('推し4本'), findsOneWidget);
+    expect(find.text('ゆっくり飲みたい一本'), findsOneWidget);
+    expect(paths, ['/api/sake-picks', '/api/sake-picks', '/api/sake-picks/7']);
+  });
+
+  testWidgets('マスターを追加し、ひとことと枠を入れ替えて保存し、削除できる', (t) async {
+    t.view.physicalSize = const Size(900, 1400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    final preferences = _Preferences();
+    final initial = pick(0, 21, '黒龍', '食事の始めに');
+    var values = <Map<String, dynamic>>[initial];
+    var revision = 1;
+    final repo = SakePicksRepository(
+      ApiClient.create(
+        ChopperClient(
+          baseUrl: Uri.parse('https://test.invalid/api'),
+          converter: const JsonConverter(),
+          client: MockClient((req) async {
+            if (req.method == 'PUT') {
+              final body = jsonDecode(req.body);
+              expect(body['revision'], revision);
+              expect(body['ownerUid'], 'me');
+              revision++;
+              values = [
+                for (final p in body['picks'])
+                  pick(
+                    p['slot'],
+                    p['sakeId'],
+                    p['sakeId'] == 21 ? '黒龍' : '庭のうぐいす',
+                    p['note'],
+                  ),
+              ];
+            }
+            return http.Response.bytes(
+              utf8.encode(
+                jsonEncode({
+                  'id': 7,
+                  'username': 'さくら',
+                  'revision': revision,
+                  'picks': values,
+                }),
+              ),
+              200,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        ),
+      ),
+    );
+    await t.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: repo),
+          Provider.value(value: AuthState(user: _User())),
+          Provider<PlaceMapRepository>.value(value: _Place()),
+          Provider<SakeScanRepository>.value(value: _TasteData()),
+          Provider<MyPageNotifier>.value(value: preferences),
+        ],
+        child: const MaterialApp(
+          locale: Locale('ja'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PicksEditor(ownerUid: 'me'),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.text('1本目を選ぶ'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField), '庭');
+    await t.pump(const Duration(milliseconds: 400));
+    await t.pumpAndSettle();
+    await t.tap(find.text('庭のうぐいす'));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('推しを編集').last);
+    await t.pumpAndSettle();
+    await t.tap(find.text('ひとことを編集'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField), '春に飲みたい');
+    await t.tap(find.text('決定'));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('推しを編集').first);
+    await t.pumpAndSettle();
+    await t.tap(find.text('順番・枠を入れ替える'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('推し4本 · 1本目'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('公開して保存'));
+    await t.pumpAndSettle();
+    expect(values.map((p) => [p['slot'], p['sakeId'], p['note']]), [
+      [0, 22, '春に飲みたい'],
+      [3, 21, '食事の始めに'],
+    ]);
+    await t.pump(const Duration(seconds: 5));
+    await t.pumpAndSettle();
+    await t.tap(find.text('推しから好みを解析'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('2本のうち、味わいデータがある1本'), findsOneWidget);
+    expect(preferences.result, isNull);
+    await t.tap(find.text('保存する'));
+    await t.pumpAndSettle();
+    expect(preferences.result?.spiciness, .3);
+    await t.tap(find.byTooltip('推しを編集').last);
+    await t.pumpAndSettle();
+    await t.tap(find.text('この枠から外す'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('公開して保存'));
+    await t.pumpAndSettle();
+    expect(values.single['sakeId'], 22);
+  });
+}

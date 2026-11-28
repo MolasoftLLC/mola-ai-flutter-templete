@@ -24,6 +24,8 @@ import '../main_search/main_search_page.dart';
 import '../my_page/saved_sake_detail_page.dart';
 import '../sake_scan/sake_scan_entry.dart';
 import '../sake_map/sake_master_detail_page.dart';
+import '../sake_picks/picks_pages.dart';
+import '../../domain/repository/sake_picks_repository.dart';
 import '../timeline/envy_result.dart';
 import '../timeline/timeline_page_notifier.dart';
 import 'new_home_page_notifier.dart';
@@ -139,6 +141,7 @@ class _NewHomePageState extends State<NewHomePage> {
                 color: _brandColor,
                 onRefresh: () async {
                   _profileCache.clear();
+                  context.read<SakePicksRepository>().refresh();
                   await Future.wait([
                     notifier.refresh(),
                     savedNotifier.reloadLocal(),
@@ -347,6 +350,8 @@ class _NewHomePageState extends State<NewHomePage> {
                           ),
                       ],
                     ),
+                    const SizedBox(height: 28),
+                    const PicksFeed(),
                     const SizedBox(height: 28),
                     const _HomePromotionBanners(),
                   ],

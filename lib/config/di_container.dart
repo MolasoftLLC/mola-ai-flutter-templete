@@ -1,3 +1,4 @@
+import '../domain/repository/sake_picks_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_state_notifier/flutter_state_notifier.dart';
 import 'package:provider/provider.dart';
@@ -91,6 +92,10 @@ List<SingleChildWidget> get _repositoryProviders {
       create: (_) => SavedSakeSyncRepository(
         ApiClient.create(chopperClient(url: apiURL())),
       ),
+    ),
+    ChangeNotifierProvider<SakePicksRepository>(
+      create: (_) =>
+          SakePicksRepository(ApiClient.create(chopperClient(url: apiURL()))),
     ),
     Provider<PlaceMapRepository>(
       create: (_) =>

@@ -8,8 +8,11 @@ class TasteProfileEditDialog extends StatefulWidget {
     super.key,
     required this.profile,
     required this.onSave,
+    this.title,
+    this.explanation,
   });
 
+  final String? title, explanation;
   final TastePreferenceProfile profile;
   final Future<bool> Function(TastePreferenceProfile) onSave;
 
@@ -65,7 +68,7 @@ class _TasteProfileEditDialogState extends State<TasteProfileEditDialog> {
         backgroundColor: const Color(0xFFF6F7FB),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         title: Text(
-          l10n.editTasteProfileTitle,
+          widget.title ?? l10n.editTasteProfileTitle,
           style: const TextStyle(color: _ink, fontWeight: FontWeight.bold),
         ),
         content: SizedBox(
@@ -74,6 +77,11 @@ class _TasteProfileEditDialogState extends State<TasteProfileEditDialog> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                if (widget.explanation != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Text(widget.explanation!),
+                  ),
                 for (final axis in axes) ...[
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
