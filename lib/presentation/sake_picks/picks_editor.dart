@@ -6,7 +6,7 @@ import '../../domain/repository/place_map_repository.dart';
 import '../../domain/repository/sake_picks_repository.dart';
 import '../../domain/repository/sake_scan_repository.dart';
 import '../common/widgets/primary_app_bar.dart';
-import '../menu_search/widgets/menu_sake_search_sheet.dart';
+import 'picks_sake_picker.dart';
 import '../my_page/widgets/taste_profile_edit_dialog.dart';
 import 'picks_pages.dart';
 
@@ -46,14 +46,18 @@ class _PicksEditorState extends State<PicksEditor> {
   });
 
   Future<void> choose(int index) async {
-    final repo = context.read<PlaceMapRepository>();
     final selected = await showModalBottomSheet<SakeMapSearchResult>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (_) =>
-          MenuSakeSearchSheet(initialQuery: '', search: repo.searchSakeMasters),
+      builder: (_) => PicksSakePicker(
+        ownerUid: widget.ownerUid,
+        usedIds: slots.nonNulls
+            .map((p) => p.sake.sakeId)
+            .whereType<int>()
+            .toSet(),
+      ),
     );
     if (!sameOwner || selected == null || selected.sakeId == null) return;
     if (slots[index]?.sake.sakeId == selected.sakeId) return;

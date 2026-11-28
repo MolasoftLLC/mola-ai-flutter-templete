@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'package:mola_gemini_flutter_template/domain/eintities/response/sake_menu_recognition_response/sake_menu_recognition_response.dart';
+import 'package:mola_gemini_flutter_template/domain/notifier/saved_sake/saved_sake_notifier.dart';
+import 'package:mola_gemini_flutter_template/presentation/sake_picks/picks_sake_picker.dart';
 import 'package:mola_gemini_flutter_template/presentation/my_page/widgets/my_picks_preview.dart';
 import 'package:mola_gemini_flutter_template/domain/notifier/my_page/my_page_notifier.dart';
 import 'package:mola_gemini_flutter_template/domain/eintities/preferences/taste_preference_profile.dart';
@@ -265,6 +268,40 @@ void main() {
     expect(paths, ['/api/sake-picks', '/api/sake-picks', '/api/sake-picks/7']);
   });
 
+  testWidgets('保存酒が空でも検索でき、未紐付けの酒は名前で候補を確認できる', (t) async {
+    Widget picker(List<Sake> saved) => MultiProvider(
+      providers: [
+        Provider.value(value: AuthState(user: _User())),
+        Provider.value(value: SavedSakeState(savedSakeList: saved)),
+        Provider<PlaceMapRepository>.value(value: _Place()),
+      ],
+      child: const MaterialApp(
+        home: Scaffold(
+          body: PicksSakePicker(ownerUid: 'me', usedIds: {21}),
+        ),
+      ),
+    );
+    await t.pumpWidget(picker([]));
+    expect(find.text('保存酒はまだありません。'), findsOneWidget);
+    await t.tap(find.text('すべてのお酒から探す'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('このメニュー'), findsNothing);
+    await t.tap(find.byType(BackButton));
+    await t.pumpAndSettle();
+    await t.pumpWidget(
+      picker([const Sake(name: 'うぐいす'), const Sake(name: '黒龍', sakeId: 21)]),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('選択済み'), findsOneWidget);
+    await t.tap(find.text('うぐいす'));
+    await t.pumpAndSettle();
+    expect(
+      t.widget<TextField>(find.byType(TextField)).controller!.text,
+      'うぐいす',
+    );
+    expect(find.text('庭のうぐいす'), findsOneWidget);
+  });
+
   testWidgets('マスターを追加し、ひとことと枠を入れ替えて保存し、削除できる', (t) async {
     t.view.physicalSize = const Size(900, 1400);
     t.view.devicePixelRatio = 1;
@@ -316,6 +353,15 @@ void main() {
         providers: [
           ChangeNotifierProvider.value(value: repo),
           Provider.value(value: AuthState(user: _User())),
+          Provider.value(
+            value: const SavedSakeState(
+              savedSakeList: [
+                Sake(sakeId: 22, name: '庭のうぐいす'),
+                Sake(sakeId: 22, name: '同じ商品の別記録'),
+                Sake(sakeId: 24, name: '保存を外した記録', isBookmarked: false),
+              ],
+            ),
+          ),
           Provider<PlaceMapRepository>.value(value: _Place()),
           Provider<SakeScanRepository>.value(value: _TasteData()),
           Provider<MyPageNotifier>.value(value: preferences),
@@ -331,9 +377,10 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('1本目を選ぶ'));
     await t.pumpAndSettle();
-    await t.enterText(find.byType(TextField), '庭');
-    await t.pump(const Duration(milliseconds: 400));
-    await t.pumpAndSettle();
+    expect(find.text('保存酒から選ぶ'), findsOneWidget);
+    expect(find.text('同じ商品の別記録'), findsNothing);
+    expect(find.text('保存を外した記録'), findsNothing);
+    expect(t.testTextInput.isVisible, isFalse);
     await t.tap(find.text('庭のうぐいす'));
     await t.pumpAndSettle();
     await t.tap(find.byTooltip('推しを編集').last);

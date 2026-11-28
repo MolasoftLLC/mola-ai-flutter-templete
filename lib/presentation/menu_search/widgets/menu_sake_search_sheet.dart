@@ -8,7 +8,9 @@ class MenuSakeSearchSheet extends StatefulWidget {
     super.key,
     required this.initialQuery,
     required this.search,
+    this.onBack,
   });
+  final VoidCallback? onBack;
   final String initialQuery;
   final Future<List<SakeMapSearchResult>> Function(String) search;
 
@@ -95,6 +97,7 @@ class _MenuSakeSearchSheetState extends State<MenuSakeSearchSheet> {
           children: [
             Row(
               children: [
+                if (widget.onBack != null) BackButton(onPressed: widget.onBack),
                 const Expanded(
                   child: Text(
                     '名前で探して選ぶ',
@@ -108,7 +111,7 @@ class _MenuSakeSearchSheetState extends State<MenuSakeSearchSheet> {
                 ),
               ],
             ),
-            const Text('選んだお酒を、このメニューの結果に反映します。'),
+            if (widget.onBack == null) const Text('選んだお酒を、このメニューの結果に反映します。'),
             const SizedBox(height: 16),
             TextField(
               controller: _controller,
@@ -133,6 +136,8 @@ class _MenuSakeSearchSheetState extends State<MenuSakeSearchSheet> {
               Text(
                 _controller.text.trim().isEmpty
                     ? '名前を入力してください。'
+                    : widget.onBack != null
+                    ? '見つかりませんでした。別の名前で検索してください。'
                     : '見つかりませんでした。名前を短くするか、読み取り間違いを直して検索してください。',
               ),
             Expanded(
