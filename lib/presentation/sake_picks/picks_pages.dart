@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'picks_editor.dart';
+import '../auth/email_link_auth_page.dart';
 import '../../common/utils/sake_image_utils.dart';
 import '../../domain/notifier/auth/auth_notifier.dart';
 import '../../domain/repository/place_map_repository.dart';
@@ -150,6 +151,24 @@ class _FeedState extends State<_Feed> {
     }
   }
 
+  Future<void> _openEditor() async {
+    final navigator = Navigator.of(context);
+    var user = context.read<AuthState>().user;
+    if (user == null || user.isAnonymous) {
+      context.read<AuthNotifier>().clearMessages();
+      final loggedIn = await navigator.push<bool>(
+        MaterialPageRoute(builder: (_) => const EmailLinkAuthPage()),
+      );
+      if (loggedIn != true || !navigator.mounted) return;
+      user = navigator.context.read<AuthState>().user;
+    }
+    if (user == null || user.isAnonymous) return;
+    final uid = user.uid;
+    await navigator.push<void>(
+      MaterialPageRoute(builder: (_) => PicksEditor(ownerUid: uid)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final status = busy
@@ -171,20 +190,27 @@ class _FeedState extends State<_Feed> {
         : lists.isEmpty
         ? Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-            child: Text(
-              similar ? '好みのチャートを公開している他の人はまだいません。' : '公開されている推しはまだありません。',
-            ),
+            child: Text(similar ? '好みを比較できる推しはまだありません。' : '公開されている推しはまだありません。'),
           )
         : const SizedBox.shrink();
     if (widget.fullPage) {
       return Scaffold(
         backgroundColor: picksPaper,
-        appBar: const PrimaryAppBar(title: 'みんなの推し7本'),
+        appBar: PrimaryAppBar(
+          title: 'みんなの推し7本',
+          actions: [
+            TextButton.icon(
+              onPressed: _openEditor,
+              style: TextButton.styleFrom(foregroundColor: Colors.white),
+              icon: const Icon(Icons.add, size: 18),
+              label: const Text('推しを登録'),
+            ),
+          ],
+        ),
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Align(
-              alignment: Alignment.centerLeft,
+            Center(
               child: SegmentedButton<bool>(
                 segments: const [
                   ButtonSegment(value: false, label: Text('新着順')),

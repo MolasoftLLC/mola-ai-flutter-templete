@@ -55,6 +55,8 @@ class _Preferences extends Fake implements MyPageNotifier {
 class _User extends Fake implements User {
   @override
   String get uid => 'me';
+  @override
+  bool get isAnonymous => false;
 }
 
 class _Place extends Fake implements PlaceMapRepository {
@@ -277,7 +279,8 @@ void main() {
                   ? '${req.url.path}?${req.url.query}'
                   : req.url.path,
             );
-            final detail = req.url.path.endsWith('/7');
+            final detail =
+                req.url.path.endsWith('/7') || req.url.path.endsWith('/me');
             return http.Response.bytes(
               utf8.encode(
                 jsonEncode(
@@ -307,7 +310,7 @@ void main() {
       MultiProvider(
         providers: [
           ChangeNotifierProvider.value(value: repo),
-          Provider.value(value: const AuthState()),
+          Provider.value(value: AuthState(user: _User())),
         ],
         child: const MaterialApp(home: Scaffold(body: PicksFeed())),
       ),
@@ -317,6 +320,12 @@ void main() {
     expect(find.text('春鹿'), findsOneWidget);
     expect(find.text('公開コメント'), findsNothing);
     await t.tap(find.text('もっとみる'));
+    await t.pumpAndSettle();
+    expect(t.getCenter(find.byType(SegmentedButton<bool>)).dx, closeTo(195, 1));
+    await t.tap(find.text('推しを登録'));
+    await t.pumpAndSettle();
+    expect(find.byType(PicksEditor), findsOneWidget);
+    await t.binding.handlePopRoute();
     await t.pumpAndSettle();
     await t.tap(find.text('好みが近い順'));
     await t.pumpAndSettle();

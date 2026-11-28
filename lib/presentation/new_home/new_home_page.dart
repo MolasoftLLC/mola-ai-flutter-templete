@@ -249,6 +249,8 @@ class _NewHomePageState extends State<NewHomePage> {
                           }
                         },
                       ),
+                    const SizedBox(height: 28),
+                    const PicksFeed(),
                     const _ObiDivider(),
                     const SakeStampBookSection(),
                     JapanSakeSection(
@@ -350,8 +352,6 @@ class _NewHomePageState extends State<NewHomePage> {
                           ),
                       ],
                     ),
-                    const SizedBox(height: 28),
-                    const PicksFeed(),
                     const SizedBox(height: 28),
                     const _HomePromotionBanners(),
                   ],
