@@ -74,6 +74,17 @@ class _MyPageState extends State<MyPage> {
   final _guide = MyPageFeatureGuide();
   _SavedSakeOrder _savedOrder = _SavedSakeOrder.newest;
   bool _isSorting = false;
+  bool _guideChecked = false;
+
+  void _checkGuideOnEntry() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted || !widget.isActive) return;
+      await _guide.showIfNeeded(context);
+      if (mounted && widget.isActive && !_guideChecked) {
+        setState(() => _guideChecked = true);
+      }
+    });
+  }
   bool _reviewDialogOpen = false;
   bool _tasteProfileDialogOpen = false;
   bool _preferenceAnalysisOpen = false;
@@ -82,18 +93,15 @@ class _MyPageState extends State<MyPage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && widget.isActive) _guide.showIfNeeded(context);
-    });
+    _checkGuideOnEntry();
   }
 
   @override
   void didUpdateWidget(covariant MyPage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.isActive && !oldWidget.isActive) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && widget.isActive) _guide.showIfNeeded(context);
-      });
+      _guideChecked = false;
+      _checkGuideOnEntry();
     }
   }
 
@@ -451,6 +459,7 @@ class _MyPageState extends State<MyPage> {
                         ),
                       ),
                       MyPicksPreview(
+                        offerRegistration: widget.isActive && _guideChecked,
                         ownerUid: isLoggedIn && !authUser.isAnonymous
                             ? authUser.uid
                             : null,

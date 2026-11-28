@@ -3,13 +3,17 @@ import 'package:provider/provider.dart';
 
 import '../../../domain/repository/sake_picks_repository.dart';
 import '../../sake_picks/picks_pages.dart';
+import 'picks_invitation.dart';
 
 class MyPicksPreview extends StatefulWidget {
-  MyPicksPreview({required String? ownerUid, required this.onTap})
-    : signedIn = ownerUid != null,
-      super(key: ValueKey(ownerUid));
+  MyPicksPreview({
+    required this.ownerUid,
+    required this.onTap,
+    required this.offerRegistration,
+  }) : super(key: ValueKey(ownerUid));
 
-  final bool signedIn;
+  final String? ownerUid;
+  final bool offerRegistration;
   final VoidCallback onTap;
 
   @override
@@ -24,7 +28,7 @@ class _MyPicksPreviewState extends State<MyPicksPreview> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (!widget.signedIn) return;
+    if (widget.ownerUid == null) return;
     final repository = context.watch<SakePicksRepository>();
     if (_repository != repository || _version != repository.version) {
       _repository = repository;
@@ -118,6 +122,16 @@ class _MyPicksPreviewState extends State<MyPicksPreview> {
                           ],
                         ],
                       ),
+                      if (widget.offerRegistration &&
+                          widget.ownerUid != null &&
+                          snapshot.connectionState == ConnectionState.done &&
+                          snapshot.hasData &&
+                          snapshot.requireData.revision == 0 &&
+                          snapshot.requireData.slots.nonNulls.isEmpty)
+                        PicksInvitation(
+                          ownerUid: widget.ownerUid!,
+                          onRegister: widget.onTap,
+                        ),
                       if (snapshot.hasError)
                         TextButton.icon(
                           onPressed: () => setState(() {

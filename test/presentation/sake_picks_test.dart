@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mola_gemini_flutter_template/domain/eintities/response/sake_menu_recognition_response/sake_menu_recognition_response.dart';
 import 'package:mola_gemini_flutter_template/domain/notifier/saved_sake/saved_sake_notifier.dart';
 import 'package:mola_gemini_flutter_template/presentation/sake_picks/picks_sake_picker.dart';
@@ -142,7 +143,11 @@ void main() {
       value: repo,
       child: MaterialApp(
         home: Scaffold(
-          body: MyPicksPreview(ownerUid: uid, onTap: () => taps++),
+          body: MyPicksPreview(
+            ownerUid: uid,
+            offerRegistration: true,
+            onTap: () => taps++,
+          ),
         ),
       ),
     );
@@ -172,6 +177,75 @@ void main() {
     await t.tap(find.text('写真を読み込み直す'));
     await t.pumpAndSettle();
     expect(photos, findsNWidgets(2));
+  });
+
+  testWidgets('登録案内はマイページを開いた未登録者に一度だけ表示する', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    var revision = 0;
+    var registrations = 0;
+    final repo = SakePicksRepository(
+      ApiClient.create(
+        ChopperClient(
+          baseUrl: Uri.parse('https://test.invalid/api'),
+          converter: const JsonConverter(),
+          client: MockClient(
+            (_) async => http.Response.bytes(
+              utf8.encode(
+                jsonEncode({
+                  'username': 'テスト',
+                  'revision': revision,
+                  'picks': [],
+                }),
+              ),
+              200,
+              headers: {'content-type': 'application/json'},
+            ),
+          ),
+        ),
+      ),
+    );
+    Future<void> visit(String? uid, {bool active = true}) async {
+      await t.pumpWidget(
+        ChangeNotifierProvider.value(
+          value: repo,
+          child: MaterialApp(
+            home: Scaffold(
+              body: MyPicksPreview(
+                ownerUid: uid,
+                offerRegistration: active,
+                onTap: () => registrations++,
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+    }
+
+    final action = find.text('推しを登録する');
+    await visit(null);
+    expect(action, findsNothing);
+    await visit('alice', active: false);
+    expect(action, findsNothing);
+    await visit('alice');
+    expect(action, findsOneWidget);
+    await t.tap(find.text('閉じる'));
+    await t.pumpAndSettle();
+    expect(registrations, 0);
+    await t.pumpWidget(const SizedBox());
+    await visit('alice');
+    expect(action, findsNothing);
+    await visit('bob');
+    expect(action, findsOneWidget);
+    await t.tap(action);
+    await t.pumpAndSettle();
+    expect(registrations, 1);
+    await visit('bob', active: false);
+    await visit('bob');
+    expect(action, findsNothing);
+    revision = 2;
+    await visit('past-owner');
+    expect(action, findsNothing);
   });
 
   testWidgets('ホームともっとみるから公開プロフィールの2グループを読める', (t) async {
