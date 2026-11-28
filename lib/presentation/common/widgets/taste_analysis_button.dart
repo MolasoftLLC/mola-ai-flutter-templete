@@ -20,6 +20,9 @@ class TasteAnalysisButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.amber.shade700,
         foregroundColor: Colors.white,
+        disabledBackgroundColor: const Color(0xFF2E4057),
+        disabledForegroundColor: const Color(0xFFCCD5E1),
+        disabledIconColor: const Color(0xFFCCD5E1),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),

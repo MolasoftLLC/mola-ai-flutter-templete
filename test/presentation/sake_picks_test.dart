@@ -397,6 +397,20 @@ void main() {
     expect(t.testTextInput.isVisible, isFalse);
     await t.tap(find.text('庭のうぐいす'));
     await t.pumpAndSettle();
+    final analysisButton = t.widget<ElevatedButton>(
+      find.widgetWithText(ElevatedButton, '推しから好みを解析'),
+    );
+    expect(analysisButton.onPressed, isNull);
+    const disabled = {WidgetState.disabled};
+    final style = analysisButton.style!;
+    final background = style.backgroundColor!.resolve(disabled)!;
+    for (final color in [style.foregroundColor, style.iconColor]) {
+      final foreground = color!.resolve(disabled)!;
+      final contrast =
+          (foreground.computeLuminance() + 0.05) /
+          (background.computeLuminance() + 0.05);
+      expect(contrast, greaterThanOrEqualTo(4.5));
+    }
     await t.tap(find.byTooltip('推しを編集').last);
     await t.pumpAndSettle();
     await t.tap(find.text('ひとことを編集'));
