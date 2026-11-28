@@ -18,6 +18,11 @@ class SakePickList {
       username = json['username'] as String,
       iconUrl = json['iconUrl'] as String?,
       revision = json['revision'] as int? ?? 0,
+      isOwner = json['isOwner'] == true,
+      related = (json['related'] as List? ?? const [])
+          .map((r) => SakePickList.fromJson(r))
+          .where((r) => r.id != null && r.slots.nonNulls.isNotEmpty)
+          .toList(),
       sharesTaste = json['sharesTaste'] == true,
       tasteProfile = json['tasteProfile'] is Map<String, dynamic>
           ? TastePreferenceProfile.tryFromJson(json['tasteProfile'])
@@ -39,6 +44,8 @@ class SakePickList {
   final String? iconUrl;
   final int revision;
   final bool sharesTaste;
+  final bool isOwner;
+  final List<SakePickList> related;
   final TastePreferenceProfile? tasteProfile;
   final List<SakePick?> slots;
 }
@@ -59,6 +66,7 @@ class SakePicksRepository extends ChangeNotifier {
     Map<String, dynamic>? body,
     int? before,
     bool similar = false,
+    bool includeRelated = false,
   }) async {
     final client = api.client;
     final res = await client
@@ -71,6 +79,7 @@ class SakePicksRepository extends ChangeNotifier {
             parameters: {
               if (before != null) 'before': before,
               if (similar) 'sort': 'similar',
+              if (includeRelated) 'include': 'related',
             },
           ),
         )
@@ -99,8 +108,9 @@ class SakePicksRepository extends ChangeNotifier {
     );
   }
 
-  Future<SakePickList> detail(int id) async =>
-      SakePickList.fromJson(await _request('GET', '/$id'));
+  Future<SakePickList> detail(int id) async => SakePickList.fromJson(
+    await _request('GET', '/$id', includeRelated: true),
+  );
   Future<SakePickList> mine() async =>
       SakePickList.fromJson(await _request('GET', '/me'));
   Future<SakePickList> save(

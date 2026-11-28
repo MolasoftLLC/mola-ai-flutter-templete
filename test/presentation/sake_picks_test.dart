@@ -1,3 +1,4 @@
+import 'package:mola_gemini_flutter_template/presentation/common/widgets/preference_radar_chart.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mola_gemini_flutter_template/domain/eintities/response/sake_menu_recognition_response/sake_menu_recognition_response.dart';
@@ -349,7 +350,103 @@ void main() {
     expect(find.text('夏の定番').hitTestable(), findsOneWidget);
     expect(find.bySemanticsLabel('推し4本'), findsOneWidget);
     expect(find.text('ゆっくり飲みたい一本'), findsOneWidget);
-    expect(paths.last, '/api/sake-picks/7');
+    expect(paths.last, '/api/sake-picks/7?include=related');
+  });
+
+  testWidgets('公開プロフィールの軸が中央に揃い、本人は編集でき、関連先は別人になる', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    final peer = {
+      'id': 8,
+      'username': 'はる',
+      'picks': [pick(3, 21, '春鹿', '')],
+    };
+    final mine = {
+      'id': 7,
+      'username': 'さくら',
+      'isOwner': true,
+      'sharesTaste': true,
+      'tasteProfile': {
+        for (final key in [
+          'fruity',
+          'sweetness',
+          'acidity',
+          'umami',
+          'kire',
+          'spiciness',
+        ])
+          key: .5,
+      },
+      'picks': [pick(3, 22, '七田', '')],
+      'related': [peer],
+    };
+    final repo = SakePicksRepository(
+      ApiClient.create(
+        ChopperClient(
+          baseUrl: Uri.parse('https://test.invalid/api'),
+          converter: const JsonConverter(),
+          client: MockClient(
+            (req) async => http.Response.bytes(
+              utf8.encode(
+                jsonEncode(req.url.path.endsWith('/8') ? peer : mine),
+              ),
+              200,
+              headers: {'content-type': 'application/json'},
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: repo),
+          Provider.value(value: AuthState(user: _User())),
+        ],
+        child: const MaterialApp(
+          locale: Locale('ja'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PickProfilePage(id: 7),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    final radar = find.byType(PreferenceRadarChart);
+    final plot = find
+        .descendant(of: radar, matching: find.byType(CustomPaint))
+        .first;
+    final center = t.getCenter(plot);
+    final labels = AppLocalizations.of(t.element(radar));
+    Offset label(String value) => t.getCenter(find.text(value));
+    expect(center.dx, closeTo(195, 1));
+    expect(t.getSize(plot).width, lessThan(250));
+    expect(label(labels.axisFruity).dx, closeTo(center.dx, 1));
+    expect(label(labels.axisUmami).dx, closeTo(center.dx, 1));
+    expect(
+      label(labels.axisSweetness).dy,
+      closeTo(label(labels.axisSpiciness).dy, 1),
+    );
+    expect(
+      label(labels.axisAcidity).dy,
+      closeTo(label(labels.axisFinish).dy, 1),
+    );
+    expect(label(labels.axisSweetness).dx, greaterThan(center.dx));
+    await t.tap(find.text('編集'));
+    await t.pumpAndSettle();
+    expect(find.byType(PicksEditor), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.text('はるさんの推し'));
+    await t.tap(find.text('はるさんの推し'));
+    await t.pumpAndSettle();
+    expect(find.text('編集'), findsNothing);
+    expect(find.text('はるさんの推し'), findsOneWidget);
+    expect(find.text('この人と好みが近い人の推し7本'), findsNothing);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 1));
   });
 
   testWidgets('保存酒が空でも検索でき、未紐付けの酒は名前で候補を確認できる', (t) async {

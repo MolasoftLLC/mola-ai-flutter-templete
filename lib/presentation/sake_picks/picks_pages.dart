@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'picks_editor.dart';
 import '../../common/utils/sake_image_utils.dart';
 import '../../domain/notifier/auth/auth_notifier.dart';
 import '../../domain/repository/place_map_repository.dart';
@@ -455,94 +456,163 @@ class _PickProfilePageState extends State<PickProfilePage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: picksIndigo,
-    appBar: const PrimaryAppBar(title: '公開プロフィール'),
-    body: FutureBuilder<SakePickList>(
+  Widget build(BuildContext context) {
+    final uid = context.watch<AuthState>().user?.uid;
+    return FutureBuilder<SakePickList>(
       future: data,
-      builder: (context, s) {
-        if (s.connectionState != ConnectionState.done) {
-          return const Center(
-            child: CircularProgressIndicator(color: Color(0xFFDEC59C)),
-          );
-        }
-        if (!s.hasData) {
-          return Center(
-            child: TextButton(
-              style: TextButton.styleFrom(foregroundColor: Colors.white),
-              onPressed: () => setState(
-                () => data = context.read<SakePicksRepository>().detail(
-                  widget.id,
-                ),
-              ),
-              child: Text(
-                '${s.error ?? "取得できませんでした"}\nもう一度読み込む',
-                textAlign: TextAlign.center,
-              ),
-            ),
-          );
-        }
-        final list = s.requireData;
-        return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 40),
-          children: [
-            const Text(
-              '至高の7本',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: 'SakeSeal',
-                color: Color(0xFFFAF2DE),
-                fontSize: 38,
-                letterSpacing: 2,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _AuthorIcon(list.iconUrl, radius: 13),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    '${list.username}さんの推し',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Color(0xFFE5DEC9),
-                      fontSize: 14,
-                    ),
+      builder: (context, s) => Scaffold(
+        backgroundColor: picksIndigo,
+        appBar: PrimaryAppBar(
+          title: '公開プロフィール',
+          actions: [
+            if (s.connectionState == ConnectionState.done &&
+                s.data?.isOwner == true &&
+                uid != null)
+              TextButton(
+                style: TextButton.styleFrom(foregroundColor: Colors.white),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => PicksEditor(ownerUid: uid),
                   ),
                 ),
-              ],
-            ),
-            if (list.tasteProfile case final profile?) ...[
-              const SizedBox(height: 20),
-              const Text(
-                '好みの傾向',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
+                child: const Text('編集'),
               ),
-              PreferenceRadarChart(profile: profile),
-            ],
-            if (list.slots.take(3).nonNulls.isNotEmpty) ...[
-              const PicksIllustratedHeading.signature(),
-              _FeaturedPicks(list.slots.take(3).nonNulls.toList()),
-            ],
-            if (list.slots.skip(3).nonNulls.isNotEmpty) ...[
-              const PicksIllustratedHeading.favorites(),
-              for (final pick in list.slots.skip(3).nonNulls)
-                PickRow(
-                  pick: pick,
-                  onTap: () => openPickProduct(context, pick),
-                ),
-            ],
           ],
-        );
-      },
-    ),
-  );
+        ),
+        body: _body(context, s),
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context, AsyncSnapshot<SakePickList> s) {
+    if (s.connectionState != ConnectionState.done) {
+      return const Center(
+        child: CircularProgressIndicator(color: Color(0xFFDEC59C)),
+      );
+    }
+    if (!s.hasData) {
+      return Center(
+        child: TextButton(
+          style: TextButton.styleFrom(foregroundColor: Colors.white),
+          onPressed: () => setState(
+            () => data = context.read<SakePicksRepository>().detail(widget.id),
+          ),
+          child: Text(
+            '${s.error ?? "取得できませんでした"}\nもう一度読み込む',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+    final list = s.requireData;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 40),
+      children: [
+        const Text(
+          '至高の7本',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontFamily: 'SakeSeal',
+            color: Color(0xFFFAF2DE),
+            fontSize: 38,
+            letterSpacing: 2,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _AuthorIcon(list.iconUrl, radius: 13),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                '${list.username}さんの推し',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Color(0xFFE5DEC9), fontSize: 14),
+              ),
+            ),
+          ],
+        ),
+        if (list.tasteProfile case final profile?) ...[
+          const SizedBox(height: 20),
+          const Text(
+            '好みの傾向',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          ),
+          PreferenceRadarChart(profile: profile, maxSize: 232),
+        ],
+        if (list.slots.take(3).nonNulls.isNotEmpty) ...[
+          const PicksIllustratedHeading.signature(),
+          _FeaturedPicks(list.slots.take(3).nonNulls.toList()),
+        ],
+        if (list.slots.skip(3).nonNulls.isNotEmpty) ...[
+          const PicksIllustratedHeading.favorites(),
+          for (final pick in list.slots.skip(3).nonNulls)
+            PickRow(pick: pick, onTap: () => openPickProduct(context, pick)),
+        ],
+        if (list.related.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          const Divider(color: Color(0xFF47566A)),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: Text(
+              'この人と好みが近い人の推し7本',
+              style: TextStyle(
+                color: Color(0xFFFAF2DE),
+                fontWeight: FontWeight.bold,
+                fontSize: 17,
+              ),
+            ),
+          ),
+          for (final related in list.related)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _RelatedPickTile(related),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
+class _RelatedPickTile extends StatelessWidget {
+  const _RelatedPickTile(this.list);
+  final SakePickList list;
+
+  @override
+  Widget build(BuildContext context) {
+    final picks = list.slots.nonNulls;
+    return Material(
+      color: const Color(0xFF1B304B),
+      borderRadius: BorderRadius.circular(12),
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => PickProfilePage(id: list.id!),
+          ),
+        ),
+        leading: PickPhoto(picks.first, width: 40, height: 48),
+        title: Text(
+          '${list.username}さんの推し',
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        subtitle: Text(
+          picks.take(3).map((p) => p.sake.name).join('、'),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: Color(0xFFC7D0DD)),
+        ),
+        trailing: const Icon(Icons.chevron_right, color: Color(0xFFDEC59C)),
+      ),
+    );
+  }
 }
 
 class PicksIllustratedHeading extends StatelessWidget {

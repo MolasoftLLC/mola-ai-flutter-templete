@@ -5,8 +5,13 @@ import '../../../common/localization/localization_extensions.dart';
 import '../../../domain/eintities/preferences/taste_preference_profile.dart';
 
 class PreferenceRadarChart extends StatelessWidget {
-  const PreferenceRadarChart({super.key, required this.profile});
+  const PreferenceRadarChart({
+    super.key,
+    required this.profile,
+    this.maxSize = 280,
+  });
   final TastePreferenceProfile profile;
+  final double maxSize;
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +53,14 @@ class PreferenceRadarChart extends StatelessWidget {
         value: profile.spiciness,
       ),
     ];
-    return _PreferenceRadarChart(axes: axes);
+    return _PreferenceRadarChart(axes: axes, maxSize: maxSize);
   }
 }
 
 class _PreferenceRadarChart extends StatefulWidget {
-  const _PreferenceRadarChart({required this.axes});
+  const _PreferenceRadarChart({required this.axes, required this.maxSize});
+
+  final double maxSize;
 
   final List<_PreferenceAxisData> axes;
 
@@ -92,49 +99,50 @@ class _PreferenceRadarChartState extends State<_PreferenceRadarChart>
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final size = math.min(constraints.maxWidth, 280.0);
-        final chartRadius = size / 2 * 0.72;
-        final labelRadius = chartRadius + 30;
-        final labelWidth = 68.0;
-
-        return VisibilityDetector(
-          key: _visibilityKey,
-          onVisibilityChanged: (info) {
-            _isVisible = info.visibleFraction > 0.35;
-            if (!_hasAnimated && _isVisible) {
-              _hasAnimated = true;
-              _controller.forward();
-            }
-          },
-          child: SizedBox(
-            width: size,
-            height: size + 40,
-            child: AnimatedBuilder(
-              animation: _animation,
-              builder: (context, _) {
-                return Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    CustomPaint(
-                      size: Size(size, size),
-                      painter: _PreferenceRadarPainter(
-                        axes: widget.axes,
-                        chartRadius: chartRadius,
-                        progress: _animation.value,
+        final width = math.min(constraints.maxWidth, widget.maxSize);
+        final radius = width * .32;
+        // ListView children receive a tight width. Center the drawing and labels
+        // together in the same bounded canvas, even on wide screens.
+        return Center(
+          child: VisibilityDetector(
+            key: _visibilityKey,
+            onVisibilityChanged: (info) {
+              _isVisible = info.visibleFraction > 0.35;
+              if (!_hasAnimated && _isVisible) {
+                _hasAnimated = true;
+                _controller.forward();
+              }
+            },
+            child: SizedBox(
+              width: width,
+              height: radius * 2 + 56,
+              child: AnimatedBuilder(
+                animation: _animation,
+                builder: (context, _) {
+                  return Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: _PreferenceRadarPainter(
+                            axes: widget.axes,
+                            chartRadius: radius,
+                            progress: _animation.value,
+                          ),
+                        ),
                       ),
-                    ),
-                    for (var i = 0; i < widget.axes.length; i++)
-                      _buildAxisLabel(
-                        widget.axes[i].title,
-                        size,
-                        labelRadius,
-                        labelWidth,
-                        i,
-                        widget.axes.length,
-                      ),
-                  ],
-                );
-              },
+                      for (var i = 0; i < widget.axes.length; i++)
+                        _buildAxisLabel(
+                          widget.axes[i].title,
+                          radius,
+                          width,
+                          i,
+                          widget.axes.length,
+                        ),
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         );
@@ -174,32 +182,42 @@ class _PreferenceRadarChartState extends State<_PreferenceRadarChart>
 
   Widget _buildAxisLabel(
     String title,
-    double size,
     double radius,
-    double labelWidth,
+    double width,
     int index,
     int total,
   ) {
     final angle = -math.pi / 2 + (2 * math.pi * index) / total;
-    final dx = math.cos(angle) * radius;
-    final dy = math.sin(angle) * radius;
-
-    final proposedLeft = size / 2 + dx - labelWidth / 2;
-    final proposedTop = size / 2 + dy - 12;
-    final safeLeft = (proposedLeft.clamp(0.0, size - labelWidth)) as double;
-    final safeTop = (proposedTop.clamp(0.0, size - 30)) as double;
-
-    return Positioned(
-      left: safeLeft,
-      top: safeTop,
-      width: labelWidth,
-      child: Text(
-        title,
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
+    final side = math.cos(angle);
+    final isVertical = side.abs() < .01;
+    final vertexX = side * radius;
+    final labelWidth = isVertical
+        ? width * .65
+        : math.max(1.0, width / 2 - vertexX.abs() - 5);
+    final offset = Offset(
+      isVertical ? 0 : vertexX + side.sign * (5 + labelWidth / 2),
+      math.sin(angle) * (radius + (isVertical ? 14 : 0)),
+    );
+    return Transform.translate(
+      offset: offset,
+      child: SizedBox(
+        width: labelWidth,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: isVertical
+              ? Alignment.center
+              : side > 0
+              ? Alignment.centerLeft
+              : Alignment.centerRight,
+          child: Text(
+            title,
+            maxLines: 1,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
       ),
     );
