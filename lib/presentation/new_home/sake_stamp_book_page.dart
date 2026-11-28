@@ -80,6 +80,7 @@ class _SakeStampBookSectionState extends State<SakeStampBookSection> {
             children: [
               HomeSectionTitle(
                 title: _english(context) ? 'My sake stamp book' : '日本酒ご酒印帳',
+                japaneseTitleAsset: 'assets/images/home_heading_stamp.webp',
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),

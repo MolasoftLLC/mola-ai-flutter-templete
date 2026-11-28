@@ -159,6 +159,8 @@ class _NewHomePageState extends State<NewHomePage> {
                   children: [
                     HomeSectionTitle(
                       title: context.l10n.newHomeRecentSakes,
+                      japaneseTitleAsset:
+                          'assets/images/home_heading_recent.webp',
                       onMoreTap: () {
                         AppAnalytics.instance.event(
                           'home',
@@ -276,6 +278,8 @@ class _NewHomePageState extends State<NewHomePage> {
                       children: [
                         HomeSectionTitle(
                           title: context.l10n.newHomeTimeline,
+                          japaneseTitleAsset:
+                              'assets/images/home_heading_timeline.webp',
                           onMoreTap: () {
                             AppAnalytics.instance.event(
                               'home',
@@ -608,6 +612,8 @@ class _HomeRecommendationsState extends State<_HomeRecommendations> {
               children: [
                 HomeSectionTitle(
                   title: 'あなたが好きそうな日本酒',
+                  japaneseTitleAsset:
+                      'assets/images/home_heading_recommendations.webp',
                   onMoreTap: sakes.isEmpty ? null : _refresh,
                   actionLabel: _isRefreshing ? '更新中…' : '再選定',
                   actionAsButton: true,

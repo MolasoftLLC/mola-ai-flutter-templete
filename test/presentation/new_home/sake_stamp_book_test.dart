@@ -1345,8 +1345,8 @@ void main() {
         ),
       );
       expect(
-        tester.getTopLeft(find.text('日本酒ご酒印帳')).dy,
-        lessThan(tester.getTopLeft(find.text('日本酒を旅する')).dy),
+        tester.getTopLeft(find.bySemanticsLabel('日本酒ご酒印帳')).dy,
+        lessThan(tester.getTopLeft(find.bySemanticsLabel('日本酒を旅する')).dy),
       );
       expect(repo.codes.last, 6);
       expect(repo.codes.toSet().difference({1, 6}), isEmpty);

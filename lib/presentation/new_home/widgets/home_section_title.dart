@@ -8,26 +8,52 @@ class HomeSectionTitle extends StatelessWidget {
     this.actionLabel = 'もっとみる',
     this.actionAsButton = false,
     this.titleArt,
+    this.japaneseTitleAsset,
   });
 
   final String title;
   final Widget? titleArt;
+  final String? japaneseTitleAsset;
   final VoidCallback? onMoreTap;
   final String actionLabel;
   final bool actionAsButton;
 
   @override
   Widget build(BuildContext context) {
+    final art =
+        titleArt ??
+        (japaneseTitleAsset != null &&
+                Localizations.localeOf(context).languageCode == 'ja' &&
+                MediaQuery.textScalerOf(context).scale(17) <= 22
+            ? Semantics(
+                container: true,
+                header: true,
+                label: title,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Image.asset(
+                      japaneseTitleAsset!,
+                      height: 33,
+                      fit: BoxFit.contain,
+                      alignment: Alignment.centerLeft,
+                      excludeFromSemantics: true,
+                    ),
+                  ),
+                ),
+              )
+            : null);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          if (titleArt == null)
+          if (art == null)
             Container(width: 5, height: 17, color: const Color(0xFF494949)),
-          if (titleArt == null) const SizedBox(width: 8),
+          if (art == null) const SizedBox(width: 8),
           Expanded(
             child:
-                titleArt ??
+                art ??
                 Text(
                   title,
                   style: const TextStyle(
@@ -37,6 +63,7 @@ class HomeSectionTitle extends StatelessWidget {
                   ),
                 ),
           ),
+          if (art != null && onMoreTap != null) const SizedBox(width: 8),
           if (onMoreTap != null)
             TextButton(
               onPressed: onMoreTap,

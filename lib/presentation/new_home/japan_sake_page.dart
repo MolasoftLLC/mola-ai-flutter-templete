@@ -48,6 +48,7 @@ class _JapanSakeSectionState extends State<JapanSakeSection> {
         children: [
           HomeSectionTitle(
             title: _english(context) ? 'A journey through sake' : '日本酒を旅する',
+            japaneseTitleAsset: 'assets/images/home_heading_journey.webp',
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
