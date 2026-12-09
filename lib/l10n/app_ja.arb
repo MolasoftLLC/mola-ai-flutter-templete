@@ -13,7 +13,13 @@
   "scanMethodGoogleLens": "Google Lens",
   "scanMethodChatGpt": "ChatGPT画像解析",
   "registeredVenueCount": "登録店舗 {count}件",
-  "@registeredVenueCount": {"placeholders": {"count": {"type": "int"}}},
+  "@registeredVenueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "navigationMenuAnalysis": "メニュー解析",
   "navigationRecommendation": "おすすめ",
   "navigationScan": "スキャン",
@@ -81,7 +87,13 @@
   "envyRankingTitle": "羨ましい日本酒ランキング",
   "envyRankingSubtitle": "うらやまが多い投稿ベスト20をチェック",
   "tasteLabel": "味わい: {taste}",
-  "@tasteLabel": {"placeholders": {"taste": {"type": "String"}}},
+  "@tasteLabel": {
+    "placeholders": {
+      "taste": {
+        "type": "String"
+      }
+    }
+  },
   "readMore": "続きを読む",
   "anonymousUser": "名無しユーザー",
   "reportPostTitle": "投稿を報告しますか？",
@@ -105,13 +117,25 @@
   "selectAtLeastOne": "少なくとも1つは選択してください",
   "preferencesChangeAnytime": "マイページからいつでも変更できます！",
   "betaVersion": "ベータ版 {version}",
-  "@betaVersion": {"placeholders": {"version": {"type": "String"}}},
+  "@betaVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "noBottleImages": "保存された酒瓶画像はありません",
   "captureBottleHint": "酒瓶検索で画像を撮影してみましょう",
   "errorOccurred": "エラーが発生しました",
   "unknownSake": "不明な酒",
   "capturedDate": "撮影日: {date}",
-  "@capturedDate": {"placeholders": {"date": {"type": "String"}}},
+  "@capturedDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "deleteBottleImageTitle": "画像を削除",
   "deleteBottleImageDescription": "この酒瓶画像を削除してもよろしいですか？",
   "errorSelectImage": "画像の選択に失敗しました",
@@ -158,7 +182,13 @@
   "achievementEnvyDescription": "うらやまを集めて注目の的になろう",
   "badgeComplete": "コンプリート！バッジを獲得しました",
   "badgeRemaining": "あと{count}回で次のバッジ",
-  "@badgeRemaining": {"placeholders": {"count": {"type": "int"}}},
+  "@badgeRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "badgeStart": "まずは最初の挑戦から始めてみましょう",
   "goldBadge": "ゴールドバッジ",
   "silverBadge": "シルバーバッジ",
@@ -167,11 +197,23 @@
   "totalEnvyPoints": "累計うらやまポイント",
   "mapContributionPoints": "マップ貢献ポイント",
   "mapContributionPointCount": "{count} pt",
-  "@mapContributionPointCount": {"placeholders": {"count": {"type": "int"}}},
+  "@mapContributionPointCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mapContributionHint": "店舗と日本酒の登録で10pt。同じ店舗・同じお酒は初回のみ加算されます。",
   "collectEnvy": "うらやまを集めよう",
   "envyEarnedCount": "これまでに {count} 件のうらやまを獲得しています",
-  "@envyEarnedCount": {"placeholders": {"count": {"type": "int"}}},
+  "@envyEarnedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "envyShareHint": "タイムラインで共有すると仲間からうらやまが届きます",
   "everyonePraises": "みんなが賞賛！",
   "tryCollecting": "集めてみよう",
@@ -185,7 +227,13 @@
   "loginToToggleAutoPost": "ログインすると自動投稿を切り替えられます。",
   "autoPostUpdateFailed": "自動投稿の更新に失敗しました。時間をおいて再試行してください。",
   "autoPostUpdated": "Xへの自動投稿を{status}にしました。",
-  "@autoPostUpdated": {"placeholders": {"status": {"type": "String"}}},
+  "@autoPostUpdated": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "statusOn": "オン",
   "statusOff": "オフ",
   "autoPostDialogTitle": "Xへの自動投稿について",
@@ -225,7 +273,13 @@
   "userFallbackName": "ユーザー",
   "signedIn": "ログイン中",
   "helloUser": "こんにちは{name}さん！",
-  "@helloUser": {"placeholders": {"name": {"type": "String"}}},
+  "@helloUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "authPageTitle": "メールアドレスでログイン・登録",
   "signIn": "ログイン",
   "signUp": "新規登録",
@@ -320,9 +374,21 @@
   "filterByTag": "タグで絞り込む",
   "noAvailableTags": "利用可能なタグがまだありません。",
   "savedSakeLimit": "保存酒は{count}件まで保存できます。不要な保存酒を削除してください。",
-  "@savedSakeLimit": {"placeholders": {"count": {"type": "int"}}},
+  "@savedSakeLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "removedFromSaved": "{name} を保存リストから削除しました",
-  "@removedFromSaved": {"placeholders": {"name": {"type": "String"}}},
+  "@removedFromSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "sakeDetails": "日本酒詳細",
   "price": "価格",
   "recommendationScore": "おすすめ度",
@@ -332,12 +398,24 @@
   "noDetailedInformation": "詳細情報が登録されていません。",
   "processing": "処理中…",
   "savedDate": "保存日 {date}",
-  "@savedDate": {"placeholders": {"date": {"type": "String"}}},
+  "@savedDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "syncedToServer": "サーバーに保存済み",
   "localOnly": "未同期（この端末にのみ保存されています）",
   "notSynced": "未同期",
   "consumedAt": "飲んだ場所・買った場所: {place}",
-  "@consumedAt": {"placeholders": {"place": {"type": "String"}}},
+  "@consumedAt": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "noMatchingTags": "選択中のタグに該当するお酒がありません。",
   "syncToServer": "サーバーへ同期",
   "manualNameSearchHint": "名前を手動で検索可能です",
@@ -351,7 +429,13 @@
   "impressionHint": "味わいや香りの印象を記録しましょう",
   "placeConsumed": "飲んだ場所・買った場所",
   "registeredShop": "登録店舗：{shop}",
-  "@registeredShop": {"placeholders": {"shop": {"type": "String"}}},
+  "@registeredShop": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
   "placeConsumedHint": "タップで店舗の候補から登録！",
   "addConsumedPlace": "店舗を登録",
   "changeConsumedPlace": "登録店舗を変更",
@@ -364,7 +448,13 @@
   "noNearbyPlaces": "近くに候補が見つかりませんでした",
   "noPlaceResults": "一致する場所が見つかりませんでした",
   "useEnteredPlace": "「{place}」を入力する",
-  "@useEnteredPlace": {"placeholders": {"place": {"type": "String"}}},
+  "@useEnteredPlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "placeSearchFailed": "店舗を検索できませんでした。時間をおいて再度お試しください。",
   "locationServicesDisabled": "端末の位置情報をオンにしてください",
   "locationPermissionDenied": "近くのお店を探すには位置情報の許可が必要です",
@@ -408,7 +498,13 @@
   "favoriteSake": "お気に入りのお酒",
   "favoriteEmpty": "まだお気に入りはありません。\n日本酒を検索して♡マークを押してみましょう！",
   "removedFromFavorites": "{name} をお気に入りから削除しました",
-  "@removedFromFavorites": {"placeholders": {"name": {"type": "String"}}},
+  "@removedFromFavorites": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "favoriteDiagnosis": "お気に入りからお酒診断",
   "diagnosisDailyLimit": "診断は1日に3回までです。時間をおいてお試しください。",
   "needMoreFavorites": "もう少しお気に入りのお酒を登録してください。",
@@ -426,7 +522,13 @@
   "deleteMenuHistoryConfirmation": "この解析履歴を削除してもよろしいですか？",
   "delete": "削除",
   "sakeCount": "{count}件の日本酒",
-  "@sakeCount": {"placeholders": {"count": {"type": "int"}}},
+  "@sakeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "enterStoreName": "店舗名を入力",
   "enterStoreNameHint": "店舗名を入力してください",
   "preferenceSearchDescription": "産地や味わいから好きな日本酒を見つけよう！",
@@ -443,10 +545,22 @@
   "askAi": "AIに質問",
   "savedLimitTitle": "保存枠が上限に達しました",
   "savedLimitMessage": "無料会員登録で保存枠が増えます。\n現在の保存上限は{count}件です。\n解析前に会員登録すると無料で保存がもっとできます！",
-  "@savedLimitMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@savedLimitMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "favoriteLimitTitle": "お気に入り枠が上限に達しました",
   "favoriteLimitMessage": "無料会員登録でお気に入り枠が増えます。\n現在の上限は{count}件です。\n会員登録するとお気に入りを無制限に登録できます！",
-  "@favoriteLimitMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@favoriteLimitMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "goToLoginOrRegister": "ログイン・登録へ",
   "adConfirmation": "広告視聴の確認",
   "adFeatureDescription": "広告を視聴すると、特別な機能が利用できます。",
@@ -480,9 +594,21 @@
   "errorEnterSakeName": "日本酒名を入力してください",
   "manualSakeSearchTitle": "酒名を十分に特定できませんでした",
   "manualSakeSearchDescription": "「{query}」で検索し、候補から選んでください。",
-  "@manualSakeSearchDescription": {"placeholders": {"query": {"type": "String"}}},
+  "@manualSakeSearchDescription": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "manualSakeSearchAction": "「{query}」で検索する",
-  "@manualSakeSearchAction": {"placeholders": {"query": {"type": "String"}}},
+  "@manualSakeSearchAction": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "errorSakeNotFound": "日本酒情報が見つかりませんでした",
   "errorSakeFetch": "日本酒情報の取得に失敗しました",
   "errorImageNotFound": "解析に使用する画像が見つかりませんでした",
@@ -532,7 +658,13 @@
   "shareScannedSakeToTimeline": "保存後にタイムラインへ公開する",
   "communityImpressions": "この日本酒を飲んだ人の感想",
   "communityImpressionCount": "感想 {count}件",
-  "@communityImpressionCount": {"placeholders": {"count": {"type": "int"}}},
+  "@communityImpressionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "recentPublicPosts": "最近の公開投稿",
   "sameBrandSakes": "同じ銘柄の日本酒",
   "menuHistorySaveFailed": "解析結果を履歴へ保存できませんでした。結果を残したまま再試行できます。",
@@ -582,5 +714,299 @@
         "type": "String"
       }
     }
-  }
+  },
+  "sakeDetailAnalysisComplete": "解析完了",
+  "sakeDetailRetry": "再試行",
+  "sakeDetailCouldNotLoadDetailsForTheSuggested": "AI候補の詳細情報を取得できませんでした",
+  "sakeDetailASakeIDIsRequiredToLoad": "詳細取得に必要な日本酒IDがありません",
+  "sakeDetailSakeActions": "この日本酒の操作",
+  "sakeDetailSearchForThisNameInYourBrowser": "この名前でブラウザで検索",
+  "sakeDetailEditTimelinePost": "タイムライン投稿を編集",
+  "sakeDetailShareToTimeline": "タイムラインで共有",
+  "sakeDetailChooseAnotherProductFromThisBrand": "同じ銘柄から選び直す",
+  "sakeDetailChangeTheProductLinkedToYourSaved": "自分の保存記録の商品を選び直します",
+  "sakeDetailWrongSakeAnalyzeAgain": "全く違うので再解析",
+  "sakeDetailAnalyzeTheSavedLabelImageAgain": "登録済みのラベル画像でもう一度解析します",
+  "sakeDetailCouldNotOpenTheBrowser": "ブラウザを開けませんでした",
+  "sakeDetailCouldNotLoadProductsFromThisBrand": "同じ銘柄の商品を取得できませんでした。もう一度お試しください。",
+  "sakeDetailThereAreNoOtherRegisteredProductsFrom": "同じ銘柄に選び直せる登録商品がありません。",
+  "sakeDetailChooseAProductFromTheSameBrand": "同じ銘柄の商品から再選択",
+  "sakeDetailYourPhotosPlacesRatingAndNotesWill": "選択後、写真・場所・評価・メモはその商品へ移管されます。",
+  "sakeDetailCouldNotLoadMoreProductsFromThis": "同じ銘柄の商品の続きが取得できませんでした",
+  "sakeDetailCouldNotMoveYourRecordToThe": "保存記録を選択した商品へ移管できませんでした。",
+  "sakeDetailYourPhotosPlacesRatingAndNotesWere": "写真・場所・評価・メモを選択した商品へ移管しました。",
+  "sakeDetailCouldNotChangeTheSelectedProduct": "商品の再選択を完了できませんでした。",
+  "sakeDetailThereIsNoSavedImageToAnalyze": "再解析に使える登録画像がありません。",
+  "sakeDetailYourPhotosPlacesRatingAndNotesWere2": "再解析結果へ写真・場所・評価・メモを移管しました。",
+  "sakeDetailCouldNotStartAnalysisWithTheSaved": "登録画像を使った再解析を開始できませんでした。",
+  "sakeDetailSavedImageNotFound": "登録画像が見つかりません",
+  "sakeDetailCouldNotLoadTheImage": "画像の取得に失敗しました",
+  "sakeDetailCouldNotLoadProductDetails": "詳細情報を取得できませんでした。",
+  "sakeDetailSignInToReport": "報告にはログインが必要です",
+  "sakeDetailPleaseSignInToPreventDuplicateReports": "同じ画像への重複報告を防ぐため、ログインしてください。",
+  "sakeDetailDeleteThisImage": "この画像を削除",
+  "sakeDetailReportThisImage": "この画像を報告",
+  "sakeDetailReportThisImage2": "画像を報告しますか？",
+  "sakeDetailItWillBeRemovedFromProductDetails": "詳細画面とラベル照合用の参照画像から削除されます。",
+  "sakeDetailThisImageWillBeReportedToThe": "不適切な画像として運営に報告します。",
+  "sakeDetailReport": "報告",
+  "sakeDetailImageDeleted": "画像を削除しました。",
+  "sakeDetailImageReported": "画像を報告しました。",
+  "sakeDetailCouldNotCompleteThisAction": "操作を完了できませんでした。",
+  "sakeDetailSignInToRate": "評価にはログインが必要です",
+  "sakeDetailYourReviewWillBePublicWithYour": "表示名とアイコン付きで、みんなの評価に投稿されます。",
+  "sakeDetailPublicReviewDeleted": "公開評価を削除しました。",
+  "sakeDetailYourReviewHasBeenPublished": "みんなの評価に投稿しました。",
+  "sakeDetailCouldNotSaveYourReview": "評価を保存できませんでした。",
+  "sakeDetailPleaseSignInToPreventDuplicateReports2": "同じ評価への重複報告を防ぐため、ログインしてください。",
+  "sakeDetailReportThisReview": "この評価を報告しますか？",
+  "sakeDetailThisPostWillBeReportedToThe": "不適切な投稿として運営に報告します。",
+  "sakeDetailReviewReported": "評価を報告しました。",
+  "sakeDetailCouldNotReportTheReview": "評価を報告できませんでした。",
+  "sakeDetailSaveThisSakeToRecordWhereYou": "このお酒を保存すると、飲んだ場所・買った場所を登録できます。",
+  "sakeDetailCouldNotAddThePlaceToThe": "場所を地図へ登録できませんでした。",
+  "sakeDetailPlaceAddedToTheMap": "場所を地図へ登録しました。",
+  "sakeDetailSignInToShare": "共有にはログインが必要です",
+  "sakeDetailSignInToPreviewYourPublicPost": "ログインすると、公開内容を確認してタイムラインへ投稿できます。",
+  "sakeDetailCouldNotSyncTheSavedRecordNeeded": "共有に必要な保存データを同期できませんでした。",
+  "sakeDetailCouldNotUpdateTheTimelineVisibility": "タイムラインの公開設定を更新できませんでした。",
+  "sakeDetailYourTimelinePostIsNoLongerPublic": "タイムラインでの公開を停止しました。",
+  "sakeDetailTimelinePostUpdated": "タイムライン投稿を更新しました。",
+  "sakeDetailPostedToTheTimeline": "タイムラインへ投稿しました。",
+  "sakeDetailChooseWhereYouDrankOrBoughtIt": "飲んだ場所・買った場所を選ぶ",
+  "sakeDetailReviewAnswersAndSave": "回答を確認して記録する",
+  "sakeDetailLater": "あとで",
+  "sakeDetailChooseAnotherCandidate": "候補を選び直す",
+  "sakeDetailRateThisSake": "このお酒を評価しよう！",
+  "sakeDetailReportImage": "画像を報告",
+  "sakeDetailLoadingProductDetails": "詳細情報を取得中",
+  "sakeDetailAnalyzingTheTasteProfile": "味わいプロフィールを解析中",
+  "sakeDetailRiceVariety": "原料米",
+  "sakeDetailRicePolishingRatio": "精米歩合",
+  "sakeDetailAlcoholContent": "アルコール度数",
+  "sakeDetailAcidity": "酸度",
+  "sakeDetailAminoAcidLevel": "アミノ酸度",
+  "sakeDetailPasteurization": "火入れ",
+  "sakeDetailAvailability": "流通区分",
+  "sakeDetailReleaseSeason": "販売時期",
+  "sakeDetailSweetness": "甘み",
+  "sakeDetailBody": "コク",
+  "sakeDetailCorrectSakeInformation": "お酒の情報を修正",
+  "sakeDetailYourTasteMatch": "あなたの好みマッチ度",
+  "sakeDetailTasteProfile": "味わいプロフィール",
+  "sakeDetailAIEstimate": "AI推定",
+  "sakeDetailOfficialInformation": "公式情報",
+  "sakeDetailReferenceInformation": "参考情報",
+  "sakeDetailAboutThisSake": "このお酒について",
+  "sakeDetailCommunityReviews": "みんなの評価",
+  "sakeDetailTryTheseFoodPairings": "この食事に合うかも！",
+  "sakeDetailAFewDishesSelectedForThisTaste": "味わいプロフィールから選んだ、今日のひと皿です。",
+  "sakeDetailSpecifications": "基本スペック",
+  "sakeDetailRecommendedServingTemperature": "おすすめの温度",
+  "sakeDetailBottleSizesAndReferencePrices": "容量と参考価格",
+  "sakeDetailBottleSizeUnavailable": "容量未登録",
+  "sakeDetailPricesAreForReferenceAndReflectThe": "価格は登録時点の参考情報です。",
+  "sakeDetailBrandAndBrewery": "銘柄・蔵元",
+  "sakeDetailOfficialBreweryWebsite": "蔵元の公式サイト",
+  "sakeDetailViewTheSourceOfThisProductInformation": "商品情報の出典を見る",
+  "sakeDetailViewThisProductOnYahooShopping": "画像の商品をYahoo!ショッピングで見る",
+  "sakeDetailWebServicesByYahooJAPAN": "Webサービス by Yahoo! JAPAN",
+  "sakeDetailAsAnAmazonAssociateSAKEPEDIAEarnsFrom": "Amazonのアソシエイトとして、SAKEPEDIAは適格販売により収入を得ています。",
+  "sakeDetailFindNearbyPlacesServingThisSake": "近くで飲める場所を探す",
+  "sakeDetailCouldNotUpdateYourSavedStatusPlease": "保存状態を変更できませんでした。もう一度お試しください。",
+  "sakeDetailPreviewYourPublicPost": "公開内容を確認",
+  "sakeDetailNameNotSet": "名前未設定",
+  "sakeDetailYourFrontLabelImageWillBePublic": "正面画像を公開します",
+  "sakeDetailPublicCommentOptional": "公開コメント（任意）",
+  "sakeDetailWhatWouldYouLikeToShare": "みんなに伝えたいことを書く",
+  "sakeDetailYourTastingNotesPersonalTagsDrinkingOr": "感想メモ、個人タグ、飲んだ／買った場所、裏ラベル画像は公開されません。\\n「このお酒を評価」は別の公開機能です。",
+  "sakeDetailUpdatePost": "投稿を更新",
+  "sakeDetailPostToTimeline": "タイムラインへ投稿",
+  "sakeDetailMakePrivate": "公開を停止",
+  "sakeDetailSaveThisSake": "このお酒を保存する",
+  "sakeDetailYourRecord": "あなたの記録",
+  "sakeDetailEdit": "編集",
+  "sakeDetailNoDrinkingOrPurchasePlaceRecorded": "飲んだ場所・買った場所は未記録",
+  "sakeDetailEditYourRecord": "あなたの記録を編集",
+  "sakeDetailRecordSaved": "記録を保存しました。",
+  "sakeDetailSignInToSeeHowWellThis": "ログインすると、あなたにおすすめかどうかが分かります！",
+  "sakeDetailCompareYourPreferencesWithThisSakeTo": "好みの傾向とこのお酒を比べて、ぴったり度を表示します。",
+  "sakeDetailRecordNotFound": "記録が見つかりません。",
+  "sakeDetailCouldNotSyncYourSavedSakeTo": "保存酒をサーバーへ同期できませんでした。",
+  "sakeDetailCouldNotSaveCheckYourConnectionAnd": "保存に失敗しました。通信状態を確認してもう一度お試しください。",
+  "sakeDetailYouCanAddUpToThreePhotos": "写真は3枚まで追加できます。",
+  "sakeDetailTakeAPhoto": "カメラで撮る",
+  "sakeDetailChooseFromPhotoLibrary": "写真ライブラリから選ぶ",
+  "sakeDetailCouldNotDeleteThePhoto": "写真を削除できませんでした。",
+  "sakeDetailPhotoDeleted": "写真を削除しました。",
+  "sakeDetailCouldNotDeleteThePhotoPleaseTry": "写真を削除できませんでした。もう一度お試しください。",
+  "sakeDetailSaveThisSakeFirst": "先にこのお酒を記録してください。",
+  "sakeDetailCouldNotAddThePhoto": "写真を追加できませんでした。",
+  "sakeDetailPhotoAdded": "写真を追加しました。",
+  "sakeDetailCouldNotAddThePhotoPleaseTry": "写真を追加できませんでした。もう一度お試しください。",
+  "sakeDetailChooseByCurrentLocationOrPlaceName": "現在地・店舗名から選ぶ",
+  "sakeDetailTags": "タグ",
+  "sakeDetailKeepAMemory": "思い出をのこそう",
+  "sakeDetailTastingNotes": "感想メモ",
+  "sakeDetailRecordTheAromaFlavorAndFoodPairings": "香りや味、食事との相性を残す",
+  "sakeDetailSaving": "保存中…",
+  "sakeDetailSaveRecord": "記録を保存",
+  "sakeDetailDeleteThisPhoto": "この写真を削除しますか？",
+  "sakeDetailThisActionCannotBeUndone": "この操作は取り消せません。",
+  "sakeDetailNoReviewsYet": "まだ評価はありません",
+  "sakeDetailRateThisSake2": "このお酒を評価",
+  "sakeDetailEditYourReview": "自分の評価を編集",
+  "sakeDetailReportThisReview2": "この評価を報告",
+  "sakeDetailYourRatingTasteScoresAndCommentWill": "評価・味わい・コメントは表示名とアイコン付きで公開されます。",
+  "sakeDetailPublicTastingCommentOptional": "みんなに公開する感想（任意）",
+  "sakeDetailSaveAndPublish": "公開して保存",
+  "sakeDetailDeletePublicReview": "公開評価を削除",
+  "sakeDetailBuyThisSake": "このお酒を買う",
+  "sakeDetailAdsAndReferencePrices": "広告・参考価格",
+  "sakeDetailRakuten": "楽天市場",
+  "sakeDetailCouldNotOpenTheLink": "リンクを開けませんでした。",
+  "sakeDetailSashimiAndGrilledWhiteFish": "お刺身・白身魚の塩焼き",
+  "sakeDetailACleanFinishComplementsTheDelicateFlavor": "すっきりしたキレが、魚の繊細な旨みを引き立てます。",
+  "sakeDetailSaltGrilledChickenSkewers": "焼き鳥（塩）",
+  "sakeDetailTheSavoryGrilledFlavorPairsWithA": "香ばしさを受け止めながら、後味を軽やかに整えます。",
+  "sakeDetailSimmeredFishAndDaikon": "ぶり大根・魚の煮付け",
+  "sakeDetailRichUmamiComplementsTheDashiBasedSeasoning": "ふくらみのある旨みが、だしの効いた味付けによく合います。",
+  "sakeDetailMushroomRice": "きのこの炊き込みご飯",
+  "sakeDetailEnjoyRiceDerivedBodyAlongsideEarthyMushroom": "米由来のコクを、きのこの香りと一緒に楽しめます。",
+  "sakeDetailProsciuttoAndCreamCheese": "生ハムとクリームチーズ",
+  "sakeDetailAromaticSakePairsWithGentleSaltinessAnd": "華やかな香りに、ほどよい塩味とミルキーなコクが寄り添います。",
+  "sakeDetailTeriyakiChicken": "鶏の照り焼き",
+  "sakeDetailTheSweetSavorySauceComplementsASoft": "甘辛いタレと重なり、やわらかな余韻を楽しめます。",
+  "sakeDetailUnpasteurized": "生",
+  "sakeDetailTempura": "天ぷら",
+  "sakeDetailRefreshingAcidityBalancesTheRichnessOfFried": "爽やかな酸味が、揚げ物の香ばしさを軽快にまとめます。",
+  "sakeDetailGrilledFishAndSeasonalSideDishes": "焼き魚と季節の小鉢",
+  "sakeDetailGentleFlavorsPairWellWithGrilledFish": "穏やかな味わいなので、だしを生かした小鉢や焼き魚と合わせやすいです。",
+  "sakeDetailPriceUnavailable": "価格未登録",
+  "sakeDetailTaxIncluded": "（税込）",
+  "sakeDetailExcludingTax": "（税別）",
+  "sakeDetailSakeNameCopied": "日本酒名をコピーしました",
+  "sakeDetailTranslatingProductInformationIntoEnglish": "商品情報を英語に翻訳中",
+  "sakeDetailEnglishTranslationIsUnavailablePleaseReloadTo": "英語の翻訳を取得できませんでした。再読み込みしてお試しください。",
+  "sakeDetailNotesAdded": "感想あり",
+  "sakeDetailNoNotes": "感想なし",
+  "sakeDetailRich": "芳醇",
+  "sakeDetailJunmai": "純米酒",
+  "sakeDetailJunmaiGinjo": "純米吟醸酒",
+  "sakeDetailJunmaiDaiginjo": "純米大吟醸酒",
+  "sakeDetailTokubetsuJunmai": "特別純米酒",
+  "sakeDetailDaiginjo": "大吟醸酒",
+  "sakeDetailGinjo": "吟醸酒",
+  "sakeDetailHonjozo": "本醸造酒",
+  "sakeDetailTokubetsuHonjozo": "特別本醸造酒",
+  "sakeDetailFutsushu": "普通酒",
+  "sakeDetailJunmaiGinjo2": "純米吟醸",
+  "sakeDetailJunmaiDaiginjo2": "純米大吟醸",
+  "sakeDetailTokubetsuJunmai2": "特別純米",
+  "sakeDetailDaiginjo2": "大吟醸",
+  "sakeDetailGinjo2": "吟醸",
+  "sakeDetailHonjozo2": "本醸造",
+  "sakeDetailTokubetsuHonjozo2": "特別本醸造",
+  "sakeDetailUnpasteurized2": "生酒",
+  "sakeDetailUnpasteurizedUndiluted": "生原酒",
+  "sakeDetailUndiluted": "原酒",
+  "sakeDetailUnfiltered": "無濾過",
+  "sakeDetailStoredUnpasteurized": "生貯蔵",
+  "sakeDetailPasteurizedBeforeStorage": "生詰",
+  "sakeDetailHiyaoroshi": "ひやおろし",
+  "sakeDetailAkiagari": "秋あがり",
+  "sakeDetailSparkling": "スパークリング",
+  "sakeDetailChilled": "冷酒",
+  "sakeDetailRoomTemperature": "常温",
+  "sakeDetailWarm": "ぬる燗",
+  "sakeDetailHot": "熱燗",
+  "sakeDetailYearRound": "通年",
+  "sakeDetailSeasonal": "季節限定",
+  "sakeDetailSpring": "春",
+  "sakeDetailSummer": "夏",
+  "sakeDetailAutumn": "秋",
+  "sakeDetailWinter": "冬",
+  "sakeDetailPublicName": "公開名: {name}",
+  "@sakeDetailPublicName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sakeDetailPhotoSummary": "写真 {count}枚 ・ {notes}",
+  "@sakeDetailPhotoSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "notes": {
+        "type": "String"
+      }
+    }
+  },
+  "sakeDetailRatingSummary": "みんなの評価 {rating}、{count}件",
+  "@sakeDetailRatingSummary": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sakeDetailReviewCount": "{count}件",
+  "@sakeDetailReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sakeDetailVerifiedDate": "{date}確認",
+  "@sakeDetailVerifiedDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sakeDetailOrangePurpleThisSake": "橙・紫：このお酒",
+  "sakeDetailBlueYourPreferences": "青：あなたの好きな傾向",
+  "sakeDetailMoreFromThisBrand": "同じ銘柄の商品",
+  "sakeDetailCouldNotLoadProductsRetry": "商品を取得できませんでした。再試行",
+  "sakeDetailThereAreNoOtherProductsFromThis": "同じ銘柄のほかの商品はまだありません",
+  "sakeDetailNewestFirst": "新着順",
+  "sakeDetailOldestFirst": "古い順",
+  "sakeDetailBestMatch": "マッチ度順",
+  "sakeDetailCouldNotLoadTasteMatchesRetry": "マッチ度を取得できませんでした。再試行",
+  "sakeDetailViewDetails": "詳細を見る",
+  "sakeDetailYouCanChooseAnotherCandidate": "候補から変更できます",
+  "sakeDetailSelected": "選択中",
+  "sakeDetailChooseThisProduct": "この商品に変更",
+  "sakeDetailSearchAndSelectByName": "名前で探して選ぶ",
+  "sakeDetailAiFoundMoreCandidates": "AIが追加候補を見つけました",
+  "sakeDetailThisInformationIsNotEnoughToIdentify": "この情報だけでは商品を特定できませんでした",
+  "sakeDetailReviewTheNewlyFoundSake": "新発見のお酒を確認",
+  "sakeDetailTakeALabelPhotoToConfirm": "ラベルを撮影して確認",
+  "sakeDetailSakeSummary": "お酒の簡易情報",
+  "sakeDetailSampleFictionalProduct": "サンプル（架空の商品）",
+  "sakeDetailAiEstimateForReference": "AI推定・参考情報",
+  "sakeDetailSetYourPreferencesToSeeYourTaste": "好みを設定するとマッチ度を表示できます。",
+  "sakeDetailSakeCharacteristics": "お酒の特徴",
+  "sakeDetailCouldNotLoadMoreInformationReferTo": "情報を取得できませんでした。読み取った説明を参考にしてください。",
+  "sakeDetailScannedDescription": "読み取った説明",
+  "sakeDetailSortBy": "並び替え：{order}",
+  "@sakeDetailSortBy": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "sakeDetailAroma": "香り",
+  "sakeDetailUmamiAndBody": "旨味・コク",
+  "sakeDetailLight": "軽快",
+  "sakeDetailBalanced": "バランス"
 }

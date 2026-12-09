@@ -1,3 +1,4 @@
+import '../../common/localization/sake_detail_localizations.dart';
 import '../../common/review/review_request_coordinator.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:async';
@@ -99,6 +100,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
   Future<SakeOverview>? _future;
   final ScrollController _scrollController = ScrollController();
   bool _initialized = false;
+  String? _requestedLocale;
   bool _recentViewRecorded = false;
   bool _showCompactHeader = false;
   bool _showFloatingReview = false;
@@ -201,6 +203,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
         _isLensAnalyzing = false;
       });
       _scheduleStampAward(updated);
+      _scheduleMasterEnrichmentPolling(updated);
       // Merge only product information into the current record, preserving edits
       // made to photos, ratings and notes while the analysis was running.
       final notifier = _savedSakeNotifier;
@@ -214,7 +217,10 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
           }),
         );
       }
-      SnackBarUtils.showInfoSnackBar(context, message: '解析完了');
+      SnackBarUtils.showInfoSnackBar(
+        context,
+        message: context.sakeText('解析完了'),
+      );
     } catch (_) {
       if (!mounted || !_acceptLensResult(sakeId, generation)) return;
       setState(() {
@@ -222,11 +228,11 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       });
       SnackBarUtils.showSnackBar(
         context,
-        message: '詳細情報を取得できませんでした',
+        message: context.sakeText('詳細情報を取得できませんでした'),
         duration: const Duration(seconds: 5),
         persist: false,
         action: SnackBarAction(
-          label: '再試行',
+          label: context.sakeText('再試行'),
           onPressed: () {
             if (_acceptLensResult(sakeId, generation)) {
               unawaited(_analyzeLensDetails(sakeId, retry: true));
@@ -254,7 +260,16 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _bindNotifiers();
-    if (_initialized) return;
+    final locale = Localizations.localeOf(context).languageCode;
+    if (_initialized && _requestedLocale == locale) return;
+    if (_initialized) {
+      _lensAnalysisGeneration++;
+      _lensScheduledSakeId = null;
+      _isLensAnalyzing = false;
+    }
+    _requestedLocale = locale;
+    _masterEnrichmentPollTimer?.cancel();
+    _headerOverview = null;
     _initialized = true;
     _isFetchingDetails = true;
     _future = _fetch();
@@ -367,14 +382,17 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
   void _scheduleMasterEnrichmentPolling(SakeOverview overview) {
     _masterEnrichmentPollTimer?.cancel();
     if (!mounted) return;
-    if (!overview.masterEnrichmentPending ||
-        overview.master.tasteProfile != null) {
+    if (!overview.translationPending &&
+        (!overview.masterEnrichmentPending ||
+            overview.master.tasteProfile != null)) {
       return;
     }
     _masterEnrichmentPollCount = 0;
+    var fetching = false;
     _masterEnrichmentPollTimer = Timer.periodic(const Duration(seconds: 2), (
       timer,
     ) async {
+      final requestGeneration = _overviewRequestGeneration;
       final sakeId = _headerOverview?.sake.sakeId ?? widget.venueSake.sakeId;
       if (!mounted ||
           sakeId == null ||
@@ -383,20 +401,25 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
         timer.cancel();
         return;
       }
+      if (fetching) return;
+      fetching = true;
       _masterEnrichmentPollCount += 1;
       try {
         final refreshed = await context
             .read<SakeScanRepository>()
             .fetchOverview(sakeId);
-        if (!mounted) return;
+        if (!mounted || requestGeneration != _overviewRequestGeneration) return;
         setState(() => _headerOverview = refreshed);
         unawaited(_syncOverviewToSavedRecord(refreshed));
-        if (!refreshed.masterEnrichmentPending ||
-            refreshed.master.tasteProfile != null) {
+        if (!refreshed.translationPending &&
+            (!refreshed.masterEnrichmentPending ||
+                refreshed.master.tasteProfile != null)) {
           timer.cancel();
         }
       } catch (_) {
         // 初回の詳細は表示済みなので、次回アクセス時に再試行する。
+      } finally {
+        fetching = false;
       }
     });
   }
@@ -455,41 +478,45 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ListTile(
+            ListTile(
               title: Text(
-                'この日本酒の操作',
-                style: TextStyle(fontWeight: FontWeight.w800),
+                context.sakeText('この日本酒の操作'),
+                style: const TextStyle(fontWeight: FontWeight.w800),
               ),
             ),
             ListTile(
               leading: const Icon(Icons.open_in_browser),
-              title: const Text('この名前でブラウザで検索'),
+              title: Text(context.sakeText('この名前でブラウザで検索')),
               onTap: () => Navigator.pop(sheetContext, 'browser'),
             ),
             ListTile(
               leading: const Icon(Icons.ios_share_outlined),
               title: Text(
-                personalRecord?.isPublic == true ? 'タイムライン投稿を編集' : 'タイムラインで共有',
+                context.sakeText(
+                  personalRecord?.isPublic == true
+                      ? 'タイムライン投稿を編集'
+                      : 'タイムラインで共有',
+                ),
               ),
               onTap: () => Navigator.pop(sheetContext, 'timeline'),
             ),
             if (personalRecord != null) ...[
               ListTile(
                 leading: const Icon(Icons.format_list_bulleted),
-                title: const Text('同じ銘柄から選び直す'),
-                subtitle: const Text('自分の保存記録の商品を選び直します'),
+                title: Text(context.sakeText('同じ銘柄から選び直す')),
+                subtitle: Text(context.sakeText('自分の保存記録の商品を選び直します')),
                 onTap: () => Navigator.pop(sheetContext, 'select'),
               ),
               ListTile(
                 leading: const Icon(Icons.image_search_outlined),
-                title: const Text('全く違うので再解析'),
-                subtitle: const Text('登録済みのラベル画像でもう一度解析します'),
+                title: Text(context.sakeText('全く違うので再解析')),
+                subtitle: Text(context.sakeText('登録済みのラベル画像でもう一度解析します')),
                 onTap: () => Navigator.pop(sheetContext, 'reanalyze'),
               ),
             ],
             ListTile(
               leading: const Icon(Icons.close),
-              title: const Text('キャンセル'),
+              title: Text(context.sakeText('キャンセル')),
               onTap: () => Navigator.pop(sheetContext),
             ),
           ],
@@ -520,7 +547,10 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
         }
       } catch (_) {
         if (mounted) {
-          SnackBarUtils.showWarningSnackBar(context, message: 'ブラウザを開けませんでした');
+          SnackBarUtils.showWarningSnackBar(
+            context,
+            message: context.sakeText('ブラウザを開けませんでした'),
+          );
         }
       }
     } else if (action == 'timeline') {
@@ -544,7 +574,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       if (mounted) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '同じ銘柄の商品を取得できませんでした。もう一度お試しください。',
+          message: context.sakeText('同じ銘柄の商品を取得できませんでした。もう一度お試しください。'),
         );
       }
       return;
@@ -553,7 +583,10 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
     }
     if (!mounted || ModalRoute.of(context)?.isActive == false) return;
     if (products.isEmpty) {
-      SnackBarUtils.showInfoSnackBar(context, message: '同じ銘柄に選び直せる登録商品がありません。');
+      SnackBarUtils.showInfoSnackBar(
+        context,
+        message: context.sakeText('同じ銘柄に選び直せる登録商品がありません。'),
+      );
       return;
     }
     final selected = await showModalBottomSheet<Sake>(
@@ -565,20 +598,20 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Padding(
-                padding: EdgeInsets.fromLTRB(20, 20, 20, 12),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '同じ銘柄の商品から再選択',
-                      style: TextStyle(
+                      context.sakeText('同じ銘柄の商品から再選択'),
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
-                    SizedBox(height: 4),
-                    Text('選択後、写真・場所・評価・メモはその商品へ移管されます。'),
+                    const SizedBox(height: 4),
+                    Text(context.sakeText('選択後、写真・場所・評価・メモはその商品へ移管されます。')),
                   ],
                 ),
               ),
@@ -677,7 +710,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       if (reassigned == null) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '保存記録を選択した商品へ移管できませんでした。',
+          message: context.sakeText('保存記録を選択した商品へ移管できませんでした。'),
         );
         return;
       }
@@ -691,14 +724,14 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       if (mounted) {
         SnackBarUtils.showInfoSnackBar(
           context,
-          message: '写真・場所・評価・メモを選択した商品へ移管しました。',
+          message: context.sakeText('写真・場所・評価・メモを選択した商品へ移管しました。'),
         );
       }
     } catch (_) {
       if (mounted) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '商品の再選択を完了できませんでした。',
+          message: context.sakeText('商品の再選択を完了できませんでした。'),
         );
       }
     } finally {
@@ -712,7 +745,10 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
         ?.where((path) => path.trim().isNotEmpty)
         .toList(growable: false);
     if (imagePaths == null || imagePaths.isEmpty) {
-      SnackBarUtils.showWarningSnackBar(context, message: '再解析に使える登録画像がありません。');
+      SnackBarUtils.showWarningSnackBar(
+        context,
+        message: context.sakeText('再解析に使える登録画像がありません。'),
+      );
       return;
     }
     setState(() => _isCorrectingProduct = true);
@@ -743,14 +779,14 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       if (mounted) {
         SnackBarUtils.showInfoSnackBar(
           context,
-          message: '再解析結果へ写真・場所・評価・メモを移管しました。',
+          message: context.sakeText('再解析結果へ写真・場所・評価・メモを移管しました。'),
         );
       }
     } catch (_) {
       if (mounted) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '登録画像を使った再解析を開始できませんでした。',
+          message: context.sakeText('登録画像を使った再解析を開始できませんでした。'),
         );
       }
     } finally {
@@ -788,16 +824,19 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
   }
 
   String _detailErrorMessage(Object? error) {
-    if (error is SakeCandidateResolutionException) return error.message;
-    return '詳細情報を取得できませんでした。';
+    if (error is SakeCandidateResolutionException &&
+        Localizations.localeOf(context).languageCode == 'ja') {
+      return error.message;
+    }
+    return context.sakeText('詳細情報を取得できませんでした。');
   }
 
   Future<void> _handleCommunityImage(SakeCommunityImage image) async {
     if (!image.isOwner && context.read<AuthRepository>().currentUser == null) {
       await GuestLimitDialog.show(
         context,
-        title: '報告にはログインが必要です',
-        message: '同じ画像への重複報告を防ぐため、ログインしてください。',
+        title: context.sakeText('報告にはログインが必要です'),
+        message: context.sakeText('同じ画像への重複報告を防ぐため、ログインしてください。'),
       );
       return;
     }
@@ -812,7 +851,9 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
               leading: Icon(
                 image.isOwner ? Icons.delete_outline : Icons.flag_outlined,
               ),
-              title: Text(image.isOwner ? 'この画像を削除' : 'この画像を報告'),
+              title: Text(
+                context.sakeText(image.isOwner ? 'この画像を削除' : 'この画像を報告'),
+              ),
               onTap: () => Navigator.pop(
                 sheetContext,
                 image.isOwner ? 'delete' : 'report',
@@ -820,7 +861,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
             ),
             ListTile(
               leading: const Icon(Icons.close),
-              title: const Text('キャンセル'),
+              title: Text(context.sakeText('キャンセル')),
               onTap: () => Navigator.pop(sheetContext),
             ),
           ],
@@ -831,20 +872,22 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(action == 'delete' ? '画像を削除しますか？' : '画像を報告しますか？'),
+        title: Text(
+          context.sakeText(action == 'delete' ? '画像を削除しますか？' : '画像を報告しますか？'),
+        ),
         content: Text(
           action == 'delete'
-              ? '詳細画面とラベル照合用の参照画像から削除されます。'
-              : '不適切な画像として運営に報告します。',
+              ? context.sakeText('詳細画面とラベル照合用の参照画像から削除されます。')
+              : context.sakeText('不適切な画像として運営に報告します。'),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('キャンセル'),
+            child: Text(context.sakeText('キャンセル')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(action == 'delete' ? '削除' : '報告'),
+            child: Text(context.sakeText(action == 'delete' ? '削除' : '報告')),
           ),
         ],
       ),
@@ -860,12 +903,17 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       if (mounted) {
         SnackBarUtils.showInfoSnackBar(
           context,
-          message: action == 'delete' ? '画像を削除しました。' : '画像を報告しました。',
+          message: context.sakeText(
+            action == 'delete' ? '画像を削除しました。' : '画像を報告しました。',
+          ),
         );
       }
     } catch (_) {
       if (mounted) {
-        SnackBarUtils.showWarningSnackBar(context, message: '操作を完了できませんでした。');
+        SnackBarUtils.showWarningSnackBar(
+          context,
+          message: context.sakeText('操作を完了できませんでした。'),
+        );
       }
     }
   }
@@ -877,8 +925,8 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
     if (context.read<AuthRepository>().currentUser == null) {
       await GuestLimitDialog.show(
         context,
-        title: '評価にはログインが必要です',
-        message: '表示名とアイコン付きで、みんなの評価に投稿されます。',
+        title: context.sakeText('評価にはログインが必要です'),
+        message: context.sakeText('表示名とアイコン付きで、みんなの評価に投稿されます。'),
       );
       return;
     }
@@ -905,12 +953,17 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       if (mounted) {
         SnackBarUtils.showInfoSnackBar(
           context,
-          message: draft.delete ? '公開評価を削除しました。' : 'みんなの評価に投稿しました。',
+          message: context.sakeText(
+            draft.delete ? '公開評価を削除しました。' : 'みんなの評価に投稿しました。',
+          ),
         );
       }
     } catch (_) {
       if (mounted) {
-        SnackBarUtils.showWarningSnackBar(context, message: '評価を保存できませんでした。');
+        SnackBarUtils.showWarningSnackBar(
+          context,
+          message: context.sakeText('評価を保存できませんでした。'),
+        );
       }
     }
   }
@@ -919,24 +972,24 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
     if (context.read<AuthRepository>().currentUser == null) {
       await GuestLimitDialog.show(
         context,
-        title: '報告にはログインが必要です',
-        message: '同じ評価への重複報告を防ぐため、ログインしてください。',
+        title: context.sakeText('報告にはログインが必要です'),
+        message: context.sakeText('同じ評価への重複報告を防ぐため、ログインしてください。'),
       );
       return;
     }
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('この評価を報告しますか？'),
-        content: const Text('不適切な投稿として運営に報告します。'),
+        title: Text(context.sakeText('この評価を報告しますか？')),
+        content: Text(context.sakeText('不適切な投稿として運営に報告します。')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('キャンセル'),
+            child: Text(context.sakeText('キャンセル')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('報告'),
+            child: Text(context.sakeText('報告')),
           ),
         ],
       ),
@@ -949,11 +1002,17 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       );
       await _reload();
       if (mounted) {
-        SnackBarUtils.showInfoSnackBar(context, message: '評価を報告しました。');
+        SnackBarUtils.showInfoSnackBar(
+          context,
+          message: context.sakeText('評価を報告しました。'),
+        );
       }
     } catch (_) {
       if (mounted) {
-        SnackBarUtils.showWarningSnackBar(context, message: '評価を報告できませんでした。');
+        SnackBarUtils.showWarningSnackBar(
+          context,
+          message: context.sakeText('評価を報告できませんでした。'),
+        );
       }
     }
   }
@@ -967,7 +1026,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
     if (notifier == null || record == null) {
       SnackBarUtils.showInfoSnackBar(
         context,
-        message: 'このお酒を保存すると、飲んだ場所・買った場所を登録できます。',
+        message: context.sakeText('このお酒を保存すると、飲んだ場所・買った場所を登録できます。'),
       );
       return;
     }
@@ -999,7 +1058,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       if (result == null) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '場所を地図へ登録できませんでした。',
+          message: context.sakeText('場所を地図へ登録できませんでした。'),
         );
         return;
       }
@@ -1010,7 +1069,10 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
         ),
       );
       if (mounted) {
-        SnackBarUtils.showInfoSnackBar(context, message: '場所を地図へ登録しました。');
+        SnackBarUtils.showInfoSnackBar(
+          context,
+          message: context.sakeText('場所を地図へ登録しました。'),
+        );
       }
     }
     if (mounted) await stampSession?.record(context, updated);
@@ -1023,8 +1085,8 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
     if (currentUser == null) {
       await GuestLimitDialog.show(
         context,
-        title: '共有にはログインが必要です',
-        message: 'ログインすると、公開内容を確認してタイムラインへ投稿できます。',
+        title: context.sakeText('共有にはログインが必要です'),
+        message: context.sakeText('ログインすると、公開内容を確認してタイムラインへ投稿できます。'),
       );
       return;
     }
@@ -1049,7 +1111,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       if (record == null || savedId == null || savedId.isEmpty) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '共有に必要な保存データを同期できませんでした。',
+          message: context.sakeText('共有に必要な保存データを同期できませんでした。'),
         );
         return;
       }
@@ -1064,7 +1126,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
               ? record.username!.trim()
               : currentUser.displayName?.trim().isNotEmpty == true
               ? currentUser.displayName!.trim()
-              : 'ユーザー',
+              : context.sakeText('ユーザー'),
         ),
       );
       if (draft == null || !mounted) return;
@@ -1077,7 +1139,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       if (!success) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: 'タイムラインの公開設定を更新できませんでした。',
+          message: context.sakeText('タイムラインの公開設定を更新できませんでした。'),
         );
         return;
       }
@@ -1087,10 +1149,10 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       SnackBarUtils.showInfoSnackBar(
         context,
         message: draft.action == _TimelineShareAction.stop
-            ? 'タイムラインでの公開を停止しました。'
+            ? context.sakeText('タイムラインでの公開を停止しました。')
             : record.isPublic
-            ? 'タイムライン投稿を更新しました。'
-            : 'タイムラインへ投稿しました。',
+            ? context.sakeText('タイムライン投稿を更新しました。')
+            : context.sakeText('タイムラインへ投稿しました。'),
       );
     } on SavedSakeMemberLimitReachedException {
       if (mounted) {
@@ -1188,7 +1250,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
                             ],
                             if (_showCompactHeader)
                               IconButton(
-                                tooltip: '飲んだ場所・買った場所を選ぶ',
+                                tooltip: context.sakeText('飲んだ場所・買った場所を選ぶ'),
                                 icon: const Icon(Icons.location_on_outlined),
                                 onPressed: _selectHeaderPlace,
                               ),
@@ -1262,14 +1324,16 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
                                               : () => _confirmQuestionRecord(
                                                   detailSake,
                                                 ),
-                                          child: const Text('回答を確認して記録する'),
+                                          child: Text(
+                                            context.sakeText('回答を確認して記録する'),
+                                          ),
                                         ),
                                         TextButton(
                                           onPressed: () => setState(
                                             () => _detailQuestionsDismissed =
                                                 true,
                                           ),
-                                          child: const Text('あとで'),
+                                          child: Text(context.sakeText('あとで')),
                                         ),
                                       ],
                                     ),
@@ -1347,13 +1411,13 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
                               child: FilledButton.tonalIcon(
                                 onPressed: () => Navigator.maybePop(context),
                                 icon: const Icon(Icons.arrow_back),
-                                label: const Text('候補を選び直す'),
+                                label: Text(context.sakeText('候補を選び直す')),
                               ),
                             ),
                           FilledButton.icon(
                             onPressed: _reload,
                             icon: const Icon(Icons.refresh),
-                            label: const Text('再試行'),
+                            label: Text(context.sakeText('再試行')),
                           ),
                         ],
                       ),
@@ -1414,7 +1478,7 @@ class _FloatingReviewCta extends StatelessWidget {
                       ),
                     ),
                     icon: const Icon(Icons.star_outline_rounded),
-                    label: const Text('このお酒を評価しよう！'),
+                    label: Text(context.sakeText('このお酒を評価しよう！')),
                   ),
                 ),
               ),
@@ -1580,8 +1644,8 @@ class _CollapsingSakeHeroState extends State<_CollapsingSakeHero> {
                             shape: const CircleBorder(),
                             child: IconButton(
                               tooltip: selectedImage.isOwner
-                                  ? '画像を削除'
-                                  : '画像を報告',
+                                  ? context.sakeText('画像を削除')
+                                  : context.sakeText('画像を報告'),
                               onPressed: () =>
                                   widget.onImageAction(selectedImage),
                               icon: Icon(
@@ -1605,10 +1669,10 @@ class _CollapsingSakeHeroState extends State<_CollapsingSakeHero> {
             top: topInset + 18,
             child: Opacity(
               opacity: expandedProgress,
-              child: const Text(
-                '日本酒詳細',
+              child: Text(
+                context.sakeText('日本酒詳細'),
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -1623,7 +1687,9 @@ class _CollapsingSakeHeroState extends State<_CollapsingSakeHero> {
               top: topInset + 50,
               child: Opacity(
                 opacity: expandedProgress,
-                child: const _ProfileAnalysisProgress(label: '詳細情報を取得中'),
+                child: _ProfileAnalysisProgress(
+                  label: context.sakeText('詳細情報を取得中'),
+                ),
               ),
             ),
           if (!widget.isFetchingDetails &&
@@ -1650,7 +1716,9 @@ class _CollapsingSakeHeroState extends State<_CollapsingSakeHero> {
               top: topInset + 50,
               child: Opacity(
                 opacity: expandedProgress,
-                child: const _ProfileAnalysisProgress(label: '味わいプロフィールを解析中'),
+                child: _ProfileAnalysisProgress(
+                  label: context.sakeText('味わいプロフィールを解析中'),
+                ),
               ),
             ),
           Positioned(
@@ -1693,7 +1761,7 @@ class _CollapsingSakeHeroState extends State<_CollapsingSakeHero> {
                     child: _CopyableSakeName(
                       widget.name?.trim().isNotEmpty == true
                           ? widget.name!
-                          : '日本酒詳細',
+                          : context.sakeText('日本酒詳細'),
                       textAlign: TextAlign.center,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -1735,10 +1803,10 @@ class _Details extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sake = overview?.sake;
+    final sake = overview?.displaySake;
     final detailSake = sake ?? _asSake(fallback);
     final personalRecord = _findSavedSake(savedSakeNotifier, detailSake);
-    final master = overview?.master ?? const SakeMasterDetails();
+    final master = overview?.displayMaster ?? const SakeMasterDetails();
     final profile = master.tasteProfile;
     final preference = Provider.of<MyPageState?>(context)?.tasteProfile;
     final isLoggedIn = Provider.of<AuthState?>(context)?.user != null;
@@ -1773,22 +1841,25 @@ class _Details extends StatelessWidget {
     final tasteAxes = profile == null
         ? const <SakeTasteAxis>[]
         : <SakeTasteAxis>[
-            SakeTasteAxis('フルーティ', profile.fruity),
-            SakeTasteAxis('甘み', profile.sweetness),
-            SakeTasteAxis('酸味', profile.acidity),
-            SakeTasteAxis('コク', profile.body ?? profile.umami),
-            SakeTasteAxis('キレ', profile.kire),
-            SakeTasteAxis('辛さ', profile.dryness),
+            SakeTasteAxis(context.sakeText('フルーティ'), profile.fruity),
+            SakeTasteAxis(context.sakeText('甘み'), profile.sweetness),
+            SakeTasteAxis(context.sakeText('酸味'), profile.acidity),
+            SakeTasteAxis(
+              context.sakeText('コク'),
+              profile.body ?? profile.umami,
+            ),
+            SakeTasteAxis(context.sakeText('キレ'), profile.kire),
+            SakeTasteAxis(context.sakeText('辛さ'), profile.dryness),
           ];
     final preferenceAxes = profile == null || preference == null
         ? null
         : <SakeTasteAxis>[
-            SakeTasteAxis('フルーティ', preference.fruity),
-            SakeTasteAxis('甘み', preference.sweetness),
-            SakeTasteAxis('酸味', preference.acidity),
-            SakeTasteAxis('コク', preference.umami),
-            SakeTasteAxis('キレ', preference.kire),
-            SakeTasteAxis('辛さ', preference.spiciness),
+            SakeTasteAxis(context.sakeText('フルーティ'), preference.fruity),
+            SakeTasteAxis(context.sakeText('甘み'), preference.sweetness),
+            SakeTasteAxis(context.sakeText('酸味'), preference.acidity),
+            SakeTasteAxis(context.sakeText('コク'), preference.umami),
+            SakeTasteAxis(context.sakeText('キレ'), preference.kire),
+            SakeTasteAxis(context.sakeText('辛さ'), preference.spiciness),
           ];
     final pairings = _pairingsFor(
       profile: profile,
@@ -1830,7 +1901,7 @@ class _Details extends StatelessWidget {
                         const SizedBox(width: 8),
                         IconButton(
                           key: const Key('sake-product-correction-menu'),
-                          tooltip: 'お酒の情報を修正',
+                          tooltip: context.sakeText('お酒の情報を修正'),
                           onPressed: isCorrectingProduct
                               ? null
                               : () => onCorrection(overview!, personalRecord),
@@ -1873,9 +1944,9 @@ class _Details extends StatelessWidget {
             if (!(overview?.isProvisional ?? false) &&
                 preferenceAxes == null &&
                 !isLoggedIn)
-              const _Section(
-                title: 'あなたの好みマッチ度',
-                child: _LoginRecommendationPrompt(),
+              _Section(
+                title: context.sakeText('あなたの好みマッチ度'),
+                child: const _LoginRecommendationPrompt(),
               ),
             if (overview != null && detailSake.sakeId != null)
               _Section(
@@ -1888,7 +1959,7 @@ class _Details extends StatelessWidget {
                 master.tasteTags.isNotEmpty ||
                 master.aromaTags.isNotEmpty)
               _Section(
-                title: '味わいプロフィール',
+                title: context.sakeText('味わいプロフィール'),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1924,9 +1995,23 @@ class _Details extends StatelessWidget {
                   ],
                 ),
               ),
-            if (description != null && description.trim().isNotEmpty)
+            if (overview?.translationPending == true)
               _Section(
-                title: 'このお酒について',
+                child: _ProfileAnalysisProgress(
+                  label: context.sakeText('商品情報を英語に翻訳中'),
+                ),
+              ),
+            if (overview?.translationStatus == 'unavailable')
+              _Section(
+                child: Text(
+                  context.sakeText('英語の翻訳を取得できませんでした。再読み込みしてお試しください。'),
+                ),
+              ),
+            if (overview?.translationPending != true &&
+                description != null &&
+                description.trim().isNotEmpty)
+              _Section(
+                title: context.sakeText('このお酒について'),
                 child: Text(
                   description,
                   style: const TextStyle(
@@ -1967,7 +2052,7 @@ class _Details extends StatelessWidget {
             ),
             if ((detailSake.sakeId ?? 0) > 0)
               _Section(
-                title: 'みんなの評価',
+                title: context.sakeText('みんなの評価'),
                 child: _CommunityReviewsSection(
                   community:
                       overview?.community ?? const SakeCommunitySummary(),
@@ -1977,13 +2062,16 @@ class _Details extends StatelessWidget {
               ),
             if (pairings.isNotEmpty)
               _Section(
-                title: 'この食事に合うかも！',
+                title: context.sakeText('この食事に合うかも！'),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      '味わいプロフィールから選んだ、今日のひと皿です。',
-                      style: TextStyle(color: Color(0xFF647184), height: 1.5),
+                    Text(
+                      context.sakeText('味わいプロフィールから選んだ、今日のひと皿です。'),
+                      style: const TextStyle(
+                        color: Color(0xFF647184),
+                        height: 1.5,
+                      ),
                     ),
                     const SizedBox(height: 10),
                     for (final pairing in pairings)
@@ -1993,7 +2081,7 @@ class _Details extends StatelessWidget {
               ),
             if (specs.isNotEmpty)
               _Section(
-                title: '基本スペック',
+                title: context.sakeText('基本スペック'),
                 child: Column(
                   children: [
                     for (final item in specs.entries)
@@ -2003,7 +2091,7 @@ class _Details extends StatelessWidget {
               ),
             if (master.recommendedTemperatures.isNotEmpty)
               _Section(
-                title: 'おすすめの温度',
+                title: context.sakeText('おすすめの温度'),
                 child: _Tags(
                   values: master.recommendedTemperatures,
                   accent: true,
@@ -2011,7 +2099,7 @@ class _Details extends StatelessWidget {
               ),
             if (master.variants.isNotEmpty)
               _Section(
-                title: '容量と参考価格',
+                title: context.sakeText('容量と参考価格'),
                 child: Column(
                   children: [
                     for (final variant in master.variants)
@@ -2027,13 +2115,13 @@ class _Details extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 variant.volumeMl == null
-                                    ? '容量未登録'
+                                    ? context.sakeText('容量未登録')
                                     : '${variant.volumeMl} ml',
                               ),
                             ),
                             Flexible(
                               child: Text(
-                                _price(variant),
+                                _price(variant, context),
                                 style: const TextStyle(
                                   color: _navy,
                                   fontWeight: FontWeight.w700,
@@ -2043,16 +2131,19 @@ class _Details extends StatelessWidget {
                           ],
                         ),
                       ),
-                    const Text(
-                      '価格は登録時点の参考情報です。',
-                      style: TextStyle(fontSize: 11, color: Color(0xFF647184)),
+                    Text(
+                      context.sakeText('価格は登録時点の参考情報です。'),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFF647184),
+                      ),
                     ),
                   ],
                 ),
               ),
             if (breweryName != null || overview?.brand.name != null)
               _Section(
-                title: '銘柄・蔵元',
+                title: context.sakeText('銘柄・蔵元'),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -2073,7 +2164,7 @@ class _Details extends StatelessWidget {
                     if (overview?.brewery.officialUrl != null)
                       _WebLink(
                         url: overview!.brewery.officialUrl!,
-                        label: '蔵元の公式サイト',
+                        label: context.sakeText('蔵元の公式サイト'),
                       ),
                   ],
                 ),
@@ -2081,24 +2172,28 @@ class _Details extends StatelessWidget {
             if (master.officialUrl != null || master.sourceUrl != null)
               _WebLink(
                 url: master.officialUrl ?? master.sourceUrl!,
-                label: '商品情報の出典を見る',
+                label: context.sakeText('商品情報の出典を見る'),
                 compact: true,
               ),
             if (master.verifiedAt != null)
               Text(
-                '${DateFormat('yyyy年M月d日').format(master.verifiedAt!)}確認',
+                context.l10n.sakeDetailVerifiedDate(
+                  DateFormat.yMMMd(
+                    Localizations.localeOf(context).toLanguageTag(),
+                  ).format(master.verifiedAt!),
+                ),
                 style: const TextStyle(color: Color(0xFF616161), fontSize: 12),
               ),
             if (master.imageSource == 'yahoo_shopping') ...[
               if (master.imageProductUrl != null)
                 _WebLink(
                   url: master.imageProductUrl!,
-                  label: '画像の商品をYahoo!ショッピングで見る',
+                  label: context.sakeText('画像の商品をYahoo!ショッピングで見る'),
                   compact: true,
                 ),
-              const _WebLink(
+              _WebLink(
                 url: 'https://developer.yahoo.co.jp/sitemap/',
-                label: 'Webサービス by Yahoo! JAPAN',
+                label: context.sakeText('Webサービス by Yahoo! JAPAN'),
                 compact: true,
               ),
             ],
@@ -2109,9 +2204,9 @@ class _Details extends StatelessWidget {
                 compact: true,
               ),
             if (master.amazonOffer != null || master.amazonSearchUrl != null)
-              const Text(
-                'Amazonのアソシエイトとして、SAKEPEDIAは適格販売により収入を得ています。',
-                style: TextStyle(color: Color(0xFF616161), fontSize: 11),
+              Text(
+                context.sakeText('Amazonのアソシエイトとして、SAKEPEDIAは適格販売により収入を得ています。'),
+                style: const TextStyle(color: Color(0xFF616161), fontSize: 11),
               ),
           ],
         ),
@@ -2136,9 +2231,9 @@ class _NearbyVenueButton extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     ),
     icon: const Icon(Icons.location_on, size: 22),
-    label: const Text(
-      '近くで飲める場所を探す',
-      style: TextStyle(fontWeight: FontWeight.w800),
+    label: Text(
+      context.sakeText('近くで飲める場所を探す'),
+      style: const TextStyle(fontWeight: FontWeight.w800),
     ),
     onPressed: () => Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -2199,7 +2294,9 @@ class _MasterSaveButton extends StatelessWidget {
           }
           if (!changed) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('保存状態を変更できませんでした。もう一度お試しください。')),
+              SnackBar(
+                content: Text(context.sakeText('保存状態を変更できませんでした。もう一度お試しください。')),
+              ),
             );
             return;
           }
@@ -2385,15 +2482,17 @@ class _TimelineShareSheetState extends State<_TimelineShareSheet> {
                               ),
                             const SizedBox(height: 6),
                             Text(
-                              '公開名: ${widget.displayName}',
+                              context.l10n.sakeDetailPublicName(
+                                widget.displayName,
+                              ),
                               style: const TextStyle(
                                 color: Color(0xFF647184),
                                 fontSize: 11,
                               ),
                             ),
-                            const Text(
-                              '正面画像を公開します',
-                              style: TextStyle(
+                            Text(
+                              context.sakeText('正面画像を公開します'),
+                              style: const TextStyle(
                                 color: Color(0xFF647184),
                                 fontSize: 11,
                               ),
@@ -2412,15 +2511,17 @@ class _TimelineShareSheetState extends State<_TimelineShareSheet> {
                       FocusManager.instance.primaryFocus?.unfocus(),
                   maxLength: 500,
                   maxLines: 4,
-                  decoration: const InputDecoration(
-                    labelText: '公開コメント（任意）',
-                    hintText: 'みんなに伝えたいことを書く',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: context.sakeText('公開コメント（任意）'),
+                    hintText: context.sakeText('みんなに伝えたいことを書く'),
+                    border: const OutlineInputBorder(),
                   ),
                 ),
-                const Text(
-                  '感想メモ、個人タグ、飲んだ／買った場所、裏ラベル画像は公開されません。\n「このお酒を評価」は別の公開機能です。',
-                  style: TextStyle(
+                Text(
+                  context.sakeText(
+                    '感想メモ、個人タグ、飲んだ／買った場所、裏ラベル画像は公開されません。\n「このお酒を評価」は別の公開機能です。',
+                  ),
+                  style: const TextStyle(
                     color: Color(0xFF647184),
                     fontSize: 12,
                     height: 1.5,
@@ -2441,7 +2542,11 @@ class _TimelineShareSheetState extends State<_TimelineShareSheet> {
                     backgroundColor: _orange,
                   ),
                   icon: const Icon(Icons.ios_share),
-                  label: Text(widget.sake.isPublic ? '投稿を更新' : 'タイムラインへ投稿'),
+                  label: Text(
+                    context.sakeText(
+                      widget.sake.isPublic ? '投稿を更新' : 'タイムラインへ投稿',
+                    ),
+                  ),
                 ),
                 if (widget.sake.isPublic) ...[
                   const SizedBox(height: 8),
@@ -2458,7 +2563,7 @@ class _TimelineShareSheetState extends State<_TimelineShareSheet> {
                       minimumSize: const Size.fromHeight(46),
                       foregroundColor: const Color(0xFFB42318),
                     ),
-                    child: const Text('公開を停止'),
+                    child: Text(context.sakeText('公開を停止')),
                   ),
                 ],
               ],
@@ -2526,7 +2631,7 @@ class _MasterRecordCta extends StatelessWidget {
           textStyle: const TextStyle(fontWeight: FontWeight.w800),
         ),
         icon: const Icon(Icons.bookmark_add_outlined),
-        label: const Text('このお酒を保存する'),
+        label: Text(context.sakeText('このお酒を保存する')),
       ),
     );
   }
@@ -2578,7 +2683,7 @@ Future<void> _addSakeRecord(
       if (context.mounted) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '保存状態を変更できませんでした。もう一度お試しください。',
+          message: context.sakeText('保存状態を変更できませんでした。もう一度お試しください。'),
         );
       }
       return;
@@ -2624,7 +2729,7 @@ class _PersonalRecordSection extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Expanded(child: _SectionHeading(title: 'あなたの記録')),
+            Expanded(child: _SectionHeading(title: context.sakeText('あなたの記録'))),
             TextButton.icon(
               onPressed: () => showSakeRecordEditorSheet(
                 context,
@@ -2632,7 +2737,7 @@ class _PersonalRecordSection extends StatelessWidget {
                 sake: record,
               ),
               icon: const Icon(Icons.edit_outlined, size: 17),
-              label: const Text('編集'),
+              label: Text(context.sakeText('編集')),
             ),
           ],
         ),
@@ -2664,7 +2769,7 @@ class _PersonalRecordSection extends StatelessWidget {
                         Text(
                           location?.trim().isNotEmpty == true
                               ? location!
-                              : '飲んだ場所・買った場所は未記録',
+                              : context.sakeText('飲んだ場所・買った場所は未記録'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -2674,7 +2779,12 @@ class _PersonalRecordSection extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '写真 $photoCount枚 ・ ${hasImpression ? '感想あり' : '感想未入力'}',
+                          context.l10n.sakeDetailPhotoSummary(
+                            photoCount,
+                            hasImpression
+                                ? context.l10n.sakeDetailNotesAdded
+                                : context.l10n.sakeDetailNoNotes,
+                          ),
                           style: const TextStyle(
                             color: Color(0xFF647184),
                             fontSize: 12,
@@ -2767,10 +2877,10 @@ Future<bool> showSakeRecordEditorSheet(
                   padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
                   child: Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'あなたの記録を編集',
-                          style: TextStyle(
+                          context.sakeText('あなたの記録を編集'),
+                          style: const TextStyle(
                             color: _navy,
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
@@ -2778,7 +2888,7 @@ Future<bool> showSakeRecordEditorSheet(
                         ),
                       ),
                       IconButton(
-                        tooltip: '閉じる',
+                        tooltip: context.sakeText('閉じる'),
                         icon: const Icon(Icons.close),
                         onPressed: () => Navigator.of(sheetContext).pop(),
                       ),
@@ -2807,7 +2917,10 @@ Future<bool> showSakeRecordEditorSheet(
     ),
   );
   if (saved == true && context.mounted) {
-    SnackBarUtils.showInfoSnackBar(context, message: '記録を保存しました。');
+    SnackBarUtils.showInfoSnackBar(
+      context,
+      message: context.sakeText('記録を保存しました。'),
+    );
     final updated = notifier.savedSakes
         .where((record) => record.savedId == sake.savedId)
         .firstOrNull;
@@ -2916,16 +3029,19 @@ class _SakeScoreSummary extends StatelessWidget {
       if (averageRating != null)
         Expanded(
           child: Semantics(
-            label: 'みんなの評価 ${averageRating!.toStringAsFixed(1)}、$reviewCount件',
+            label: context.l10n.sakeDetailRatingSummary(
+              averageRating!.toStringAsFixed(1),
+              reviewCount,
+            ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const Text(
-                    'みんなの評価',
+                  Text(
+                    context.sakeText('みんなの評価'),
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -2954,7 +3070,7 @@ class _SakeScoreSummary extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '($reviewCount件)',
+                    context.l10n.sakeDetailReviewCount(reviewCount),
                     style: const TextStyle(color: Colors.white70, fontSize: 11),
                   ),
                 ],
@@ -3012,23 +3128,26 @@ class _LoginRecommendationPrompt extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       border: Border.all(color: const Color(0xFFFFD8B0)),
     ),
-    child: const Row(
+    child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(Icons.auto_awesome_outlined, color: _orange),
-        SizedBox(width: 12),
+        const Icon(Icons.auto_awesome_outlined, color: _orange),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'ログインすると、あなたにおすすめかどうかが分かります！',
-                style: TextStyle(color: _navy, fontWeight: FontWeight.w800),
+                context.sakeText('ログインすると、あなたにおすすめかどうかが分かります！'),
+                style: const TextStyle(
+                  color: _navy,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
-              SizedBox(height: 4),
+              const SizedBox(height: 4),
               Text(
-                '好みの傾向とこのお酒を比べて、ぴったり度を表示します。',
-                style: TextStyle(
+                context.sakeText('好みの傾向とこのお酒を比べて、ぴったり度を表示します。'),
+                style: const TextStyle(
                   color: Color(0xFF647184),
                   fontSize: 12,
                   height: 1.45,
@@ -3179,7 +3298,7 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
         setState(() {
           _saveError = error is PlaceMapException
               ? error.message
-              : '保存に失敗しました。通信状態を確認してもう一度お試しください。';
+              : context.sakeText('保存に失敗しました。通信状態を確認してもう一度お試しください。');
         });
       }
     } finally {
@@ -3204,7 +3323,10 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
   Future<void> _showImageSourceSheet() async {
     if (_isAddingImage || _isSaving || _isChoosingImageSource) return;
     if ((_currentRecord.imagePaths ?? const <String>[]).length >= 3) {
-      SnackBarUtils.showWarningSnackBar(context, message: '写真は3枚まで追加できます。');
+      SnackBarUtils.showWarningSnackBar(
+        context,
+        message: context.sakeText('写真は3枚まで追加できます。'),
+      );
       return;
     }
     _isChoosingImageSource = true;
@@ -3222,12 +3344,12 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
             children: [
               ListTile(
                 leading: const Icon(Icons.photo_camera, color: _navy),
-                title: const Text('カメラで撮る'),
+                title: Text(context.sakeText('カメラで撮る')),
                 onTap: () => Navigator.of(sheetContext).pop(ImageSource.camera),
               ),
               ListTile(
                 leading: const Icon(Icons.photo_library, color: _navy),
-                title: const Text('写真ライブラリから選ぶ'),
+                title: Text(context.sakeText('写真ライブラリから選ぶ')),
                 onTap: () =>
                     Navigator.of(sheetContext).pop(ImageSource.gallery),
               ),
@@ -3253,15 +3375,21 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
       );
       if (!mounted) return;
       if (updated == null) {
-        SnackBarUtils.showWarningSnackBar(context, message: '写真を削除できませんでした。');
+        SnackBarUtils.showWarningSnackBar(
+          context,
+          message: context.sakeText('写真を削除できませんでした。'),
+        );
       } else {
-        SnackBarUtils.showInfoSnackBar(context, message: '写真を削除しました。');
+        SnackBarUtils.showInfoSnackBar(
+          context,
+          message: context.sakeText('写真を削除しました。'),
+        );
       }
     } catch (_) {
       if (mounted) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '写真を削除できませんでした。もう一度お試しください。',
+          message: context.sakeText('写真を削除できませんでした。もう一度お試しください。'),
         );
       }
     } finally {
@@ -3273,7 +3401,10 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
     if (_isAddingImage || _isSaving) return;
     final savedId = widget.sake.savedId;
     if (savedId == null || savedId.isEmpty) {
-      SnackBarUtils.showWarningSnackBar(context, message: '先にこのお酒を記録してください。');
+      SnackBarUtils.showWarningSnackBar(
+        context,
+        message: context.sakeText('先にこのお酒を記録してください。'),
+      );
       return;
     }
     setState(() => _isAddingImage = true);
@@ -3292,16 +3423,22 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
       );
       if (!mounted) return;
       if (updated == null) {
-        SnackBarUtils.showWarningSnackBar(context, message: '写真を追加できませんでした。');
+        SnackBarUtils.showWarningSnackBar(
+          context,
+          message: context.sakeText('写真を追加できませんでした。'),
+        );
       } else {
-        SnackBarUtils.showInfoSnackBar(context, message: '写真を追加しました。');
+        SnackBarUtils.showInfoSnackBar(
+          context,
+          message: context.sakeText('写真を追加しました。'),
+        );
       }
     } catch (error) {
       logger.warning('思い出写真の追加に失敗しました: $error');
       if (mounted) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '写真を追加できませんでした。もう一度お試しください。',
+          message: context.sakeText('写真を追加できませんでした。もう一度お試しください。'),
         );
       }
     } finally {
@@ -3328,9 +3465,9 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
           ),
         ),
       ],
-      const Text(
-        '飲んだ場所・買った場所',
-        style: TextStyle(color: _navy, fontWeight: FontWeight.w700),
+      Text(
+        context.sakeText('飲んだ場所・買った場所'),
+        style: const TextStyle(color: _navy, fontWeight: FontWeight.w700),
       ),
       const SizedBox(height: 8),
       Material(
@@ -3348,7 +3485,7 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
                 Expanded(
                   child: Text(
                     _placeController.text.trim().isEmpty
-                        ? '現在地・店舗名から選ぶ'
+                        ? context.sakeText('現在地・店舗名から選ぶ')
                         : _placeController.text.trim(),
                     style: TextStyle(
                       color: _placeController.text.trim().isEmpty
@@ -3365,9 +3502,9 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
         ),
       ),
       const SizedBox(height: 18),
-      const Text(
-        'タグ',
-        style: TextStyle(color: _navy, fontWeight: FontWeight.w700),
+      Text(
+        context.sakeText('タグ'),
+        style: const TextStyle(color: _navy, fontWeight: FontWeight.w700),
       ),
       const SizedBox(height: 8),
       Wrap(
@@ -3385,9 +3522,9 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
             )
             .toList(growable: false),
       ),
-      const Text(
-        '思い出をのこそう',
-        style: TextStyle(
+      Text(
+        context.sakeText('思い出をのこそう'),
+        style: const TextStyle(
           color: _navy,
           fontWeight: FontWeight.w700,
           fontSize: 17,
@@ -3417,9 +3554,9 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
         ],
       ),
       const SizedBox(height: 20),
-      const Text(
-        '感想メモ',
-        style: TextStyle(color: _navy, fontWeight: FontWeight.w700),
+      Text(
+        context.sakeText('感想メモ'),
+        style: const TextStyle(color: _navy, fontWeight: FontWeight.w700),
       ),
       const SizedBox(height: 8),
       TextField(
@@ -3431,7 +3568,7 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
         textAlign: TextAlign.start,
         style: const TextStyle(color: _navy, height: 1.5),
         decoration: InputDecoration(
-          hintText: '香りや味、食事との相性を残す',
+          hintText: context.sakeText('香りや味、食事との相性を残す'),
           hintStyle: const TextStyle(color: Color(0xFF8B96A6)),
           filled: true,
           fillColor: const Color(0xFFF7F8FA),
@@ -3449,7 +3586,7 @@ class _InlineRecordEditorState extends State<_InlineRecordEditor> {
           minimumSize: const Size.fromHeight(48),
           backgroundColor: _orange,
         ),
-        child: Text(_isSaving ? '保存中…' : '記録を保存'),
+        child: Text(context.sakeText(_isSaving ? '保存中…' : '記録を保存')),
       ),
     ],
   );
@@ -3508,7 +3645,7 @@ class _MemoryPhotoTile extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          '追加',
+                          context.sakeText('追加'),
                           style: TextStyle(color: accent, fontSize: 13),
                         ),
                       ],
@@ -3606,7 +3743,7 @@ Future<bool?> _showMemoryImagePreview(BuildContext context, String path) {
               top: 8,
               left: 8,
               child: IconButton(
-                tooltip: '閉じる',
+                tooltip: context.sakeText('閉じる'),
                 onPressed: () => Navigator.of(dialogContext).pop(),
                 icon: const Icon(Icons.close, color: Colors.white),
               ),
@@ -3620,20 +3757,20 @@ Future<bool?> _showMemoryImagePreview(BuildContext context, String path) {
                   final confirmed = await showDialog<bool>(
                     context: dialogContext,
                     builder: (confirmationContext) => AlertDialog(
-                      title: const Text('この写真を削除しますか？'),
-                      content: const Text('この操作は取り消せません。'),
+                      title: Text(context.sakeText('この写真を削除しますか？')),
+                      content: Text(context.sakeText('この操作は取り消せません。')),
                       actions: [
                         TextButton(
                           onPressed: () =>
                               Navigator.pop(confirmationContext, false),
-                          child: const Text('キャンセル'),
+                          child: Text(context.sakeText('キャンセル')),
                         ),
                         TextButton(
                           onPressed: () =>
                               Navigator.pop(confirmationContext, true),
-                          child: const Text(
-                            '削除',
-                            style: TextStyle(color: Colors.red),
+                          child: Text(
+                            context.sakeText('削除'),
+                            style: const TextStyle(color: Colors.red),
                           ),
                         ),
                       ],
@@ -3643,9 +3780,9 @@ Future<bool?> _showMemoryImagePreview(BuildContext context, String path) {
                     Navigator.of(dialogContext).pop(true);
                   }
                 },
-                child: const Text(
-                  '削除',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                child: Text(
+                  context.sakeText('削除'),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -3698,8 +3835,8 @@ class _CommunityReviewsSection extends StatelessWidget {
           Expanded(
             child: Text(
               community.averageRating == null
-                  ? 'まだ評価はありません'
-                  : '${community.averageRating!.toStringAsFixed(1)} (${community.reviewCount}件)',
+                  ? context.sakeText('まだ評価はありません')
+                  : '${community.averageRating!.toStringAsFixed(1)} (${context.l10n.sakeDetailReviewCount(community.reviewCount)})',
               style: TextStyle(
                 color: community.averageRating == null
                     ? const Color(0xFF647184)
@@ -3719,7 +3856,11 @@ class _CommunityReviewsSection extends StatelessWidget {
               community.myReview == null ? Icons.add : Icons.edit_outlined,
               size: 18,
             ),
-            label: Text(community.myReview == null ? 'このお酒を評価' : '自分の評価を編集'),
+            label: Text(
+              context.sakeText(
+                community.myReview == null ? 'このお酒を評価' : '自分の評価を編集',
+              ),
+            ),
             style: FilledButton.styleFrom(backgroundColor: _orange),
           ),
         ],
@@ -3798,7 +3939,7 @@ class _CommunityReviewsSection extends StatelessWidget {
                             if (!review.isOwner)
                               IconButton(
                                 visualDensity: VisualDensity.compact,
-                                tooltip: 'この評価を報告',
+                                tooltip: context.sakeText('この評価を報告'),
                                 onPressed: () =>
                                     onReportReview(review.reviewId),
                                 icon: const Icon(
@@ -4024,18 +4165,18 @@ class _CommunityReviewEditorState extends State<_CommunityReviewEditor> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'このお酒を評価',
-              style: TextStyle(
+            Text(
+              context.sakeText('このお酒を評価'),
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
                 color: _navy,
               ),
             ),
             const SizedBox(height: 4),
-            const Text(
-              '評価・味わい・コメントは表示名とアイコン付きで公開されます。',
-              style: TextStyle(color: Color(0xFF697386), fontSize: 12),
+            Text(
+              context.sakeText('評価・味わい・コメントは表示名とアイコン付きで公開されます。'),
+              style: const TextStyle(color: Color(0xFF697386), fontSize: 12),
             ),
             const SizedBox(height: 14),
             Row(
@@ -4084,9 +4225,9 @@ class _CommunityReviewEditorState extends State<_CommunityReviewEditor> {
               onTapOutside: (_) => FocusScope.of(context).unfocus(),
               maxLength: 200,
               maxLines: 3,
-              decoration: const InputDecoration(
-                labelText: 'みんなに公開する感想（任意）',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: context.sakeText('みんなに公開する感想（任意）'),
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 10),
@@ -4105,7 +4246,7 @@ class _CommunityReviewEditorState extends State<_CommunityReviewEditor> {
                       : comment.text.trim(),
                 ),
               ),
-              child: const Text('公開して保存'),
+              child: Text(context.sakeText('公開して保存')),
             ),
             if (widget.initial != null) ...[
               const SizedBox(height: 8),
@@ -4118,9 +4259,9 @@ class _CommunityReviewEditorState extends State<_CommunityReviewEditor> {
                     delete: true,
                   ),
                 ),
-                child: const Text(
-                  '公開評価を削除',
-                  style: TextStyle(color: Colors.redAccent),
+                child: Text(
+                  context.sakeText('公開評価を削除'),
+                  style: const TextStyle(color: Colors.redAccent),
                 ),
               ),
             ],
@@ -4174,12 +4315,14 @@ class _Section extends StatelessWidget {
             children: [
               Container(width: 3, height: 18, color: _orange),
               const SizedBox(width: 10),
-              Text(
-                title!,
-                style: const TextStyle(
-                  color: _navy,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 18,
+              Expanded(
+                child: Text(
+                  context.sakeText(title!),
+                  style: const TextStyle(
+                    color: _navy,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 18,
+                  ),
                 ),
               ),
             ],
@@ -4207,14 +4350,14 @@ class _DetailRow extends StatelessWidget {
         SizedBox(
           width: 96,
           child: Text(
-            label,
+            context.sakeText(label),
             style: const TextStyle(fontSize: 13, color: Color(0xFF647184)),
           ),
         ),
         const SizedBox(width: 16),
         Expanded(
           child: Text(
-            value,
+            context.sakeText(value),
             textAlign: TextAlign.right,
             style: const TextStyle(
               color: _navy,
@@ -4235,22 +4378,31 @@ class _ShopPriceTitle extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     color: const Color(0xFF111315),
     padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
-    child: const Row(
+    child: Row(
       children: [
-        Icon(Icons.shopping_bag_outlined, color: Color(0xFFFFB347), size: 18),
-        SizedBox(width: 8),
-        Text(
-          'このお酒を買う',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 15,
-            fontWeight: FontWeight.w800,
+        const Icon(
+          Icons.shopping_bag_outlined,
+          color: Color(0xFFFFB347),
+          size: 18,
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            context.sakeText('このお酒を買う'),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
-        Spacer(),
-        Text(
-          '広告・参考価格',
-          style: TextStyle(color: Color(0xFF9AA4B2), fontSize: 11),
+        const SizedBox(width: 12),
+        Flexible(
+          child: Text(
+            context.sakeText('広告・参考価格'),
+            textAlign: TextAlign.right,
+            style: const TextStyle(color: Color(0xFF9AA4B2), fontSize: 11),
+          ),
         ),
       ],
     ),
@@ -4379,7 +4531,7 @@ class _ShopPrice extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
-          name,
+          context.sakeText(name),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
@@ -4394,7 +4546,7 @@ class _ShopPrice extends StatelessWidget {
           children: [
             Flexible(
               child: Text(
-                price,
+                context.sakeText(price),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -4429,9 +4581,9 @@ class _ShopPrice extends StatelessWidget {
           if (!context.mounted) return;
         }
         if (context.mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('リンクを開けませんでした。')));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.sakeText('リンクを開けませんでした。'))),
+          );
         }
       },
       child: content,
@@ -4457,7 +4609,7 @@ class _Tags extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
-              value,
+              context.sakeText(value),
               style: TextStyle(
                 color: accent ? _orange : _navy,
                 fontSize: 12,
@@ -4547,7 +4699,7 @@ class _WebLink extends StatelessWidget {
             )
           : null,
       icon: Icon(Icons.open_in_new, size: compact ? 13 : 16),
-      label: Text(label),
+      label: Text(context.sakeText(label)),
       onPressed: () async {
         final uri = Uri.tryParse(url);
         if (uri == null || !['https', 'http'].contains(uri.scheme)) return;
@@ -4561,9 +4713,9 @@ class _WebLink extends StatelessWidget {
           if (!context.mounted) return;
         }
         if (context.mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('リンクを開けませんでした。')));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.sakeText('リンクを開けませんでした。'))),
+          );
         }
       },
     ),
@@ -4614,7 +4766,7 @@ class _PairingRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  pairing.title,
+                  context.sakeText(pairing.title),
                   style: const TextStyle(
                     color: _navy,
                     fontWeight: FontWeight.w800,
@@ -4622,7 +4774,7 @@ class _PairingRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  pairing.reason,
+                  context.sakeText(pairing.reason),
                   style: const TextStyle(
                     color: Color(0xFF647184),
                     fontSize: 12,
@@ -4727,18 +4879,18 @@ String _number(double value) => value == value.truncateToDouble()
     ? value.toStringAsFixed(0)
     : value.toString();
 
-String _price(SakeProductVariant variant) {
-  if (variant.suggestedPrice == null) return '価格未登録';
+String _price(SakeProductVariant variant, BuildContext context) {
+  if (variant.suggestedPrice == null) return context.sakeText('価格未登録');
   final currency = variant.currency ?? 'JPY';
   final amount = NumberFormat.currency(
-    locale: 'ja_JP',
+    locale: Localizations.localeOf(context).toLanguageTag(),
     name: currency,
     symbol: currency == 'JPY' ? '¥' : currency,
   ).format(variant.suggestedPrice);
   return '$amount${variant.taxIncluded == true
-      ? '（税込）'
+      ? context.sakeText('（税込）')
       : variant.taxIncluded == false
-      ? '（税別）'
+      ? context.sakeText('（税別）')
       : ''}';
 }
 
@@ -4761,7 +4913,10 @@ class _CopyableSakeName extends StatelessWidget {
     onLongPress: () async {
       await Clipboard.setData(ClipboardData(text: name));
       if (context.mounted && ModalRoute.of(context)?.isActive != false) {
-        SnackBarUtils.showInfoSnackBar(context, message: '日本酒名をコピーしました');
+        SnackBarUtils.showInfoSnackBar(
+          context,
+          message: context.sakeText('日本酒名をコピーしました'),
+        );
       }
     },
     child: Text(

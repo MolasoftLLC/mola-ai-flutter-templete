@@ -273,7 +273,10 @@ class SakeScanApiRepository
       final response = await _apiClient
           .fetchSakeOverview(sakeId, locale, shouldTrackView)
           .timeout(requestTimeout);
-      return SakeOverview.fromJson(_requireBody(response));
+      return SakeOverview.fromJson({
+        ..._requireBody(response),
+        'locale': locale,
+      });
     } catch (_) {
       if (shouldTrackView) _detailViewMemory.forget(sakeId);
       rethrow;

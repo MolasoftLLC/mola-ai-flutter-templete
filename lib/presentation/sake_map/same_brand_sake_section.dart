@@ -1,3 +1,4 @@
+import '../../common/localization/sake_detail_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../common/analytics/app_analytics.dart';
@@ -123,10 +124,10 @@ class _SameBrandSakeSectionState extends State<SameBrandSakeSection> {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  '同じ銘柄の商品',
-                  style: TextStyle(
+                  context.sakeText('同じ銘柄の商品'),
+                  style: const TextStyle(
                     color: Color(0xFF143861),
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
@@ -144,9 +145,12 @@ class _SameBrandSakeSectionState extends State<SameBrandSakeSection> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                child: const Text(
-                  'もっと見る',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                child: Text(
+                  context.sakeText('もっと見る'),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],
@@ -166,7 +170,7 @@ class _SameBrandSakeSectionState extends State<SameBrandSakeSection> {
               return Center(
                 child: TextButton(
                   onPressed: () => setState(() => _future = _loadPage()),
-                  child: const Text('商品を取得できませんでした。再試行'),
+                  child: Text(context.sakeText('商品を取得できませんでした。再試行')),
                 ),
               );
             }
@@ -174,11 +178,11 @@ class _SameBrandSakeSectionState extends State<SameBrandSakeSection> {
                 .take(10)
                 .toList(growable: false);
             if (sakes.isEmpty) {
-              return const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Text(
-                  '同じ銘柄のほかの商品はまだありません',
-                  style: TextStyle(color: Color(0xFF647184)),
+                  context.sakeText('同じ銘柄のほかの商品はまだありません'),
+                  style: const TextStyle(color: Color(0xFF647184)),
                 ),
               );
             }

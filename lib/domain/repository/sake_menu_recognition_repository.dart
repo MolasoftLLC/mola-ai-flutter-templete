@@ -299,9 +299,10 @@ class SakeMenuRecognitionRepository {
 
   /// AI検索候補を永続マスターへ解決し、通常の詳細一式を取得する。
   Future<SakeOverview?> resolveSakeCandidateOverview(String searchToken) async {
+    final locale = await resolveAppLocaleLanguageCode();
     final response = await _apiClient.resolveSakeCandidate({
       'searchToken': searchToken,
-      'locale': await resolveAppLocaleLanguageCode(),
+      'locale': locale,
     });
     if (!response.isSuccessful || response.body == null) {
       if (response.statusCode == 409) {
@@ -315,7 +316,10 @@ class SakeMenuRecognitionRepository {
       }
       return null;
     }
-    final overview = SakeOverview.fromJson(response.body!);
+    final overview = SakeOverview.fromJson({
+      ...response.body!,
+      'locale': locale,
+    });
     final hasCandidateDetail = response.body!['candidateDetail'] == true;
     if (((overview.sake.sakeId ?? 0) <= 0 && !hasCandidateDetail) ||
         !isPlausibleRecognizedSakeName(overview.sake.name)) {
