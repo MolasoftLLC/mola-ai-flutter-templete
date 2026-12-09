@@ -1,3 +1,4 @@
+import '../../../common/localization/sake_detail_localizations.dart';
 import 'menu_action_button.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:async';
@@ -156,7 +157,7 @@ class _SakeResultTileState extends State<SakeResultTile> {
                     ),
                     iconAlignment: IconAlignment.end,
                     icon: const Icon(Icons.arrow_forward, size: 18),
-                    label: const Text('詳細を見る'),
+                    label: Text(context.sakeText('詳細を見る')),
                     onPressed:
                         widget.onOpenDetails == null &&
                             widget.onDiscover == null
@@ -322,7 +323,7 @@ class _SakeResultTileState extends State<SakeResultTile> {
                                 padding: const EdgeInsets.only(right: 6),
                                 child: Chip(
                                   label: Text(
-                                    tag,
+                                    context.sakeText(tag),
                                     style: const TextStyle(
                                       color: Color(0xFF17395F),
                                     ),
@@ -382,11 +383,13 @@ class _SakeResultTileState extends State<SakeResultTile> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 20),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20,
+                                ),
                                 child: Text(
-                                  '候補から変更できます',
-                                  style: TextStyle(
+                                  context.sakeText('候補から変更できます'),
+                                  style: const TextStyle(
                                     color: Color(0xFF143861),
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -411,8 +414,8 @@ class _SakeResultTileState extends State<SakeResultTile> {
                                       widget.detailedSake?.sakeId,
                                   label:
                                       sake.sakeId == widget.detailedSake?.sakeId
-                                      ? '選択中'
-                                      : 'この商品に変更',
+                                      ? context.sakeText('選択中')
+                                      : context.sakeText('この商品に変更'),
                                   child: Icon(
                                     sake.sakeId == widget.detailedSake?.sakeId
                                         ? Icons.check_circle
@@ -453,7 +456,7 @@ class _SakeResultTileState extends State<SakeResultTile> {
                           dark: widget.dark,
                           onPressed: widget.onSearchByName!,
                           icon: Icons.search,
-                          label: '名前で探して選ぶ',
+                          label: context.sakeText('名前で探して選ぶ'),
                         ),
                       ),
                     if (!widget.isItemLoading &&
@@ -468,20 +471,20 @@ class _SakeResultTileState extends State<SakeResultTile> {
                           children: [
                             Text(
                               widget.onDiscover != null
-                                  ? 'AIが追加候補を見つけました'
-                                  : 'この情報だけでは商品を特定できませんでした',
+                                  ? context.sakeText('AIが追加候補を見つけました')
+                                  : context.sakeText('この情報だけでは商品を特定できませんでした'),
                               style: TextStyle(color: _ink),
                             ),
                             if (widget.onDiscover != null)
                               FilledButton.icon(
                                 onPressed: widget.onDiscover,
                                 icon: const Icon(Icons.add),
-                                label: const Text('新発見のお酒を確認'),
+                                label: Text(context.sakeText('新発見のお酒を確認')),
                               ),
                             OutlinedButton.icon(
                               onPressed: widget.onScanLabel,
                               icon: const Icon(Icons.camera_alt_outlined),
-                              label: const Text('ラベルを撮影して確認'),
+                              label: Text(context.sakeText('ラベルを撮影して確認')),
                             ),
                           ],
                         ),
@@ -509,7 +512,7 @@ class _SakeResultTileState extends State<SakeResultTile> {
                                   .isNotEmpty ==
                               true) ...[
                             Text(
-                              'このお酒について',
+                              context.sakeText('このお酒について'),
                               style: TextStyle(
                                 color: _ink,
                                 fontSize: 16,

@@ -1,3 +1,4 @@
+import '../../../common/localization/sake_detail_localizations.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -23,7 +24,7 @@ class SakePreferenceMatchSection extends StatelessWidget {
     builder: (context, value, _) {
       final shownPercent = percent.clamp(0, 100);
       return Semantics(
-        label: 'あなたの好みマッチ度 $shownPercent%',
+        label: '${context.sakeText('あなたの好みマッチ度')} $shownPercent%',
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
@@ -33,7 +34,7 @@ class SakePreferenceMatchSection extends StatelessWidget {
                 : CrossAxisAlignment.center,
             children: [
               Text(
-                'あなたの好みマッチ度',
+                context.sakeText('あなたの好みマッチ度'),
                 textAlign: fullWidth ? TextAlign.left : TextAlign.center,
                 style: const TextStyle(
                   color: Colors.white,
@@ -94,17 +95,17 @@ class SakeTasteChartLegend extends StatelessWidget {
   const SakeTasteChartLegend({super.key});
 
   @override
-  Widget build(BuildContext context) => const Wrap(
+  Widget build(BuildContext context) => Wrap(
     spacing: 16,
     runSpacing: 8,
     children: [
       _TasteChartLegendItem(
-        colors: [Color(0xFFFFA13C), Color(0xFFE95C9A)],
-        label: '橙・紫：このお酒',
+        colors: const [Color(0xFFFFA13C), Color(0xFFE95C9A)],
+        label: context.sakeText('橙・紫：このお酒'),
       ),
       _TasteChartLegendItem(
-        colors: [Color(0xFF2E8BFF), Color(0xFF65C7FF)],
-        label: '青：あなたの好きな傾向',
+        colors: const [Color(0xFF2E8BFF), Color(0xFF65C7FF)],
+        label: context.sakeText('青：あなたの好きな傾向'),
       ),
     ],
   );
@@ -221,7 +222,7 @@ class _RadarLabel extends StatelessWidget {
       top: top,
       width: labelWidth,
       child: Text(
-        axis.label,
+        context.sakeText(axis.label),
         textAlign: TextAlign.center,
         style: const TextStyle(
           color: _navy,

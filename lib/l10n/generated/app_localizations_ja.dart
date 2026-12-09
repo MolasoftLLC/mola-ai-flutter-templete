@@ -1760,4 +1760,793 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get menuPhotoLoadFailed => '写真を読み込めませんでした。写真を選び直してください。';
+
+  @override
+  String get sakeDetailAnalysisComplete => '解析完了';
+
+  @override
+  String get sakeDetailRetry => '再試行';
+
+  @override
+  String get sakeDetailCouldNotLoadDetailsForTheSuggested =>
+      'AI候補の詳細情報を取得できませんでした';
+
+  @override
+  String get sakeDetailASakeIDIsRequiredToLoad => '詳細取得に必要な日本酒IDがありません';
+
+  @override
+  String get sakeDetailSakeActions => 'この日本酒の操作';
+
+  @override
+  String get sakeDetailSearchForThisNameInYourBrowser => 'この名前でブラウザで検索';
+
+  @override
+  String get sakeDetailEditTimelinePost => 'タイムライン投稿を編集';
+
+  @override
+  String get sakeDetailShareToTimeline => 'タイムラインで共有';
+
+  @override
+  String get sakeDetailChooseAnotherProductFromThisBrand => '同じ銘柄から選び直す';
+
+  @override
+  String get sakeDetailChangeTheProductLinkedToYourSaved => '自分の保存記録の商品を選び直します';
+
+  @override
+  String get sakeDetailWrongSakeAnalyzeAgain => '全く違うので再解析';
+
+  @override
+  String get sakeDetailAnalyzeTheSavedLabelImageAgain => '登録済みのラベル画像でもう一度解析します';
+
+  @override
+  String get sakeDetailCouldNotOpenTheBrowser => 'ブラウザを開けませんでした';
+
+  @override
+  String get sakeDetailCouldNotLoadProductsFromThisBrand =>
+      '同じ銘柄の商品を取得できませんでした。もう一度お試しください。';
+
+  @override
+  String get sakeDetailThereAreNoOtherRegisteredProductsFrom =>
+      '同じ銘柄に選び直せる登録商品がありません。';
+
+  @override
+  String get sakeDetailChooseAProductFromTheSameBrand => '同じ銘柄の商品から再選択';
+
+  @override
+  String get sakeDetailYourPhotosPlacesRatingAndNotesWill =>
+      '選択後、写真・場所・評価・メモはその商品へ移管されます。';
+
+  @override
+  String get sakeDetailCouldNotLoadMoreProductsFromThis =>
+      '同じ銘柄の商品の続きが取得できませんでした';
+
+  @override
+  String get sakeDetailCouldNotMoveYourRecordToThe => '保存記録を選択した商品へ移管できませんでした。';
+
+  @override
+  String get sakeDetailYourPhotosPlacesRatingAndNotesWere =>
+      '写真・場所・評価・メモを選択した商品へ移管しました。';
+
+  @override
+  String get sakeDetailCouldNotChangeTheSelectedProduct => '商品の再選択を完了できませんでした。';
+
+  @override
+  String get sakeDetailThereIsNoSavedImageToAnalyze => '再解析に使える登録画像がありません。';
+
+  @override
+  String get sakeDetailYourPhotosPlacesRatingAndNotesWere2 =>
+      '再解析結果へ写真・場所・評価・メモを移管しました。';
+
+  @override
+  String get sakeDetailCouldNotStartAnalysisWithTheSaved =>
+      '登録画像を使った再解析を開始できませんでした。';
+
+  @override
+  String get sakeDetailSavedImageNotFound => '登録画像が見つかりません';
+
+  @override
+  String get sakeDetailCouldNotLoadTheImage => '画像の取得に失敗しました';
+
+  @override
+  String get sakeDetailCouldNotLoadProductDetails => '詳細情報を取得できませんでした。';
+
+  @override
+  String get sakeDetailSignInToReport => '報告にはログインが必要です';
+
+  @override
+  String get sakeDetailPleaseSignInToPreventDuplicateReports =>
+      '同じ画像への重複報告を防ぐため、ログインしてください。';
+
+  @override
+  String get sakeDetailDeleteThisImage => 'この画像を削除';
+
+  @override
+  String get sakeDetailReportThisImage => 'この画像を報告';
+
+  @override
+  String get sakeDetailReportThisImage2 => '画像を報告しますか？';
+
+  @override
+  String get sakeDetailItWillBeRemovedFromProductDetails =>
+      '詳細画面とラベル照合用の参照画像から削除されます。';
+
+  @override
+  String get sakeDetailThisImageWillBeReportedToThe => '不適切な画像として運営に報告します。';
+
+  @override
+  String get sakeDetailReport => '報告';
+
+  @override
+  String get sakeDetailImageDeleted => '画像を削除しました。';
+
+  @override
+  String get sakeDetailImageReported => '画像を報告しました。';
+
+  @override
+  String get sakeDetailCouldNotCompleteThisAction => '操作を完了できませんでした。';
+
+  @override
+  String get sakeDetailSignInToRate => '評価にはログインが必要です';
+
+  @override
+  String get sakeDetailYourReviewWillBePublicWithYour =>
+      '表示名とアイコン付きで、みんなの評価に投稿されます。';
+
+  @override
+  String get sakeDetailPublicReviewDeleted => '公開評価を削除しました。';
+
+  @override
+  String get sakeDetailYourReviewHasBeenPublished => 'みんなの評価に投稿しました。';
+
+  @override
+  String get sakeDetailCouldNotSaveYourReview => '評価を保存できませんでした。';
+
+  @override
+  String get sakeDetailPleaseSignInToPreventDuplicateReports2 =>
+      '同じ評価への重複報告を防ぐため、ログインしてください。';
+
+  @override
+  String get sakeDetailReportThisReview => 'この評価を報告しますか？';
+
+  @override
+  String get sakeDetailThisPostWillBeReportedToThe => '不適切な投稿として運営に報告します。';
+
+  @override
+  String get sakeDetailReviewReported => '評価を報告しました。';
+
+  @override
+  String get sakeDetailCouldNotReportTheReview => '評価を報告できませんでした。';
+
+  @override
+  String get sakeDetailSaveThisSakeToRecordWhereYou =>
+      'このお酒を保存すると、飲んだ場所・買った場所を登録できます。';
+
+  @override
+  String get sakeDetailCouldNotAddThePlaceToThe => '場所を地図へ登録できませんでした。';
+
+  @override
+  String get sakeDetailPlaceAddedToTheMap => '場所を地図へ登録しました。';
+
+  @override
+  String get sakeDetailSignInToShare => '共有にはログインが必要です';
+
+  @override
+  String get sakeDetailSignInToPreviewYourPublicPost =>
+      'ログインすると、公開内容を確認してタイムラインへ投稿できます。';
+
+  @override
+  String get sakeDetailCouldNotSyncTheSavedRecordNeeded =>
+      '共有に必要な保存データを同期できませんでした。';
+
+  @override
+  String get sakeDetailCouldNotUpdateTheTimelineVisibility =>
+      'タイムラインの公開設定を更新できませんでした。';
+
+  @override
+  String get sakeDetailYourTimelinePostIsNoLongerPublic => 'タイムラインでの公開を停止しました。';
+
+  @override
+  String get sakeDetailTimelinePostUpdated => 'タイムライン投稿を更新しました。';
+
+  @override
+  String get sakeDetailPostedToTheTimeline => 'タイムラインへ投稿しました。';
+
+  @override
+  String get sakeDetailChooseWhereYouDrankOrBoughtIt => '飲んだ場所・買った場所を選ぶ';
+
+  @override
+  String get sakeDetailReviewAnswersAndSave => '回答を確認して記録する';
+
+  @override
+  String get sakeDetailLater => 'あとで';
+
+  @override
+  String get sakeDetailChooseAnotherCandidate => '候補を選び直す';
+
+  @override
+  String get sakeDetailRateThisSake => 'このお酒を評価しよう！';
+
+  @override
+  String get sakeDetailReportImage => '画像を報告';
+
+  @override
+  String get sakeDetailLoadingProductDetails => '詳細情報を取得中';
+
+  @override
+  String get sakeDetailAnalyzingTheTasteProfile => '味わいプロフィールを解析中';
+
+  @override
+  String get sakeDetailRiceVariety => '原料米';
+
+  @override
+  String get sakeDetailRicePolishingRatio => '精米歩合';
+
+  @override
+  String get sakeDetailAlcoholContent => 'アルコール度数';
+
+  @override
+  String get sakeDetailAcidity => '酸度';
+
+  @override
+  String get sakeDetailAminoAcidLevel => 'アミノ酸度';
+
+  @override
+  String get sakeDetailPasteurization => '火入れ';
+
+  @override
+  String get sakeDetailAvailability => '流通区分';
+
+  @override
+  String get sakeDetailReleaseSeason => '販売時期';
+
+  @override
+  String get sakeDetailSweetness => '甘み';
+
+  @override
+  String get sakeDetailBody => 'コク';
+
+  @override
+  String get sakeDetailCorrectSakeInformation => 'お酒の情報を修正';
+
+  @override
+  String get sakeDetailYourTasteMatch => 'あなたの好みマッチ度';
+
+  @override
+  String get sakeDetailTasteProfile => '味わいプロフィール';
+
+  @override
+  String get sakeDetailAIEstimate => 'AI推定';
+
+  @override
+  String get sakeDetailOfficialInformation => '公式情報';
+
+  @override
+  String get sakeDetailReferenceInformation => '参考情報';
+
+  @override
+  String get sakeDetailAboutThisSake => 'このお酒について';
+
+  @override
+  String get sakeDetailCommunityReviews => 'みんなの評価';
+
+  @override
+  String get sakeDetailTryTheseFoodPairings => 'この食事に合うかも！';
+
+  @override
+  String get sakeDetailAFewDishesSelectedForThisTaste =>
+      '味わいプロフィールから選んだ、今日のひと皿です。';
+
+  @override
+  String get sakeDetailSpecifications => '基本スペック';
+
+  @override
+  String get sakeDetailRecommendedServingTemperature => 'おすすめの温度';
+
+  @override
+  String get sakeDetailBottleSizesAndReferencePrices => '容量と参考価格';
+
+  @override
+  String get sakeDetailBottleSizeUnavailable => '容量未登録';
+
+  @override
+  String get sakeDetailPricesAreForReferenceAndReflectThe => '価格は登録時点の参考情報です。';
+
+  @override
+  String get sakeDetailBrandAndBrewery => '銘柄・蔵元';
+
+  @override
+  String get sakeDetailOfficialBreweryWebsite => '蔵元の公式サイト';
+
+  @override
+  String get sakeDetailViewTheSourceOfThisProductInformation => '商品情報の出典を見る';
+
+  @override
+  String get sakeDetailViewThisProductOnYahooShopping =>
+      '画像の商品をYahoo!ショッピングで見る';
+
+  @override
+  String get sakeDetailWebServicesByYahooJAPAN => 'Webサービス by Yahoo! JAPAN';
+
+  @override
+  String get sakeDetailAsAnAmazonAssociateSAKEPEDIAEarnsFrom =>
+      'Amazonのアソシエイトとして、SAKEPEDIAは適格販売により収入を得ています。';
+
+  @override
+  String get sakeDetailFindNearbyPlacesServingThisSake => '近くで飲める場所を探す';
+
+  @override
+  String get sakeDetailCouldNotUpdateYourSavedStatusPlease =>
+      '保存状態を変更できませんでした。もう一度お試しください。';
+
+  @override
+  String get sakeDetailPreviewYourPublicPost => '公開内容を確認';
+
+  @override
+  String get sakeDetailNameNotSet => '名前未設定';
+
+  @override
+  String get sakeDetailYourFrontLabelImageWillBePublic => '正面画像を公開します';
+
+  @override
+  String get sakeDetailPublicCommentOptional => '公開コメント（任意）';
+
+  @override
+  String get sakeDetailWhatWouldYouLikeToShare => 'みんなに伝えたいことを書く';
+
+  @override
+  String get sakeDetailYourTastingNotesPersonalTagsDrinkingOr =>
+      '感想メモ、個人タグ、飲んだ／買った場所、裏ラベル画像は公開されません。\\n「このお酒を評価」は別の公開機能です。';
+
+  @override
+  String get sakeDetailUpdatePost => '投稿を更新';
+
+  @override
+  String get sakeDetailPostToTimeline => 'タイムラインへ投稿';
+
+  @override
+  String get sakeDetailMakePrivate => '公開を停止';
+
+  @override
+  String get sakeDetailSaveThisSake => 'このお酒を保存する';
+
+  @override
+  String get sakeDetailYourRecord => 'あなたの記録';
+
+  @override
+  String get sakeDetailEdit => '編集';
+
+  @override
+  String get sakeDetailNoDrinkingOrPurchasePlaceRecorded => '飲んだ場所・買った場所は未記録';
+
+  @override
+  String get sakeDetailEditYourRecord => 'あなたの記録を編集';
+
+  @override
+  String get sakeDetailRecordSaved => '記録を保存しました。';
+
+  @override
+  String get sakeDetailSignInToSeeHowWellThis => 'ログインすると、あなたにおすすめかどうかが分かります！';
+
+  @override
+  String get sakeDetailCompareYourPreferencesWithThisSakeTo =>
+      '好みの傾向とこのお酒を比べて、ぴったり度を表示します。';
+
+  @override
+  String get sakeDetailRecordNotFound => '記録が見つかりません。';
+
+  @override
+  String get sakeDetailCouldNotSyncYourSavedSakeTo => '保存酒をサーバーへ同期できませんでした。';
+
+  @override
+  String get sakeDetailCouldNotSaveCheckYourConnectionAnd =>
+      '保存に失敗しました。通信状態を確認してもう一度お試しください。';
+
+  @override
+  String get sakeDetailYouCanAddUpToThreePhotos => '写真は3枚まで追加できます。';
+
+  @override
+  String get sakeDetailTakeAPhoto => 'カメラで撮る';
+
+  @override
+  String get sakeDetailChooseFromPhotoLibrary => '写真ライブラリから選ぶ';
+
+  @override
+  String get sakeDetailCouldNotDeleteThePhoto => '写真を削除できませんでした。';
+
+  @override
+  String get sakeDetailPhotoDeleted => '写真を削除しました。';
+
+  @override
+  String get sakeDetailCouldNotDeleteThePhotoPleaseTry =>
+      '写真を削除できませんでした。もう一度お試しください。';
+
+  @override
+  String get sakeDetailSaveThisSakeFirst => '先にこのお酒を記録してください。';
+
+  @override
+  String get sakeDetailCouldNotAddThePhoto => '写真を追加できませんでした。';
+
+  @override
+  String get sakeDetailPhotoAdded => '写真を追加しました。';
+
+  @override
+  String get sakeDetailCouldNotAddThePhotoPleaseTry =>
+      '写真を追加できませんでした。もう一度お試しください。';
+
+  @override
+  String get sakeDetailChooseByCurrentLocationOrPlaceName => '現在地・店舗名から選ぶ';
+
+  @override
+  String get sakeDetailTags => 'タグ';
+
+  @override
+  String get sakeDetailKeepAMemory => '思い出をのこそう';
+
+  @override
+  String get sakeDetailTastingNotes => '感想メモ';
+
+  @override
+  String get sakeDetailRecordTheAromaFlavorAndFoodPairings => '香りや味、食事との相性を残す';
+
+  @override
+  String get sakeDetailSaving => '保存中…';
+
+  @override
+  String get sakeDetailSaveRecord => '記録を保存';
+
+  @override
+  String get sakeDetailDeleteThisPhoto => 'この写真を削除しますか？';
+
+  @override
+  String get sakeDetailThisActionCannotBeUndone => 'この操作は取り消せません。';
+
+  @override
+  String get sakeDetailNoReviewsYet => 'まだ評価はありません';
+
+  @override
+  String get sakeDetailRateThisSake2 => 'このお酒を評価';
+
+  @override
+  String get sakeDetailEditYourReview => '自分の評価を編集';
+
+  @override
+  String get sakeDetailReportThisReview2 => 'この評価を報告';
+
+  @override
+  String get sakeDetailYourRatingTasteScoresAndCommentWill =>
+      '評価・味わい・コメントは表示名とアイコン付きで公開されます。';
+
+  @override
+  String get sakeDetailPublicTastingCommentOptional => 'みんなに公開する感想（任意）';
+
+  @override
+  String get sakeDetailSaveAndPublish => '公開して保存';
+
+  @override
+  String get sakeDetailDeletePublicReview => '公開評価を削除';
+
+  @override
+  String get sakeDetailBuyThisSake => 'このお酒を買う';
+
+  @override
+  String get sakeDetailAdsAndReferencePrices => '広告・参考価格';
+
+  @override
+  String get sakeDetailRakuten => '楽天市場';
+
+  @override
+  String get sakeDetailCouldNotOpenTheLink => 'リンクを開けませんでした。';
+
+  @override
+  String get sakeDetailSashimiAndGrilledWhiteFish => 'お刺身・白身魚の塩焼き';
+
+  @override
+  String get sakeDetailACleanFinishComplementsTheDelicateFlavor =>
+      'すっきりしたキレが、魚の繊細な旨みを引き立てます。';
+
+  @override
+  String get sakeDetailSaltGrilledChickenSkewers => '焼き鳥（塩）';
+
+  @override
+  String get sakeDetailTheSavoryGrilledFlavorPairsWithA =>
+      '香ばしさを受け止めながら、後味を軽やかに整えます。';
+
+  @override
+  String get sakeDetailSimmeredFishAndDaikon => 'ぶり大根・魚の煮付け';
+
+  @override
+  String get sakeDetailRichUmamiComplementsTheDashiBasedSeasoning =>
+      'ふくらみのある旨みが、だしの効いた味付けによく合います。';
+
+  @override
+  String get sakeDetailMushroomRice => 'きのこの炊き込みご飯';
+
+  @override
+  String get sakeDetailEnjoyRiceDerivedBodyAlongsideEarthyMushroom =>
+      '米由来のコクを、きのこの香りと一緒に楽しめます。';
+
+  @override
+  String get sakeDetailProsciuttoAndCreamCheese => '生ハムとクリームチーズ';
+
+  @override
+  String get sakeDetailAromaticSakePairsWithGentleSaltinessAnd =>
+      '華やかな香りに、ほどよい塩味とミルキーなコクが寄り添います。';
+
+  @override
+  String get sakeDetailTeriyakiChicken => '鶏の照り焼き';
+
+  @override
+  String get sakeDetailTheSweetSavorySauceComplementsASoft =>
+      '甘辛いタレと重なり、やわらかな余韻を楽しめます。';
+
+  @override
+  String get sakeDetailUnpasteurized => '生';
+
+  @override
+  String get sakeDetailTempura => '天ぷら';
+
+  @override
+  String get sakeDetailRefreshingAcidityBalancesTheRichnessOfFried =>
+      '爽やかな酸味が、揚げ物の香ばしさを軽快にまとめます。';
+
+  @override
+  String get sakeDetailGrilledFishAndSeasonalSideDishes => '焼き魚と季節の小鉢';
+
+  @override
+  String get sakeDetailGentleFlavorsPairWellWithGrilledFish =>
+      '穏やかな味わいなので、だしを生かした小鉢や焼き魚と合わせやすいです。';
+
+  @override
+  String get sakeDetailPriceUnavailable => '価格未登録';
+
+  @override
+  String get sakeDetailTaxIncluded => '（税込）';
+
+  @override
+  String get sakeDetailExcludingTax => '（税別）';
+
+  @override
+  String get sakeDetailSakeNameCopied => '日本酒名をコピーしました';
+
+  @override
+  String get sakeDetailTranslatingProductInformationIntoEnglish =>
+      '商品情報を英語に翻訳中';
+
+  @override
+  String get sakeDetailEnglishTranslationIsUnavailablePleaseReloadTo =>
+      '英語の翻訳を取得できませんでした。再読み込みしてお試しください。';
+
+  @override
+  String get sakeDetailNotesAdded => '感想あり';
+
+  @override
+  String get sakeDetailNoNotes => '感想なし';
+
+  @override
+  String get sakeDetailRich => '芳醇';
+
+  @override
+  String get sakeDetailJunmai => '純米酒';
+
+  @override
+  String get sakeDetailJunmaiGinjo => '純米吟醸酒';
+
+  @override
+  String get sakeDetailJunmaiDaiginjo => '純米大吟醸酒';
+
+  @override
+  String get sakeDetailTokubetsuJunmai => '特別純米酒';
+
+  @override
+  String get sakeDetailDaiginjo => '大吟醸酒';
+
+  @override
+  String get sakeDetailGinjo => '吟醸酒';
+
+  @override
+  String get sakeDetailHonjozo => '本醸造酒';
+
+  @override
+  String get sakeDetailTokubetsuHonjozo => '特別本醸造酒';
+
+  @override
+  String get sakeDetailFutsushu => '普通酒';
+
+  @override
+  String get sakeDetailJunmaiGinjo2 => '純米吟醸';
+
+  @override
+  String get sakeDetailJunmaiDaiginjo2 => '純米大吟醸';
+
+  @override
+  String get sakeDetailTokubetsuJunmai2 => '特別純米';
+
+  @override
+  String get sakeDetailDaiginjo2 => '大吟醸';
+
+  @override
+  String get sakeDetailGinjo2 => '吟醸';
+
+  @override
+  String get sakeDetailHonjozo2 => '本醸造';
+
+  @override
+  String get sakeDetailTokubetsuHonjozo2 => '特別本醸造';
+
+  @override
+  String get sakeDetailUnpasteurized2 => '生酒';
+
+  @override
+  String get sakeDetailUnpasteurizedUndiluted => '生原酒';
+
+  @override
+  String get sakeDetailUndiluted => '原酒';
+
+  @override
+  String get sakeDetailUnfiltered => '無濾過';
+
+  @override
+  String get sakeDetailStoredUnpasteurized => '生貯蔵';
+
+  @override
+  String get sakeDetailPasteurizedBeforeStorage => '生詰';
+
+  @override
+  String get sakeDetailHiyaoroshi => 'ひやおろし';
+
+  @override
+  String get sakeDetailAkiagari => '秋あがり';
+
+  @override
+  String get sakeDetailSparkling => 'スパークリング';
+
+  @override
+  String get sakeDetailChilled => '冷酒';
+
+  @override
+  String get sakeDetailRoomTemperature => '常温';
+
+  @override
+  String get sakeDetailWarm => 'ぬる燗';
+
+  @override
+  String get sakeDetailHot => '熱燗';
+
+  @override
+  String get sakeDetailYearRound => '通年';
+
+  @override
+  String get sakeDetailSeasonal => '季節限定';
+
+  @override
+  String get sakeDetailSpring => '春';
+
+  @override
+  String get sakeDetailSummer => '夏';
+
+  @override
+  String get sakeDetailAutumn => '秋';
+
+  @override
+  String get sakeDetailWinter => '冬';
+
+  @override
+  String sakeDetailPublicName(String name) {
+    return '公開名: $name';
+  }
+
+  @override
+  String sakeDetailPhotoSummary(int count, String notes) {
+    return '写真 $count枚 ・ $notes';
+  }
+
+  @override
+  String sakeDetailRatingSummary(String rating, int count) {
+    return 'みんなの評価 $rating、$count件';
+  }
+
+  @override
+  String sakeDetailReviewCount(int count) {
+    return '$count件';
+  }
+
+  @override
+  String sakeDetailVerifiedDate(String date) {
+    return '$date確認';
+  }
+
+  @override
+  String get sakeDetailOrangePurpleThisSake => '橙・紫：このお酒';
+
+  @override
+  String get sakeDetailBlueYourPreferences => '青：あなたの好きな傾向';
+
+  @override
+  String get sakeDetailMoreFromThisBrand => '同じ銘柄の商品';
+
+  @override
+  String get sakeDetailCouldNotLoadProductsRetry => '商品を取得できませんでした。再試行';
+
+  @override
+  String get sakeDetailThereAreNoOtherProductsFromThis => '同じ銘柄のほかの商品はまだありません';
+
+  @override
+  String get sakeDetailNewestFirst => '新着順';
+
+  @override
+  String get sakeDetailOldestFirst => '古い順';
+
+  @override
+  String get sakeDetailBestMatch => 'マッチ度順';
+
+  @override
+  String get sakeDetailCouldNotLoadTasteMatchesRetry => 'マッチ度を取得できませんでした。再試行';
+
+  @override
+  String get sakeDetailViewDetails => '詳細を見る';
+
+  @override
+  String get sakeDetailYouCanChooseAnotherCandidate => '候補から変更できます';
+
+  @override
+  String get sakeDetailSelected => '選択中';
+
+  @override
+  String get sakeDetailChooseThisProduct => 'この商品に変更';
+
+  @override
+  String get sakeDetailSearchAndSelectByName => '名前で探して選ぶ';
+
+  @override
+  String get sakeDetailAiFoundMoreCandidates => 'AIが追加候補を見つけました';
+
+  @override
+  String get sakeDetailThisInformationIsNotEnoughToIdentify =>
+      'この情報だけでは商品を特定できませんでした';
+
+  @override
+  String get sakeDetailReviewTheNewlyFoundSake => '新発見のお酒を確認';
+
+  @override
+  String get sakeDetailTakeALabelPhotoToConfirm => 'ラベルを撮影して確認';
+
+  @override
+  String get sakeDetailSakeSummary => 'お酒の簡易情報';
+
+  @override
+  String get sakeDetailSampleFictionalProduct => 'サンプル（架空の商品）';
+
+  @override
+  String get sakeDetailAiEstimateForReference => 'AI推定・参考情報';
+
+  @override
+  String get sakeDetailSetYourPreferencesToSeeYourTaste =>
+      '好みを設定するとマッチ度を表示できます。';
+
+  @override
+  String get sakeDetailSakeCharacteristics => 'お酒の特徴';
+
+  @override
+  String get sakeDetailCouldNotLoadMoreInformationReferTo =>
+      '情報を取得できませんでした。読み取った説明を参考にしてください。';
+
+  @override
+  String get sakeDetailScannedDescription => '読み取った説明';
+
+  @override
+  String sakeDetailSortBy(String order) {
+    return '並び替え：$order';
+  }
+
+  @override
+  String get sakeDetailAroma => '香り';
+
+  @override
+  String get sakeDetailUmamiAndBody => '旨味・コク';
+
+  @override
+  String get sakeDetailLight => '軽快';
+
+  @override
+  String get sakeDetailBalanced => 'バランス';
 }

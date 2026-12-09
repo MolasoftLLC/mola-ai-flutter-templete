@@ -1,3 +1,4 @@
+import '../../../common/localization/sake_detail_localizations.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../../domain/eintities/preferences/taste_preference_profile.dart';
@@ -31,7 +32,7 @@ class SakeTasteMatchPreview extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              label,
+              context.sakeText(label),
               style: const TextStyle(
                 color: Color(0xFF647184),
                 fontSize: 10,
@@ -142,7 +143,7 @@ class _CompactRadarLabel extends StatelessWidget {
       top: top,
       width: width,
       child: Text(
-        label,
+        context.sakeText(label),
         textAlign: TextAlign.center,
         style: const TextStyle(
           color: _navy,

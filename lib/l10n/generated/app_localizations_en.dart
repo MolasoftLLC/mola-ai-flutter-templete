@@ -1848,4 +1848,837 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get menuPhotoLoadFailed =>
       'Could not load the photo. Please choose it again.';
+
+  @override
+  String get sakeDetailAnalysisComplete => 'Analysis complete';
+
+  @override
+  String get sakeDetailRetry => 'Retry';
+
+  @override
+  String get sakeDetailCouldNotLoadDetailsForTheSuggested =>
+      'Could not load details for the suggested sake';
+
+  @override
+  String get sakeDetailASakeIDIsRequiredToLoad =>
+      'A sake ID is required to load details';
+
+  @override
+  String get sakeDetailSakeActions => 'Sake actions';
+
+  @override
+  String get sakeDetailSearchForThisNameInYourBrowser =>
+      'Search for this name in your browser';
+
+  @override
+  String get sakeDetailEditTimelinePost => 'Edit timeline post';
+
+  @override
+  String get sakeDetailShareToTimeline => 'Share to timeline';
+
+  @override
+  String get sakeDetailChooseAnotherProductFromThisBrand =>
+      'Choose another product from this brand';
+
+  @override
+  String get sakeDetailChangeTheProductLinkedToYourSaved =>
+      'Change the product linked to your saved record';
+
+  @override
+  String get sakeDetailWrongSakeAnalyzeAgain => 'Wrong sake? Analyze again';
+
+  @override
+  String get sakeDetailAnalyzeTheSavedLabelImageAgain =>
+      'Analyze the saved label image again';
+
+  @override
+  String get sakeDetailCouldNotOpenTheBrowser => 'Could not open the browser';
+
+  @override
+  String get sakeDetailCouldNotLoadProductsFromThisBrand =>
+      'Could not load products from this brand. Please try again.';
+
+  @override
+  String get sakeDetailThereAreNoOtherRegisteredProductsFrom =>
+      'There are no other registered products from this brand.';
+
+  @override
+  String get sakeDetailChooseAProductFromTheSameBrand =>
+      'Choose a product from the same brand';
+
+  @override
+  String get sakeDetailYourPhotosPlacesRatingAndNotesWill =>
+      'Your photos, places, rating and notes will move to the selected product.';
+
+  @override
+  String get sakeDetailCouldNotLoadMoreProductsFromThis =>
+      'Could not load more products from this brand';
+
+  @override
+  String get sakeDetailCouldNotMoveYourRecordToThe =>
+      'Could not move your record to the selected product.';
+
+  @override
+  String get sakeDetailYourPhotosPlacesRatingAndNotesWere =>
+      'Your photos, places, rating and notes were moved to the selected product.';
+
+  @override
+  String get sakeDetailCouldNotChangeTheSelectedProduct =>
+      'Could not change the selected product.';
+
+  @override
+  String get sakeDetailThereIsNoSavedImageToAnalyze =>
+      'There is no saved image to analyze again.';
+
+  @override
+  String get sakeDetailYourPhotosPlacesRatingAndNotesWere2 =>
+      'Your photos, places, rating and notes were moved to the new analysis result.';
+
+  @override
+  String get sakeDetailCouldNotStartAnalysisWithTheSaved =>
+      'Could not start analysis with the saved image.';
+
+  @override
+  String get sakeDetailSavedImageNotFound => 'Saved image not found';
+
+  @override
+  String get sakeDetailCouldNotLoadTheImage => 'Could not load the image';
+
+  @override
+  String get sakeDetailCouldNotLoadProductDetails =>
+      'Could not load product details.';
+
+  @override
+  String get sakeDetailSignInToReport => 'Sign in to report';
+
+  @override
+  String get sakeDetailPleaseSignInToPreventDuplicateReports =>
+      'Please sign in to prevent duplicate reports of the same image.';
+
+  @override
+  String get sakeDetailDeleteThisImage => 'Delete this image';
+
+  @override
+  String get sakeDetailReportThisImage => 'Report this image';
+
+  @override
+  String get sakeDetailReportThisImage2 => 'Report this image?';
+
+  @override
+  String get sakeDetailItWillBeRemovedFromProductDetails =>
+      'It will be removed from product details and label reference images.';
+
+  @override
+  String get sakeDetailThisImageWillBeReportedToThe =>
+      'This image will be reported to the moderators.';
+
+  @override
+  String get sakeDetailReport => 'Report';
+
+  @override
+  String get sakeDetailImageDeleted => 'Image deleted.';
+
+  @override
+  String get sakeDetailImageReported => 'Image reported.';
+
+  @override
+  String get sakeDetailCouldNotCompleteThisAction =>
+      'Could not complete this action.';
+
+  @override
+  String get sakeDetailSignInToRate => 'Sign in to rate';
+
+  @override
+  String get sakeDetailYourReviewWillBePublicWithYour =>
+      'Your review will be public with your display name and icon.';
+
+  @override
+  String get sakeDetailPublicReviewDeleted => 'Public review deleted.';
+
+  @override
+  String get sakeDetailYourReviewHasBeenPublished =>
+      'Your review has been published.';
+
+  @override
+  String get sakeDetailCouldNotSaveYourReview => 'Could not save your review.';
+
+  @override
+  String get sakeDetailPleaseSignInToPreventDuplicateReports2 =>
+      'Please sign in to prevent duplicate reports of the same review.';
+
+  @override
+  String get sakeDetailReportThisReview => 'Report this review?';
+
+  @override
+  String get sakeDetailThisPostWillBeReportedToThe =>
+      'This post will be reported to the moderators.';
+
+  @override
+  String get sakeDetailReviewReported => 'Review reported.';
+
+  @override
+  String get sakeDetailCouldNotReportTheReview =>
+      'Could not report the review.';
+
+  @override
+  String get sakeDetailSaveThisSakeToRecordWhereYou =>
+      'Save this sake to record where you drank or bought it.';
+
+  @override
+  String get sakeDetailCouldNotAddThePlaceToThe =>
+      'Could not add the place to the map.';
+
+  @override
+  String get sakeDetailPlaceAddedToTheMap => 'Place added to the map.';
+
+  @override
+  String get sakeDetailSignInToShare => 'Sign in to share';
+
+  @override
+  String get sakeDetailSignInToPreviewYourPublicPost =>
+      'Sign in to preview your public post and share it to the timeline.';
+
+  @override
+  String get sakeDetailCouldNotSyncTheSavedRecordNeeded =>
+      'Could not sync the saved record needed for sharing.';
+
+  @override
+  String get sakeDetailCouldNotUpdateTheTimelineVisibility =>
+      'Could not update the timeline visibility.';
+
+  @override
+  String get sakeDetailYourTimelinePostIsNoLongerPublic =>
+      'Your timeline post is no longer public.';
+
+  @override
+  String get sakeDetailTimelinePostUpdated => 'Timeline post updated.';
+
+  @override
+  String get sakeDetailPostedToTheTimeline => 'Posted to the timeline.';
+
+  @override
+  String get sakeDetailChooseWhereYouDrankOrBoughtIt =>
+      'Choose where you drank or bought it';
+
+  @override
+  String get sakeDetailReviewAnswersAndSave => 'Review answers and save';
+
+  @override
+  String get sakeDetailLater => 'Later';
+
+  @override
+  String get sakeDetailChooseAnotherCandidate => 'Choose another candidate';
+
+  @override
+  String get sakeDetailRateThisSake => 'Rate this sake!';
+
+  @override
+  String get sakeDetailReportImage => 'Report image';
+
+  @override
+  String get sakeDetailLoadingProductDetails => 'Loading product details';
+
+  @override
+  String get sakeDetailAnalyzingTheTasteProfile =>
+      'Analyzing the taste profile';
+
+  @override
+  String get sakeDetailRiceVariety => 'Rice variety';
+
+  @override
+  String get sakeDetailRicePolishingRatio => 'Rice polishing ratio';
+
+  @override
+  String get sakeDetailAlcoholContent => 'Alcohol content';
+
+  @override
+  String get sakeDetailAcidity => 'Acidity';
+
+  @override
+  String get sakeDetailAminoAcidLevel => 'Amino acid level';
+
+  @override
+  String get sakeDetailPasteurization => 'Pasteurization';
+
+  @override
+  String get sakeDetailAvailability => 'Availability';
+
+  @override
+  String get sakeDetailReleaseSeason => 'Release season';
+
+  @override
+  String get sakeDetailSweetness => 'Sweetness';
+
+  @override
+  String get sakeDetailBody => 'Body';
+
+  @override
+  String get sakeDetailCorrectSakeInformation => 'Correct sake information';
+
+  @override
+  String get sakeDetailYourTasteMatch => 'Your taste match';
+
+  @override
+  String get sakeDetailTasteProfile => 'Taste profile';
+
+  @override
+  String get sakeDetailAIEstimate => 'AI estimate';
+
+  @override
+  String get sakeDetailOfficialInformation => 'Official information';
+
+  @override
+  String get sakeDetailReferenceInformation => 'Reference information';
+
+  @override
+  String get sakeDetailAboutThisSake => 'About this sake';
+
+  @override
+  String get sakeDetailCommunityReviews => 'Community reviews';
+
+  @override
+  String get sakeDetailTryTheseFoodPairings => 'Try these food pairings';
+
+  @override
+  String get sakeDetailAFewDishesSelectedForThisTaste =>
+      'A few dishes selected for this taste profile.';
+
+  @override
+  String get sakeDetailSpecifications => 'Specifications';
+
+  @override
+  String get sakeDetailRecommendedServingTemperature =>
+      'Recommended serving temperature';
+
+  @override
+  String get sakeDetailBottleSizesAndReferencePrices =>
+      'Bottle sizes and reference prices';
+
+  @override
+  String get sakeDetailBottleSizeUnavailable => 'Bottle size unavailable';
+
+  @override
+  String get sakeDetailPricesAreForReferenceAndReflectThe =>
+      'Prices are for reference and reflect the information at registration.';
+
+  @override
+  String get sakeDetailBrandAndBrewery => 'Brand and brewery';
+
+  @override
+  String get sakeDetailOfficialBreweryWebsite => 'Official brewery website';
+
+  @override
+  String get sakeDetailViewTheSourceOfThisProductInformation =>
+      'View the source of this product information';
+
+  @override
+  String get sakeDetailViewThisProductOnYahooShopping =>
+      'View this product on Yahoo! Shopping';
+
+  @override
+  String get sakeDetailWebServicesByYahooJAPAN =>
+      'Web services by Yahoo! JAPAN';
+
+  @override
+  String get sakeDetailAsAnAmazonAssociateSAKEPEDIAEarnsFrom =>
+      'As an Amazon Associate, SAKEPEDIA earns from qualifying purchases.';
+
+  @override
+  String get sakeDetailFindNearbyPlacesServingThisSake =>
+      'Find nearby places serving this sake';
+
+  @override
+  String get sakeDetailCouldNotUpdateYourSavedStatusPlease =>
+      'Could not update your saved status. Please try again.';
+
+  @override
+  String get sakeDetailPreviewYourPublicPost => 'Preview your public post';
+
+  @override
+  String get sakeDetailNameNotSet => 'Name not set';
+
+  @override
+  String get sakeDetailYourFrontLabelImageWillBePublic =>
+      'Your front label image will be public';
+
+  @override
+  String get sakeDetailPublicCommentOptional => 'Public comment (optional)';
+
+  @override
+  String get sakeDetailWhatWouldYouLikeToShare =>
+      'What would you like to share?';
+
+  @override
+  String get sakeDetailYourTastingNotesPersonalTagsDrinkingOr =>
+      'Your tasting notes, personal tags, drinking or purchase locations and back label images will not be public.\nRating this sake is a separate public feature.';
+
+  @override
+  String get sakeDetailUpdatePost => 'Update post';
+
+  @override
+  String get sakeDetailPostToTimeline => 'Post to timeline';
+
+  @override
+  String get sakeDetailMakePrivate => 'Make private';
+
+  @override
+  String get sakeDetailSaveThisSake => 'Save this sake';
+
+  @override
+  String get sakeDetailYourRecord => 'Your record';
+
+  @override
+  String get sakeDetailEdit => 'Edit';
+
+  @override
+  String get sakeDetailNoDrinkingOrPurchasePlaceRecorded =>
+      'No drinking or purchase place recorded';
+
+  @override
+  String get sakeDetailEditYourRecord => 'Edit your record';
+
+  @override
+  String get sakeDetailRecordSaved => 'Record saved.';
+
+  @override
+  String get sakeDetailSignInToSeeHowWellThis =>
+      'Sign in to see how well this sake matches your taste!';
+
+  @override
+  String get sakeDetailCompareYourPreferencesWithThisSakeTo =>
+      'Compare your preferences with this sake to see your match.';
+
+  @override
+  String get sakeDetailRecordNotFound => 'Record not found.';
+
+  @override
+  String get sakeDetailCouldNotSyncYourSavedSakeTo =>
+      'Could not sync your saved sake to the server.';
+
+  @override
+  String get sakeDetailCouldNotSaveCheckYourConnectionAnd =>
+      'Could not save. Check your connection and try again.';
+
+  @override
+  String get sakeDetailYouCanAddUpToThreePhotos =>
+      'You can add up to three photos.';
+
+  @override
+  String get sakeDetailTakeAPhoto => 'Take a photo';
+
+  @override
+  String get sakeDetailChooseFromPhotoLibrary => 'Choose from photo library';
+
+  @override
+  String get sakeDetailCouldNotDeleteThePhoto => 'Could not delete the photo.';
+
+  @override
+  String get sakeDetailPhotoDeleted => 'Photo deleted.';
+
+  @override
+  String get sakeDetailCouldNotDeleteThePhotoPleaseTry =>
+      'Could not delete the photo. Please try again.';
+
+  @override
+  String get sakeDetailSaveThisSakeFirst => 'Save this sake first.';
+
+  @override
+  String get sakeDetailCouldNotAddThePhoto => 'Could not add the photo.';
+
+  @override
+  String get sakeDetailPhotoAdded => 'Photo added.';
+
+  @override
+  String get sakeDetailCouldNotAddThePhotoPleaseTry =>
+      'Could not add the photo. Please try again.';
+
+  @override
+  String get sakeDetailChooseByCurrentLocationOrPlaceName =>
+      'Choose by current location or place name';
+
+  @override
+  String get sakeDetailTags => 'Tags';
+
+  @override
+  String get sakeDetailKeepAMemory => 'Keep a memory';
+
+  @override
+  String get sakeDetailTastingNotes => 'Tasting notes';
+
+  @override
+  String get sakeDetailRecordTheAromaFlavorAndFoodPairings =>
+      'Record the aroma, flavor and food pairings';
+
+  @override
+  String get sakeDetailSaving => 'Saving…';
+
+  @override
+  String get sakeDetailSaveRecord => 'Save record';
+
+  @override
+  String get sakeDetailDeleteThisPhoto => 'Delete this photo?';
+
+  @override
+  String get sakeDetailThisActionCannotBeUndone =>
+      'This action cannot be undone.';
+
+  @override
+  String get sakeDetailNoReviewsYet => 'No reviews yet';
+
+  @override
+  String get sakeDetailRateThisSake2 => 'Rate this sake';
+
+  @override
+  String get sakeDetailEditYourReview => 'Edit your review';
+
+  @override
+  String get sakeDetailReportThisReview2 => 'Report this review';
+
+  @override
+  String get sakeDetailYourRatingTasteScoresAndCommentWill =>
+      'Your rating, taste scores and comment will be public with your display name and icon.';
+
+  @override
+  String get sakeDetailPublicTastingCommentOptional =>
+      'Public tasting comment (optional)';
+
+  @override
+  String get sakeDetailSaveAndPublish => 'Save and publish';
+
+  @override
+  String get sakeDetailDeletePublicReview => 'Delete public review';
+
+  @override
+  String get sakeDetailBuyThisSake => 'Buy this sake';
+
+  @override
+  String get sakeDetailAdsAndReferencePrices => 'Ads and reference prices';
+
+  @override
+  String get sakeDetailRakuten => 'Rakuten';
+
+  @override
+  String get sakeDetailCouldNotOpenTheLink => 'Could not open the link.';
+
+  @override
+  String get sakeDetailSashimiAndGrilledWhiteFish =>
+      'Sashimi and grilled white fish';
+
+  @override
+  String get sakeDetailACleanFinishComplementsTheDelicateFlavor =>
+      'A clean finish complements the delicate flavor of fish.';
+
+  @override
+  String get sakeDetailSaltGrilledChickenSkewers =>
+      'Salt-grilled chicken skewers';
+
+  @override
+  String get sakeDetailTheSavoryGrilledFlavorPairsWithA =>
+      'The savory grilled flavor pairs with a light, clean finish.';
+
+  @override
+  String get sakeDetailSimmeredFishAndDaikon => 'Simmered fish and daikon';
+
+  @override
+  String get sakeDetailRichUmamiComplementsTheDashiBasedSeasoning =>
+      'Rich umami complements the dashi-based seasoning.';
+
+  @override
+  String get sakeDetailMushroomRice => 'Mushroom rice';
+
+  @override
+  String get sakeDetailEnjoyRiceDerivedBodyAlongsideEarthyMushroom =>
+      'Enjoy rice-derived body alongside earthy mushroom aromas.';
+
+  @override
+  String get sakeDetailProsciuttoAndCreamCheese =>
+      'Prosciutto and cream cheese';
+
+  @override
+  String get sakeDetailAromaticSakePairsWithGentleSaltinessAnd =>
+      'Aromatic sake pairs with gentle saltiness and creamy richness.';
+
+  @override
+  String get sakeDetailTeriyakiChicken => 'Teriyaki chicken';
+
+  @override
+  String get sakeDetailTheSweetSavorySauceComplementsASoft =>
+      'The sweet-savory sauce complements a soft, lingering finish.';
+
+  @override
+  String get sakeDetailUnpasteurized => 'Unpasteurized';
+
+  @override
+  String get sakeDetailTempura => 'Tempura';
+
+  @override
+  String get sakeDetailRefreshingAcidityBalancesTheRichnessOfFried =>
+      'Refreshing acidity balances the richness of fried food.';
+
+  @override
+  String get sakeDetailGrilledFishAndSeasonalSideDishes =>
+      'Grilled fish and seasonal side dishes';
+
+  @override
+  String get sakeDetailGentleFlavorsPairWellWithGrilledFish =>
+      'Gentle flavors pair well with grilled fish and dashi-based sides.';
+
+  @override
+  String get sakeDetailPriceUnavailable => 'Price unavailable';
+
+  @override
+  String get sakeDetailTaxIncluded => ' (tax included)';
+
+  @override
+  String get sakeDetailExcludingTax => ' (excluding tax)';
+
+  @override
+  String get sakeDetailSakeNameCopied => 'Sake name copied';
+
+  @override
+  String get sakeDetailTranslatingProductInformationIntoEnglish =>
+      'Translating product information into English';
+
+  @override
+  String get sakeDetailEnglishTranslationIsUnavailablePleaseReloadTo =>
+      'English translation is unavailable. Please reload to try again.';
+
+  @override
+  String get sakeDetailNotesAdded => 'Notes added';
+
+  @override
+  String get sakeDetailNoNotes => 'No notes';
+
+  @override
+  String get sakeDetailRich => 'Rich';
+
+  @override
+  String get sakeDetailJunmai => 'Junmai';
+
+  @override
+  String get sakeDetailJunmaiGinjo => 'Junmai Ginjo';
+
+  @override
+  String get sakeDetailJunmaiDaiginjo => 'Junmai Daiginjo';
+
+  @override
+  String get sakeDetailTokubetsuJunmai => 'Tokubetsu Junmai';
+
+  @override
+  String get sakeDetailDaiginjo => 'Daiginjo';
+
+  @override
+  String get sakeDetailGinjo => 'Ginjo';
+
+  @override
+  String get sakeDetailHonjozo => 'Honjozo';
+
+  @override
+  String get sakeDetailTokubetsuHonjozo => 'Tokubetsu Honjozo';
+
+  @override
+  String get sakeDetailFutsushu => 'Futsushu';
+
+  @override
+  String get sakeDetailJunmaiGinjo2 => 'Junmai Ginjo';
+
+  @override
+  String get sakeDetailJunmaiDaiginjo2 => 'Junmai Daiginjo';
+
+  @override
+  String get sakeDetailTokubetsuJunmai2 => 'Tokubetsu Junmai';
+
+  @override
+  String get sakeDetailDaiginjo2 => 'Daiginjo';
+
+  @override
+  String get sakeDetailGinjo2 => 'Ginjo';
+
+  @override
+  String get sakeDetailHonjozo2 => 'Honjozo';
+
+  @override
+  String get sakeDetailTokubetsuHonjozo2 => 'Tokubetsu Honjozo';
+
+  @override
+  String get sakeDetailUnpasteurized2 => 'Unpasteurized';
+
+  @override
+  String get sakeDetailUnpasteurizedUndiluted => 'Unpasteurized, undiluted';
+
+  @override
+  String get sakeDetailUndiluted => 'Undiluted';
+
+  @override
+  String get sakeDetailUnfiltered => 'Unfiltered';
+
+  @override
+  String get sakeDetailStoredUnpasteurized => 'Stored unpasteurized';
+
+  @override
+  String get sakeDetailPasteurizedBeforeStorage => 'Pasteurized before storage';
+
+  @override
+  String get sakeDetailHiyaoroshi => 'Hiyaoroshi';
+
+  @override
+  String get sakeDetailAkiagari => 'Akiagari';
+
+  @override
+  String get sakeDetailSparkling => 'Sparkling';
+
+  @override
+  String get sakeDetailChilled => 'Chilled';
+
+  @override
+  String get sakeDetailRoomTemperature => 'Room temperature';
+
+  @override
+  String get sakeDetailWarm => 'Warm';
+
+  @override
+  String get sakeDetailHot => 'Hot';
+
+  @override
+  String get sakeDetailYearRound => 'Year-round';
+
+  @override
+  String get sakeDetailSeasonal => 'Seasonal';
+
+  @override
+  String get sakeDetailSpring => 'Spring';
+
+  @override
+  String get sakeDetailSummer => 'Summer';
+
+  @override
+  String get sakeDetailAutumn => 'Autumn';
+
+  @override
+  String get sakeDetailWinter => 'Winter';
+
+  @override
+  String sakeDetailPublicName(String name) {
+    return 'Public name: $name';
+  }
+
+  @override
+  String sakeDetailPhotoSummary(int count, String notes) {
+    return '$count photos · $notes';
+  }
+
+  @override
+  String sakeDetailRatingSummary(String rating, int count) {
+    return 'Community rating $rating, $count reviews';
+  }
+
+  @override
+  String sakeDetailReviewCount(int count) {
+    return '$count reviews';
+  }
+
+  @override
+  String sakeDetailVerifiedDate(String date) {
+    return 'Verified $date';
+  }
+
+  @override
+  String get sakeDetailOrangePurpleThisSake => 'Orange / purple: this sake';
+
+  @override
+  String get sakeDetailBlueYourPreferences => 'Blue: your preferences';
+
+  @override
+  String get sakeDetailMoreFromThisBrand => 'More from this brand';
+
+  @override
+  String get sakeDetailCouldNotLoadProductsRetry =>
+      'Could not load products. Retry';
+
+  @override
+  String get sakeDetailThereAreNoOtherProductsFromThis =>
+      'There are no other products from this brand yet.';
+
+  @override
+  String get sakeDetailNewestFirst => 'Newest first';
+
+  @override
+  String get sakeDetailOldestFirst => 'Oldest first';
+
+  @override
+  String get sakeDetailBestMatch => 'Best match';
+
+  @override
+  String get sakeDetailCouldNotLoadTasteMatchesRetry =>
+      'Could not load taste matches. Retry';
+
+  @override
+  String get sakeDetailViewDetails => 'View details';
+
+  @override
+  String get sakeDetailYouCanChooseAnotherCandidate =>
+      'You can choose another candidate';
+
+  @override
+  String get sakeDetailSelected => 'Selected';
+
+  @override
+  String get sakeDetailChooseThisProduct => 'Choose this product';
+
+  @override
+  String get sakeDetailSearchAndSelectByName => 'Search and select by name';
+
+  @override
+  String get sakeDetailAiFoundMoreCandidates => 'AI found more candidates';
+
+  @override
+  String get sakeDetailThisInformationIsNotEnoughToIdentify =>
+      'This information is not enough to identify the product.';
+
+  @override
+  String get sakeDetailReviewTheNewlyFoundSake => 'Review the newly found sake';
+
+  @override
+  String get sakeDetailTakeALabelPhotoToConfirm =>
+      'Take a label photo to confirm';
+
+  @override
+  String get sakeDetailSakeSummary => 'Sake summary';
+
+  @override
+  String get sakeDetailSampleFictionalProduct => 'Sample (fictional product)';
+
+  @override
+  String get sakeDetailAiEstimateForReference => 'AI estimate · for reference';
+
+  @override
+  String get sakeDetailSetYourPreferencesToSeeYourTaste =>
+      'Set your preferences to see your taste match.';
+
+  @override
+  String get sakeDetailSakeCharacteristics => 'Sake characteristics';
+
+  @override
+  String get sakeDetailCouldNotLoadMoreInformationReferTo =>
+      'Could not load more information. Refer to the scanned description.';
+
+  @override
+  String get sakeDetailScannedDescription => 'Scanned description';
+
+  @override
+  String sakeDetailSortBy(String order) {
+    return 'Sort: $order';
+  }
+
+  @override
+  String get sakeDetailAroma => 'Aroma';
+
+  @override
+  String get sakeDetailUmamiAndBody => 'Umami and body';
+
+  @override
+  String get sakeDetailLight => 'Light';
+
+  @override
+  String get sakeDetailBalanced => 'Balanced';
 }

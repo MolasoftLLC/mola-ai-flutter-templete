@@ -1,3 +1,5 @@
+import '../../common/localization/localization_extensions.dart';
+import '../../common/localization/sake_detail_localizations.dart';
 import '../../common/sake/taste_match.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -110,10 +112,12 @@ class _SameBrandSakeListPageState extends State<SameBrandSakeListPage> {
         child: Scaffold(
           backgroundColor: const Color(0xFFF5F7FA),
           appBar: PrimaryAppBar(
-            title: '同じ銘柄の商品',
+            title: context.sakeText('同じ銘柄の商品'),
             actions: [
               PopupMenuButton<_ProductOrder>(
-                tooltip: '並び替え：${_order.label}',
+                tooltip: context.l10n.sakeDetailSortBy(
+                  context.sakeText(_order.label),
+                ),
                 initialValue: _order,
                 icon: const Icon(Icons.sort, color: Colors.white),
                 onSelected: (order) {
@@ -133,7 +137,7 @@ class _SameBrandSakeListPageState extends State<SameBrandSakeListPage> {
                     CheckedPopupMenuItem(
                       value: order,
                       checked: order == _order,
-                      child: Text(order.label),
+                      child: Text(context.sakeText(order.label)),
                     ),
                 ],
               ),
@@ -151,7 +155,7 @@ class _SameBrandSakeListPageState extends State<SameBrandSakeListPage> {
                 return Center(
                   child: TextButton(
                     onPressed: _refresh,
-                    child: const Text('商品を取得できませんでした。再試行'),
+                    child: Text(context.sakeText('商品を取得できませんでした。再試行')),
                   ),
                 );
               }
@@ -172,7 +176,7 @@ class _SameBrandSakeListPageState extends State<SameBrandSakeListPage> {
                       return Center(
                         child: TextButton(
                           onPressed: () => setState(_profiles.clear),
-                          child: const Text('マッチ度を取得できませんでした。再試行'),
+                          child: Text(context.sakeText('マッチ度を取得できませんでした。再試行')),
                         ),
                       );
                     }
@@ -225,14 +229,18 @@ class _SameBrandSakeListPageState extends State<SameBrandSakeListPage> {
                       separatorBuilder: (_, __) => const SizedBox(height: 12),
                       itemBuilder: (context, index) {
                         if (visible.isEmpty) {
-                          return const Padding(
-                            padding: EdgeInsets.only(top: 120),
-                            child: Center(child: Text('同じ銘柄のほかの商品はまだありません')),
+                          return Padding(
+                            padding: const EdgeInsets.only(top: 120),
+                            child: Center(
+                              child: Text(
+                                context.sakeText('同じ銘柄のほかの商品はまだありません'),
+                              ),
+                            ),
                           );
                         }
                         if (index == 0) {
                           return Text(
-                            widget.brandName ?? '同じ銘柄の商品',
+                            widget.brandName ?? context.sakeText('同じ銘柄の商品'),
                             style: const TextStyle(
                               color: _navy,
                               fontWeight: FontWeight.w700,
