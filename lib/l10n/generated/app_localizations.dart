@@ -3421,6 +3421,1482 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'写真を読み込めませんでした。写真を選び直してください。'**
   String get menuPhotoLoadFailed;
+
+  /// No description provided for @sakeDetailAnalysisComplete.
+  ///
+  /// In ja, this message translates to:
+  /// **'解析完了'**
+  String get sakeDetailAnalysisComplete;
+
+  /// No description provided for @sakeDetailRetry.
+  ///
+  /// In ja, this message translates to:
+  /// **'再試行'**
+  String get sakeDetailRetry;
+
+  /// No description provided for @sakeDetailCouldNotLoadDetailsForTheSuggested.
+  ///
+  /// In ja, this message translates to:
+  /// **'AI候補の詳細情報を取得できませんでした'**
+  String get sakeDetailCouldNotLoadDetailsForTheSuggested;
+
+  /// No description provided for @sakeDetailASakeIDIsRequiredToLoad.
+  ///
+  /// In ja, this message translates to:
+  /// **'詳細取得に必要な日本酒IDがありません'**
+  String get sakeDetailASakeIDIsRequiredToLoad;
+
+  /// No description provided for @sakeDetailSakeActions.
+  ///
+  /// In ja, this message translates to:
+  /// **'この日本酒の操作'**
+  String get sakeDetailSakeActions;
+
+  /// No description provided for @sakeDetailSearchForThisNameInYourBrowser.
+  ///
+  /// In ja, this message translates to:
+  /// **'この名前でブラウザで検索'**
+  String get sakeDetailSearchForThisNameInYourBrowser;
+
+  /// No description provided for @sakeDetailEditTimelinePost.
+  ///
+  /// In ja, this message translates to:
+  /// **'タイムライン投稿を編集'**
+  String get sakeDetailEditTimelinePost;
+
+  /// No description provided for @sakeDetailShareToTimeline.
+  ///
+  /// In ja, this message translates to:
+  /// **'タイムラインで共有'**
+  String get sakeDetailShareToTimeline;
+
+  /// No description provided for @sakeDetailChooseAnotherProductFromThisBrand.
+  ///
+  /// In ja, this message translates to:
+  /// **'同じ銘柄から選び直す'**
+  String get sakeDetailChooseAnotherProductFromThisBrand;
+
+  /// No description provided for @sakeDetailChangeTheProductLinkedToYourSaved.
+  ///
+  /// In ja, this message translates to:
+  /// **'自分の保存記録の商品を選び直します'**
+  String get sakeDetailChangeTheProductLinkedToYourSaved;
+
+  /// No description provided for @sakeDetailWrongSakeAnalyzeAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'全く違うので再解析'**
+  String get sakeDetailWrongSakeAnalyzeAgain;
+
+  /// No description provided for @sakeDetailAnalyzeTheSavedLabelImageAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録済みのラベル画像でもう一度解析します'**
+  String get sakeDetailAnalyzeTheSavedLabelImageAgain;
+
+  /// No description provided for @sakeDetailCouldNotOpenTheBrowser.
+  ///
+  /// In ja, this message translates to:
+  /// **'ブラウザを開けませんでした'**
+  String get sakeDetailCouldNotOpenTheBrowser;
+
+  /// No description provided for @sakeDetailCouldNotLoadProductsFromThisBrand.
+  ///
+  /// In ja, this message translates to:
+  /// **'同じ銘柄の商品を取得できませんでした。もう一度お試しください。'**
+  String get sakeDetailCouldNotLoadProductsFromThisBrand;
+
+  /// No description provided for @sakeDetailThereAreNoOtherRegisteredProductsFrom.
+  ///
+  /// In ja, this message translates to:
+  /// **'同じ銘柄に選び直せる登録商品がありません。'**
+  String get sakeDetailThereAreNoOtherRegisteredProductsFrom;
+
+  /// No description provided for @sakeDetailChooseAProductFromTheSameBrand.
+  ///
+  /// In ja, this message translates to:
+  /// **'同じ銘柄の商品から再選択'**
+  String get sakeDetailChooseAProductFromTheSameBrand;
+
+  /// No description provided for @sakeDetailYourPhotosPlacesRatingAndNotesWill.
+  ///
+  /// In ja, this message translates to:
+  /// **'選択後、写真・場所・評価・メモはその商品へ移管されます。'**
+  String get sakeDetailYourPhotosPlacesRatingAndNotesWill;
+
+  /// No description provided for @sakeDetailCouldNotLoadMoreProductsFromThis.
+  ///
+  /// In ja, this message translates to:
+  /// **'同じ銘柄の商品の続きが取得できませんでした'**
+  String get sakeDetailCouldNotLoadMoreProductsFromThis;
+
+  /// No description provided for @sakeDetailCouldNotMoveYourRecordToThe.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存記録を選択した商品へ移管できませんでした。'**
+  String get sakeDetailCouldNotMoveYourRecordToThe;
+
+  /// No description provided for @sakeDetailYourPhotosPlacesRatingAndNotesWere.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真・場所・評価・メモを選択した商品へ移管しました。'**
+  String get sakeDetailYourPhotosPlacesRatingAndNotesWere;
+
+  /// No description provided for @sakeDetailCouldNotChangeTheSelectedProduct.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品の再選択を完了できませんでした。'**
+  String get sakeDetailCouldNotChangeTheSelectedProduct;
+
+  /// No description provided for @sakeDetailThereIsNoSavedImageToAnalyze.
+  ///
+  /// In ja, this message translates to:
+  /// **'再解析に使える登録画像がありません。'**
+  String get sakeDetailThereIsNoSavedImageToAnalyze;
+
+  /// No description provided for @sakeDetailYourPhotosPlacesRatingAndNotesWere2.
+  ///
+  /// In ja, this message translates to:
+  /// **'再解析結果へ写真・場所・評価・メモを移管しました。'**
+  String get sakeDetailYourPhotosPlacesRatingAndNotesWere2;
+
+  /// No description provided for @sakeDetailCouldNotStartAnalysisWithTheSaved.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録画像を使った再解析を開始できませんでした。'**
+  String get sakeDetailCouldNotStartAnalysisWithTheSaved;
+
+  /// No description provided for @sakeDetailSavedImageNotFound.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録画像が見つかりません'**
+  String get sakeDetailSavedImageNotFound;
+
+  /// No description provided for @sakeDetailCouldNotLoadTheImage.
+  ///
+  /// In ja, this message translates to:
+  /// **'画像の取得に失敗しました'**
+  String get sakeDetailCouldNotLoadTheImage;
+
+  /// No description provided for @sakeDetailCouldNotLoadProductDetails.
+  ///
+  /// In ja, this message translates to:
+  /// **'詳細情報を取得できませんでした。'**
+  String get sakeDetailCouldNotLoadProductDetails;
+
+  /// No description provided for @sakeDetailSignInToReport.
+  ///
+  /// In ja, this message translates to:
+  /// **'報告にはログインが必要です'**
+  String get sakeDetailSignInToReport;
+
+  /// No description provided for @sakeDetailPleaseSignInToPreventDuplicateReports.
+  ///
+  /// In ja, this message translates to:
+  /// **'同じ画像への重複報告を防ぐため、ログインしてください。'**
+  String get sakeDetailPleaseSignInToPreventDuplicateReports;
+
+  /// No description provided for @sakeDetailDeleteThisImage.
+  ///
+  /// In ja, this message translates to:
+  /// **'この画像を削除'**
+  String get sakeDetailDeleteThisImage;
+
+  /// No description provided for @sakeDetailReportThisImage.
+  ///
+  /// In ja, this message translates to:
+  /// **'この画像を報告'**
+  String get sakeDetailReportThisImage;
+
+  /// No description provided for @sakeDetailReportThisImage2.
+  ///
+  /// In ja, this message translates to:
+  /// **'画像を報告しますか？'**
+  String get sakeDetailReportThisImage2;
+
+  /// No description provided for @sakeDetailItWillBeRemovedFromProductDetails.
+  ///
+  /// In ja, this message translates to:
+  /// **'詳細画面とラベル照合用の参照画像から削除されます。'**
+  String get sakeDetailItWillBeRemovedFromProductDetails;
+
+  /// No description provided for @sakeDetailThisImageWillBeReportedToThe.
+  ///
+  /// In ja, this message translates to:
+  /// **'不適切な画像として運営に報告します。'**
+  String get sakeDetailThisImageWillBeReportedToThe;
+
+  /// No description provided for @sakeDetailReport.
+  ///
+  /// In ja, this message translates to:
+  /// **'報告'**
+  String get sakeDetailReport;
+
+  /// No description provided for @sakeDetailImageDeleted.
+  ///
+  /// In ja, this message translates to:
+  /// **'画像を削除しました。'**
+  String get sakeDetailImageDeleted;
+
+  /// No description provided for @sakeDetailImageReported.
+  ///
+  /// In ja, this message translates to:
+  /// **'画像を報告しました。'**
+  String get sakeDetailImageReported;
+
+  /// No description provided for @sakeDetailCouldNotCompleteThisAction.
+  ///
+  /// In ja, this message translates to:
+  /// **'操作を完了できませんでした。'**
+  String get sakeDetailCouldNotCompleteThisAction;
+
+  /// No description provided for @sakeDetailSignInToRate.
+  ///
+  /// In ja, this message translates to:
+  /// **'評価にはログインが必要です'**
+  String get sakeDetailSignInToRate;
+
+  /// No description provided for @sakeDetailYourReviewWillBePublicWithYour.
+  ///
+  /// In ja, this message translates to:
+  /// **'表示名とアイコン付きで、みんなの評価に投稿されます。'**
+  String get sakeDetailYourReviewWillBePublicWithYour;
+
+  /// No description provided for @sakeDetailPublicReviewDeleted.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開評価を削除しました。'**
+  String get sakeDetailPublicReviewDeleted;
+
+  /// No description provided for @sakeDetailYourReviewHasBeenPublished.
+  ///
+  /// In ja, this message translates to:
+  /// **'みんなの評価に投稿しました。'**
+  String get sakeDetailYourReviewHasBeenPublished;
+
+  /// No description provided for @sakeDetailCouldNotSaveYourReview.
+  ///
+  /// In ja, this message translates to:
+  /// **'評価を保存できませんでした。'**
+  String get sakeDetailCouldNotSaveYourReview;
+
+  /// No description provided for @sakeDetailPleaseSignInToPreventDuplicateReports2.
+  ///
+  /// In ja, this message translates to:
+  /// **'同じ評価への重複報告を防ぐため、ログインしてください。'**
+  String get sakeDetailPleaseSignInToPreventDuplicateReports2;
+
+  /// No description provided for @sakeDetailReportThisReview.
+  ///
+  /// In ja, this message translates to:
+  /// **'この評価を報告しますか？'**
+  String get sakeDetailReportThisReview;
+
+  /// No description provided for @sakeDetailThisPostWillBeReportedToThe.
+  ///
+  /// In ja, this message translates to:
+  /// **'不適切な投稿として運営に報告します。'**
+  String get sakeDetailThisPostWillBeReportedToThe;
+
+  /// No description provided for @sakeDetailReviewReported.
+  ///
+  /// In ja, this message translates to:
+  /// **'評価を報告しました。'**
+  String get sakeDetailReviewReported;
+
+  /// No description provided for @sakeDetailCouldNotReportTheReview.
+  ///
+  /// In ja, this message translates to:
+  /// **'評価を報告できませんでした。'**
+  String get sakeDetailCouldNotReportTheReview;
+
+  /// No description provided for @sakeDetailSaveThisSakeToRecordWhereYou.
+  ///
+  /// In ja, this message translates to:
+  /// **'このお酒を保存すると、飲んだ場所・買った場所を登録できます。'**
+  String get sakeDetailSaveThisSakeToRecordWhereYou;
+
+  /// No description provided for @sakeDetailCouldNotAddThePlaceToThe.
+  ///
+  /// In ja, this message translates to:
+  /// **'場所を地図へ登録できませんでした。'**
+  String get sakeDetailCouldNotAddThePlaceToThe;
+
+  /// No description provided for @sakeDetailPlaceAddedToTheMap.
+  ///
+  /// In ja, this message translates to:
+  /// **'場所を地図へ登録しました。'**
+  String get sakeDetailPlaceAddedToTheMap;
+
+  /// No description provided for @sakeDetailSignInToShare.
+  ///
+  /// In ja, this message translates to:
+  /// **'共有にはログインが必要です'**
+  String get sakeDetailSignInToShare;
+
+  /// No description provided for @sakeDetailSignInToPreviewYourPublicPost.
+  ///
+  /// In ja, this message translates to:
+  /// **'ログインすると、公開内容を確認してタイムラインへ投稿できます。'**
+  String get sakeDetailSignInToPreviewYourPublicPost;
+
+  /// No description provided for @sakeDetailCouldNotSyncTheSavedRecordNeeded.
+  ///
+  /// In ja, this message translates to:
+  /// **'共有に必要な保存データを同期できませんでした。'**
+  String get sakeDetailCouldNotSyncTheSavedRecordNeeded;
+
+  /// No description provided for @sakeDetailCouldNotUpdateTheTimelineVisibility.
+  ///
+  /// In ja, this message translates to:
+  /// **'タイムラインの公開設定を更新できませんでした。'**
+  String get sakeDetailCouldNotUpdateTheTimelineVisibility;
+
+  /// No description provided for @sakeDetailYourTimelinePostIsNoLongerPublic.
+  ///
+  /// In ja, this message translates to:
+  /// **'タイムラインでの公開を停止しました。'**
+  String get sakeDetailYourTimelinePostIsNoLongerPublic;
+
+  /// No description provided for @sakeDetailTimelinePostUpdated.
+  ///
+  /// In ja, this message translates to:
+  /// **'タイムライン投稿を更新しました。'**
+  String get sakeDetailTimelinePostUpdated;
+
+  /// No description provided for @sakeDetailPostedToTheTimeline.
+  ///
+  /// In ja, this message translates to:
+  /// **'タイムラインへ投稿しました。'**
+  String get sakeDetailPostedToTheTimeline;
+
+  /// No description provided for @sakeDetailChooseWhereYouDrankOrBoughtIt.
+  ///
+  /// In ja, this message translates to:
+  /// **'飲んだ場所・買った場所を選ぶ'**
+  String get sakeDetailChooseWhereYouDrankOrBoughtIt;
+
+  /// No description provided for @sakeDetailReviewAnswersAndSave.
+  ///
+  /// In ja, this message translates to:
+  /// **'回答を確認して記録する'**
+  String get sakeDetailReviewAnswersAndSave;
+
+  /// No description provided for @sakeDetailLater.
+  ///
+  /// In ja, this message translates to:
+  /// **'あとで'**
+  String get sakeDetailLater;
+
+  /// No description provided for @sakeDetailChooseAnotherCandidate.
+  ///
+  /// In ja, this message translates to:
+  /// **'候補を選び直す'**
+  String get sakeDetailChooseAnotherCandidate;
+
+  /// No description provided for @sakeDetailRateThisSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'このお酒を評価しよう！'**
+  String get sakeDetailRateThisSake;
+
+  /// No description provided for @sakeDetailReportImage.
+  ///
+  /// In ja, this message translates to:
+  /// **'画像を報告'**
+  String get sakeDetailReportImage;
+
+  /// No description provided for @sakeDetailLoadingProductDetails.
+  ///
+  /// In ja, this message translates to:
+  /// **'詳細情報を取得中'**
+  String get sakeDetailLoadingProductDetails;
+
+  /// No description provided for @sakeDetailAnalyzingTheTasteProfile.
+  ///
+  /// In ja, this message translates to:
+  /// **'味わいプロフィールを解析中'**
+  String get sakeDetailAnalyzingTheTasteProfile;
+
+  /// No description provided for @sakeDetailRiceVariety.
+  ///
+  /// In ja, this message translates to:
+  /// **'原料米'**
+  String get sakeDetailRiceVariety;
+
+  /// No description provided for @sakeDetailRicePolishingRatio.
+  ///
+  /// In ja, this message translates to:
+  /// **'精米歩合'**
+  String get sakeDetailRicePolishingRatio;
+
+  /// No description provided for @sakeDetailAlcoholContent.
+  ///
+  /// In ja, this message translates to:
+  /// **'アルコール度数'**
+  String get sakeDetailAlcoholContent;
+
+  /// No description provided for @sakeDetailAcidity.
+  ///
+  /// In ja, this message translates to:
+  /// **'酸度'**
+  String get sakeDetailAcidity;
+
+  /// No description provided for @sakeDetailAminoAcidLevel.
+  ///
+  /// In ja, this message translates to:
+  /// **'アミノ酸度'**
+  String get sakeDetailAminoAcidLevel;
+
+  /// No description provided for @sakeDetailPasteurization.
+  ///
+  /// In ja, this message translates to:
+  /// **'火入れ'**
+  String get sakeDetailPasteurization;
+
+  /// No description provided for @sakeDetailAvailability.
+  ///
+  /// In ja, this message translates to:
+  /// **'流通区分'**
+  String get sakeDetailAvailability;
+
+  /// No description provided for @sakeDetailReleaseSeason.
+  ///
+  /// In ja, this message translates to:
+  /// **'販売時期'**
+  String get sakeDetailReleaseSeason;
+
+  /// No description provided for @sakeDetailSweetness.
+  ///
+  /// In ja, this message translates to:
+  /// **'甘み'**
+  String get sakeDetailSweetness;
+
+  /// No description provided for @sakeDetailBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'コク'**
+  String get sakeDetailBody;
+
+  /// No description provided for @sakeDetailCorrectSakeInformation.
+  ///
+  /// In ja, this message translates to:
+  /// **'お酒の情報を修正'**
+  String get sakeDetailCorrectSakeInformation;
+
+  /// No description provided for @sakeDetailYourTasteMatch.
+  ///
+  /// In ja, this message translates to:
+  /// **'あなたの好みマッチ度'**
+  String get sakeDetailYourTasteMatch;
+
+  /// No description provided for @sakeDetailTasteProfile.
+  ///
+  /// In ja, this message translates to:
+  /// **'味わいプロフィール'**
+  String get sakeDetailTasteProfile;
+
+  /// No description provided for @sakeDetailAIEstimate.
+  ///
+  /// In ja, this message translates to:
+  /// **'AI推定'**
+  String get sakeDetailAIEstimate;
+
+  /// No description provided for @sakeDetailOfficialInformation.
+  ///
+  /// In ja, this message translates to:
+  /// **'公式情報'**
+  String get sakeDetailOfficialInformation;
+
+  /// No description provided for @sakeDetailReferenceInformation.
+  ///
+  /// In ja, this message translates to:
+  /// **'参考情報'**
+  String get sakeDetailReferenceInformation;
+
+  /// No description provided for @sakeDetailAboutThisSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'このお酒について'**
+  String get sakeDetailAboutThisSake;
+
+  /// No description provided for @sakeDetailCommunityReviews.
+  ///
+  /// In ja, this message translates to:
+  /// **'みんなの評価'**
+  String get sakeDetailCommunityReviews;
+
+  /// No description provided for @sakeDetailTryTheseFoodPairings.
+  ///
+  /// In ja, this message translates to:
+  /// **'この食事に合うかも！'**
+  String get sakeDetailTryTheseFoodPairings;
+
+  /// No description provided for @sakeDetailAFewDishesSelectedForThisTaste.
+  ///
+  /// In ja, this message translates to:
+  /// **'味わいプロフィールから選んだ、今日のひと皿です。'**
+  String get sakeDetailAFewDishesSelectedForThisTaste;
+
+  /// No description provided for @sakeDetailSpecifications.
+  ///
+  /// In ja, this message translates to:
+  /// **'基本スペック'**
+  String get sakeDetailSpecifications;
+
+  /// No description provided for @sakeDetailRecommendedServingTemperature.
+  ///
+  /// In ja, this message translates to:
+  /// **'おすすめの温度'**
+  String get sakeDetailRecommendedServingTemperature;
+
+  /// No description provided for @sakeDetailBottleSizesAndReferencePrices.
+  ///
+  /// In ja, this message translates to:
+  /// **'容量と参考価格'**
+  String get sakeDetailBottleSizesAndReferencePrices;
+
+  /// No description provided for @sakeDetailBottleSizeUnavailable.
+  ///
+  /// In ja, this message translates to:
+  /// **'容量未登録'**
+  String get sakeDetailBottleSizeUnavailable;
+
+  /// No description provided for @sakeDetailPricesAreForReferenceAndReflectThe.
+  ///
+  /// In ja, this message translates to:
+  /// **'価格は登録時点の参考情報です。'**
+  String get sakeDetailPricesAreForReferenceAndReflectThe;
+
+  /// No description provided for @sakeDetailBrandAndBrewery.
+  ///
+  /// In ja, this message translates to:
+  /// **'銘柄・蔵元'**
+  String get sakeDetailBrandAndBrewery;
+
+  /// No description provided for @sakeDetailOfficialBreweryWebsite.
+  ///
+  /// In ja, this message translates to:
+  /// **'蔵元の公式サイト'**
+  String get sakeDetailOfficialBreweryWebsite;
+
+  /// No description provided for @sakeDetailViewTheSourceOfThisProductInformation.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品情報の出典を見る'**
+  String get sakeDetailViewTheSourceOfThisProductInformation;
+
+  /// No description provided for @sakeDetailViewThisProductOnYahooShopping.
+  ///
+  /// In ja, this message translates to:
+  /// **'画像の商品をYahoo!ショッピングで見る'**
+  String get sakeDetailViewThisProductOnYahooShopping;
+
+  /// No description provided for @sakeDetailWebServicesByYahooJAPAN.
+  ///
+  /// In ja, this message translates to:
+  /// **'Webサービス by Yahoo! JAPAN'**
+  String get sakeDetailWebServicesByYahooJAPAN;
+
+  /// No description provided for @sakeDetailAsAnAmazonAssociateSAKEPEDIAEarnsFrom.
+  ///
+  /// In ja, this message translates to:
+  /// **'Amazonのアソシエイトとして、SAKEPEDIAは適格販売により収入を得ています。'**
+  String get sakeDetailAsAnAmazonAssociateSAKEPEDIAEarnsFrom;
+
+  /// No description provided for @sakeDetailFindNearbyPlacesServingThisSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'近くで飲める場所を探す'**
+  String get sakeDetailFindNearbyPlacesServingThisSake;
+
+  /// No description provided for @sakeDetailCouldNotUpdateYourSavedStatusPlease.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存状態を変更できませんでした。もう一度お試しください。'**
+  String get sakeDetailCouldNotUpdateYourSavedStatusPlease;
+
+  /// No description provided for @sakeDetailPreviewYourPublicPost.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開内容を確認'**
+  String get sakeDetailPreviewYourPublicPost;
+
+  /// No description provided for @sakeDetailNameNotSet.
+  ///
+  /// In ja, this message translates to:
+  /// **'名前未設定'**
+  String get sakeDetailNameNotSet;
+
+  /// No description provided for @sakeDetailYourFrontLabelImageWillBePublic.
+  ///
+  /// In ja, this message translates to:
+  /// **'正面画像を公開します'**
+  String get sakeDetailYourFrontLabelImageWillBePublic;
+
+  /// No description provided for @sakeDetailPublicCommentOptional.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開コメント（任意）'**
+  String get sakeDetailPublicCommentOptional;
+
+  /// No description provided for @sakeDetailWhatWouldYouLikeToShare.
+  ///
+  /// In ja, this message translates to:
+  /// **'みんなに伝えたいことを書く'**
+  String get sakeDetailWhatWouldYouLikeToShare;
+
+  /// No description provided for @sakeDetailYourTastingNotesPersonalTagsDrinkingOr.
+  ///
+  /// In ja, this message translates to:
+  /// **'感想メモ、個人タグ、飲んだ／買った場所、裏ラベル画像は公開されません。\\n「このお酒を評価」は別の公開機能です。'**
+  String get sakeDetailYourTastingNotesPersonalTagsDrinkingOr;
+
+  /// No description provided for @sakeDetailUpdatePost.
+  ///
+  /// In ja, this message translates to:
+  /// **'投稿を更新'**
+  String get sakeDetailUpdatePost;
+
+  /// No description provided for @sakeDetailPostToTimeline.
+  ///
+  /// In ja, this message translates to:
+  /// **'タイムラインへ投稿'**
+  String get sakeDetailPostToTimeline;
+
+  /// No description provided for @sakeDetailMakePrivate.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開を停止'**
+  String get sakeDetailMakePrivate;
+
+  /// No description provided for @sakeDetailSaveThisSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'このお酒を保存する'**
+  String get sakeDetailSaveThisSake;
+
+  /// No description provided for @sakeDetailYourRecord.
+  ///
+  /// In ja, this message translates to:
+  /// **'あなたの記録'**
+  String get sakeDetailYourRecord;
+
+  /// No description provided for @sakeDetailEdit.
+  ///
+  /// In ja, this message translates to:
+  /// **'編集'**
+  String get sakeDetailEdit;
+
+  /// No description provided for @sakeDetailNoDrinkingOrPurchasePlaceRecorded.
+  ///
+  /// In ja, this message translates to:
+  /// **'飲んだ場所・買った場所は未記録'**
+  String get sakeDetailNoDrinkingOrPurchasePlaceRecorded;
+
+  /// No description provided for @sakeDetailEditYourRecord.
+  ///
+  /// In ja, this message translates to:
+  /// **'あなたの記録を編集'**
+  String get sakeDetailEditYourRecord;
+
+  /// No description provided for @sakeDetailRecordSaved.
+  ///
+  /// In ja, this message translates to:
+  /// **'記録を保存しました。'**
+  String get sakeDetailRecordSaved;
+
+  /// No description provided for @sakeDetailSignInToSeeHowWellThis.
+  ///
+  /// In ja, this message translates to:
+  /// **'ログインすると、あなたにおすすめかどうかが分かります！'**
+  String get sakeDetailSignInToSeeHowWellThis;
+
+  /// No description provided for @sakeDetailCompareYourPreferencesWithThisSakeTo.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みの傾向とこのお酒を比べて、ぴったり度を表示します。'**
+  String get sakeDetailCompareYourPreferencesWithThisSakeTo;
+
+  /// No description provided for @sakeDetailRecordNotFound.
+  ///
+  /// In ja, this message translates to:
+  /// **'記録が見つかりません。'**
+  String get sakeDetailRecordNotFound;
+
+  /// No description provided for @sakeDetailCouldNotSyncYourSavedSakeTo.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存酒をサーバーへ同期できませんでした。'**
+  String get sakeDetailCouldNotSyncYourSavedSakeTo;
+
+  /// No description provided for @sakeDetailCouldNotSaveCheckYourConnectionAnd.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存に失敗しました。通信状態を確認してもう一度お試しください。'**
+  String get sakeDetailCouldNotSaveCheckYourConnectionAnd;
+
+  /// No description provided for @sakeDetailYouCanAddUpToThreePhotos.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真は3枚まで追加できます。'**
+  String get sakeDetailYouCanAddUpToThreePhotos;
+
+  /// No description provided for @sakeDetailTakeAPhoto.
+  ///
+  /// In ja, this message translates to:
+  /// **'カメラで撮る'**
+  String get sakeDetailTakeAPhoto;
+
+  /// No description provided for @sakeDetailChooseFromPhotoLibrary.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真ライブラリから選ぶ'**
+  String get sakeDetailChooseFromPhotoLibrary;
+
+  /// No description provided for @sakeDetailCouldNotDeleteThePhoto.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を削除できませんでした。'**
+  String get sakeDetailCouldNotDeleteThePhoto;
+
+  /// No description provided for @sakeDetailPhotoDeleted.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を削除しました。'**
+  String get sakeDetailPhotoDeleted;
+
+  /// No description provided for @sakeDetailCouldNotDeleteThePhotoPleaseTry.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を削除できませんでした。もう一度お試しください。'**
+  String get sakeDetailCouldNotDeleteThePhotoPleaseTry;
+
+  /// No description provided for @sakeDetailSaveThisSakeFirst.
+  ///
+  /// In ja, this message translates to:
+  /// **'先にこのお酒を記録してください。'**
+  String get sakeDetailSaveThisSakeFirst;
+
+  /// No description provided for @sakeDetailCouldNotAddThePhoto.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を追加できませんでした。'**
+  String get sakeDetailCouldNotAddThePhoto;
+
+  /// No description provided for @sakeDetailPhotoAdded.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を追加しました。'**
+  String get sakeDetailPhotoAdded;
+
+  /// No description provided for @sakeDetailCouldNotAddThePhotoPleaseTry.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を追加できませんでした。もう一度お試しください。'**
+  String get sakeDetailCouldNotAddThePhotoPleaseTry;
+
+  /// No description provided for @sakeDetailChooseByCurrentLocationOrPlaceName.
+  ///
+  /// In ja, this message translates to:
+  /// **'現在地・店舗名から選ぶ'**
+  String get sakeDetailChooseByCurrentLocationOrPlaceName;
+
+  /// No description provided for @sakeDetailTags.
+  ///
+  /// In ja, this message translates to:
+  /// **'タグ'**
+  String get sakeDetailTags;
+
+  /// No description provided for @sakeDetailKeepAMemory.
+  ///
+  /// In ja, this message translates to:
+  /// **'思い出をのこそう'**
+  String get sakeDetailKeepAMemory;
+
+  /// No description provided for @sakeDetailTastingNotes.
+  ///
+  /// In ja, this message translates to:
+  /// **'感想メモ'**
+  String get sakeDetailTastingNotes;
+
+  /// No description provided for @sakeDetailRecordTheAromaFlavorAndFoodPairings.
+  ///
+  /// In ja, this message translates to:
+  /// **'香りや味、食事との相性を残す'**
+  String get sakeDetailRecordTheAromaFlavorAndFoodPairings;
+
+  /// No description provided for @sakeDetailSaving.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存中…'**
+  String get sakeDetailSaving;
+
+  /// No description provided for @sakeDetailSaveRecord.
+  ///
+  /// In ja, this message translates to:
+  /// **'記録を保存'**
+  String get sakeDetailSaveRecord;
+
+  /// No description provided for @sakeDetailDeleteThisPhoto.
+  ///
+  /// In ja, this message translates to:
+  /// **'この写真を削除しますか？'**
+  String get sakeDetailDeleteThisPhoto;
+
+  /// No description provided for @sakeDetailThisActionCannotBeUndone.
+  ///
+  /// In ja, this message translates to:
+  /// **'この操作は取り消せません。'**
+  String get sakeDetailThisActionCannotBeUndone;
+
+  /// No description provided for @sakeDetailNoReviewsYet.
+  ///
+  /// In ja, this message translates to:
+  /// **'まだ評価はありません'**
+  String get sakeDetailNoReviewsYet;
+
+  /// No description provided for @sakeDetailRateThisSake2.
+  ///
+  /// In ja, this message translates to:
+  /// **'このお酒を評価'**
+  String get sakeDetailRateThisSake2;
+
+  /// No description provided for @sakeDetailEditYourReview.
+  ///
+  /// In ja, this message translates to:
+  /// **'自分の評価を編集'**
+  String get sakeDetailEditYourReview;
+
+  /// No description provided for @sakeDetailReportThisReview2.
+  ///
+  /// In ja, this message translates to:
+  /// **'この評価を報告'**
+  String get sakeDetailReportThisReview2;
+
+  /// No description provided for @sakeDetailYourRatingTasteScoresAndCommentWill.
+  ///
+  /// In ja, this message translates to:
+  /// **'評価・味わい・コメントは表示名とアイコン付きで公開されます。'**
+  String get sakeDetailYourRatingTasteScoresAndCommentWill;
+
+  /// No description provided for @sakeDetailPublicTastingCommentOptional.
+  ///
+  /// In ja, this message translates to:
+  /// **'みんなに公開する感想（任意）'**
+  String get sakeDetailPublicTastingCommentOptional;
+
+  /// No description provided for @sakeDetailSaveAndPublish.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開して保存'**
+  String get sakeDetailSaveAndPublish;
+
+  /// No description provided for @sakeDetailDeletePublicReview.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開評価を削除'**
+  String get sakeDetailDeletePublicReview;
+
+  /// No description provided for @sakeDetailBuyThisSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'このお酒を買う'**
+  String get sakeDetailBuyThisSake;
+
+  /// No description provided for @sakeDetailAdsAndReferencePrices.
+  ///
+  /// In ja, this message translates to:
+  /// **'広告・参考価格'**
+  String get sakeDetailAdsAndReferencePrices;
+
+  /// No description provided for @sakeDetailRakuten.
+  ///
+  /// In ja, this message translates to:
+  /// **'楽天市場'**
+  String get sakeDetailRakuten;
+
+  /// No description provided for @sakeDetailCouldNotOpenTheLink.
+  ///
+  /// In ja, this message translates to:
+  /// **'リンクを開けませんでした。'**
+  String get sakeDetailCouldNotOpenTheLink;
+
+  /// No description provided for @sakeDetailSashimiAndGrilledWhiteFish.
+  ///
+  /// In ja, this message translates to:
+  /// **'お刺身・白身魚の塩焼き'**
+  String get sakeDetailSashimiAndGrilledWhiteFish;
+
+  /// No description provided for @sakeDetailACleanFinishComplementsTheDelicateFlavor.
+  ///
+  /// In ja, this message translates to:
+  /// **'すっきりしたキレが、魚の繊細な旨みを引き立てます。'**
+  String get sakeDetailACleanFinishComplementsTheDelicateFlavor;
+
+  /// No description provided for @sakeDetailSaltGrilledChickenSkewers.
+  ///
+  /// In ja, this message translates to:
+  /// **'焼き鳥（塩）'**
+  String get sakeDetailSaltGrilledChickenSkewers;
+
+  /// No description provided for @sakeDetailTheSavoryGrilledFlavorPairsWithA.
+  ///
+  /// In ja, this message translates to:
+  /// **'香ばしさを受け止めながら、後味を軽やかに整えます。'**
+  String get sakeDetailTheSavoryGrilledFlavorPairsWithA;
+
+  /// No description provided for @sakeDetailSimmeredFishAndDaikon.
+  ///
+  /// In ja, this message translates to:
+  /// **'ぶり大根・魚の煮付け'**
+  String get sakeDetailSimmeredFishAndDaikon;
+
+  /// No description provided for @sakeDetailRichUmamiComplementsTheDashiBasedSeasoning.
+  ///
+  /// In ja, this message translates to:
+  /// **'ふくらみのある旨みが、だしの効いた味付けによく合います。'**
+  String get sakeDetailRichUmamiComplementsTheDashiBasedSeasoning;
+
+  /// No description provided for @sakeDetailMushroomRice.
+  ///
+  /// In ja, this message translates to:
+  /// **'きのこの炊き込みご飯'**
+  String get sakeDetailMushroomRice;
+
+  /// No description provided for @sakeDetailEnjoyRiceDerivedBodyAlongsideEarthyMushroom.
+  ///
+  /// In ja, this message translates to:
+  /// **'米由来のコクを、きのこの香りと一緒に楽しめます。'**
+  String get sakeDetailEnjoyRiceDerivedBodyAlongsideEarthyMushroom;
+
+  /// No description provided for @sakeDetailProsciuttoAndCreamCheese.
+  ///
+  /// In ja, this message translates to:
+  /// **'生ハムとクリームチーズ'**
+  String get sakeDetailProsciuttoAndCreamCheese;
+
+  /// No description provided for @sakeDetailAromaticSakePairsWithGentleSaltinessAnd.
+  ///
+  /// In ja, this message translates to:
+  /// **'華やかな香りに、ほどよい塩味とミルキーなコクが寄り添います。'**
+  String get sakeDetailAromaticSakePairsWithGentleSaltinessAnd;
+
+  /// No description provided for @sakeDetailTeriyakiChicken.
+  ///
+  /// In ja, this message translates to:
+  /// **'鶏の照り焼き'**
+  String get sakeDetailTeriyakiChicken;
+
+  /// No description provided for @sakeDetailTheSweetSavorySauceComplementsASoft.
+  ///
+  /// In ja, this message translates to:
+  /// **'甘辛いタレと重なり、やわらかな余韻を楽しめます。'**
+  String get sakeDetailTheSweetSavorySauceComplementsASoft;
+
+  /// No description provided for @sakeDetailUnpasteurized.
+  ///
+  /// In ja, this message translates to:
+  /// **'生'**
+  String get sakeDetailUnpasteurized;
+
+  /// No description provided for @sakeDetailTempura.
+  ///
+  /// In ja, this message translates to:
+  /// **'天ぷら'**
+  String get sakeDetailTempura;
+
+  /// No description provided for @sakeDetailRefreshingAcidityBalancesTheRichnessOfFried.
+  ///
+  /// In ja, this message translates to:
+  /// **'爽やかな酸味が、揚げ物の香ばしさを軽快にまとめます。'**
+  String get sakeDetailRefreshingAcidityBalancesTheRichnessOfFried;
+
+  /// No description provided for @sakeDetailGrilledFishAndSeasonalSideDishes.
+  ///
+  /// In ja, this message translates to:
+  /// **'焼き魚と季節の小鉢'**
+  String get sakeDetailGrilledFishAndSeasonalSideDishes;
+
+  /// No description provided for @sakeDetailGentleFlavorsPairWellWithGrilledFish.
+  ///
+  /// In ja, this message translates to:
+  /// **'穏やかな味わいなので、だしを生かした小鉢や焼き魚と合わせやすいです。'**
+  String get sakeDetailGentleFlavorsPairWellWithGrilledFish;
+
+  /// No description provided for @sakeDetailPriceUnavailable.
+  ///
+  /// In ja, this message translates to:
+  /// **'価格未登録'**
+  String get sakeDetailPriceUnavailable;
+
+  /// No description provided for @sakeDetailTaxIncluded.
+  ///
+  /// In ja, this message translates to:
+  /// **'（税込）'**
+  String get sakeDetailTaxIncluded;
+
+  /// No description provided for @sakeDetailExcludingTax.
+  ///
+  /// In ja, this message translates to:
+  /// **'（税別）'**
+  String get sakeDetailExcludingTax;
+
+  /// No description provided for @sakeDetailSakeNameCopied.
+  ///
+  /// In ja, this message translates to:
+  /// **'日本酒名をコピーしました'**
+  String get sakeDetailSakeNameCopied;
+
+  /// No description provided for @sakeDetailTranslatingProductInformationIntoEnglish.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品情報を英語に翻訳中'**
+  String get sakeDetailTranslatingProductInformationIntoEnglish;
+
+  /// No description provided for @sakeDetailEnglishTranslationIsUnavailablePleaseReloadTo.
+  ///
+  /// In ja, this message translates to:
+  /// **'英語の翻訳を取得できませんでした。再読み込みしてお試しください。'**
+  String get sakeDetailEnglishTranslationIsUnavailablePleaseReloadTo;
+
+  /// No description provided for @sakeDetailNotesAdded.
+  ///
+  /// In ja, this message translates to:
+  /// **'感想あり'**
+  String get sakeDetailNotesAdded;
+
+  /// No description provided for @sakeDetailNoNotes.
+  ///
+  /// In ja, this message translates to:
+  /// **'感想なし'**
+  String get sakeDetailNoNotes;
+
+  /// No description provided for @sakeDetailRich.
+  ///
+  /// In ja, this message translates to:
+  /// **'芳醇'**
+  String get sakeDetailRich;
+
+  /// No description provided for @sakeDetailJunmai.
+  ///
+  /// In ja, this message translates to:
+  /// **'純米酒'**
+  String get sakeDetailJunmai;
+
+  /// No description provided for @sakeDetailJunmaiGinjo.
+  ///
+  /// In ja, this message translates to:
+  /// **'純米吟醸酒'**
+  String get sakeDetailJunmaiGinjo;
+
+  /// No description provided for @sakeDetailJunmaiDaiginjo.
+  ///
+  /// In ja, this message translates to:
+  /// **'純米大吟醸酒'**
+  String get sakeDetailJunmaiDaiginjo;
+
+  /// No description provided for @sakeDetailTokubetsuJunmai.
+  ///
+  /// In ja, this message translates to:
+  /// **'特別純米酒'**
+  String get sakeDetailTokubetsuJunmai;
+
+  /// No description provided for @sakeDetailDaiginjo.
+  ///
+  /// In ja, this message translates to:
+  /// **'大吟醸酒'**
+  String get sakeDetailDaiginjo;
+
+  /// No description provided for @sakeDetailGinjo.
+  ///
+  /// In ja, this message translates to:
+  /// **'吟醸酒'**
+  String get sakeDetailGinjo;
+
+  /// No description provided for @sakeDetailHonjozo.
+  ///
+  /// In ja, this message translates to:
+  /// **'本醸造酒'**
+  String get sakeDetailHonjozo;
+
+  /// No description provided for @sakeDetailTokubetsuHonjozo.
+  ///
+  /// In ja, this message translates to:
+  /// **'特別本醸造酒'**
+  String get sakeDetailTokubetsuHonjozo;
+
+  /// No description provided for @sakeDetailFutsushu.
+  ///
+  /// In ja, this message translates to:
+  /// **'普通酒'**
+  String get sakeDetailFutsushu;
+
+  /// No description provided for @sakeDetailJunmaiGinjo2.
+  ///
+  /// In ja, this message translates to:
+  /// **'純米吟醸'**
+  String get sakeDetailJunmaiGinjo2;
+
+  /// No description provided for @sakeDetailJunmaiDaiginjo2.
+  ///
+  /// In ja, this message translates to:
+  /// **'純米大吟醸'**
+  String get sakeDetailJunmaiDaiginjo2;
+
+  /// No description provided for @sakeDetailTokubetsuJunmai2.
+  ///
+  /// In ja, this message translates to:
+  /// **'特別純米'**
+  String get sakeDetailTokubetsuJunmai2;
+
+  /// No description provided for @sakeDetailDaiginjo2.
+  ///
+  /// In ja, this message translates to:
+  /// **'大吟醸'**
+  String get sakeDetailDaiginjo2;
+
+  /// No description provided for @sakeDetailGinjo2.
+  ///
+  /// In ja, this message translates to:
+  /// **'吟醸'**
+  String get sakeDetailGinjo2;
+
+  /// No description provided for @sakeDetailHonjozo2.
+  ///
+  /// In ja, this message translates to:
+  /// **'本醸造'**
+  String get sakeDetailHonjozo2;
+
+  /// No description provided for @sakeDetailTokubetsuHonjozo2.
+  ///
+  /// In ja, this message translates to:
+  /// **'特別本醸造'**
+  String get sakeDetailTokubetsuHonjozo2;
+
+  /// No description provided for @sakeDetailUnpasteurized2.
+  ///
+  /// In ja, this message translates to:
+  /// **'生酒'**
+  String get sakeDetailUnpasteurized2;
+
+  /// No description provided for @sakeDetailUnpasteurizedUndiluted.
+  ///
+  /// In ja, this message translates to:
+  /// **'生原酒'**
+  String get sakeDetailUnpasteurizedUndiluted;
+
+  /// No description provided for @sakeDetailUndiluted.
+  ///
+  /// In ja, this message translates to:
+  /// **'原酒'**
+  String get sakeDetailUndiluted;
+
+  /// No description provided for @sakeDetailUnfiltered.
+  ///
+  /// In ja, this message translates to:
+  /// **'無濾過'**
+  String get sakeDetailUnfiltered;
+
+  /// No description provided for @sakeDetailStoredUnpasteurized.
+  ///
+  /// In ja, this message translates to:
+  /// **'生貯蔵'**
+  String get sakeDetailStoredUnpasteurized;
+
+  /// No description provided for @sakeDetailPasteurizedBeforeStorage.
+  ///
+  /// In ja, this message translates to:
+  /// **'生詰'**
+  String get sakeDetailPasteurizedBeforeStorage;
+
+  /// No description provided for @sakeDetailHiyaoroshi.
+  ///
+  /// In ja, this message translates to:
+  /// **'ひやおろし'**
+  String get sakeDetailHiyaoroshi;
+
+  /// No description provided for @sakeDetailAkiagari.
+  ///
+  /// In ja, this message translates to:
+  /// **'秋あがり'**
+  String get sakeDetailAkiagari;
+
+  /// No description provided for @sakeDetailSparkling.
+  ///
+  /// In ja, this message translates to:
+  /// **'スパークリング'**
+  String get sakeDetailSparkling;
+
+  /// No description provided for @sakeDetailChilled.
+  ///
+  /// In ja, this message translates to:
+  /// **'冷酒'**
+  String get sakeDetailChilled;
+
+  /// No description provided for @sakeDetailRoomTemperature.
+  ///
+  /// In ja, this message translates to:
+  /// **'常温'**
+  String get sakeDetailRoomTemperature;
+
+  /// No description provided for @sakeDetailWarm.
+  ///
+  /// In ja, this message translates to:
+  /// **'ぬる燗'**
+  String get sakeDetailWarm;
+
+  /// No description provided for @sakeDetailHot.
+  ///
+  /// In ja, this message translates to:
+  /// **'熱燗'**
+  String get sakeDetailHot;
+
+  /// No description provided for @sakeDetailYearRound.
+  ///
+  /// In ja, this message translates to:
+  /// **'通年'**
+  String get sakeDetailYearRound;
+
+  /// No description provided for @sakeDetailSeasonal.
+  ///
+  /// In ja, this message translates to:
+  /// **'季節限定'**
+  String get sakeDetailSeasonal;
+
+  /// No description provided for @sakeDetailSpring.
+  ///
+  /// In ja, this message translates to:
+  /// **'春'**
+  String get sakeDetailSpring;
+
+  /// No description provided for @sakeDetailSummer.
+  ///
+  /// In ja, this message translates to:
+  /// **'夏'**
+  String get sakeDetailSummer;
+
+  /// No description provided for @sakeDetailAutumn.
+  ///
+  /// In ja, this message translates to:
+  /// **'秋'**
+  String get sakeDetailAutumn;
+
+  /// No description provided for @sakeDetailWinter.
+  ///
+  /// In ja, this message translates to:
+  /// **'冬'**
+  String get sakeDetailWinter;
+
+  /// No description provided for @sakeDetailPublicName.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開名: {name}'**
+  String sakeDetailPublicName(String name);
+
+  /// No description provided for @sakeDetailPhotoSummary.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真 {count}枚 ・ {notes}'**
+  String sakeDetailPhotoSummary(int count, String notes);
+
+  /// No description provided for @sakeDetailRatingSummary.
+  ///
+  /// In ja, this message translates to:
+  /// **'みんなの評価 {rating}、{count}件'**
+  String sakeDetailRatingSummary(String rating, int count);
+
+  /// No description provided for @sakeDetailReviewCount.
+  ///
+  /// In ja, this message translates to:
+  /// **'{count}件'**
+  String sakeDetailReviewCount(int count);
+
+  /// No description provided for @sakeDetailVerifiedDate.
+  ///
+  /// In ja, this message translates to:
+  /// **'{date}確認'**
+  String sakeDetailVerifiedDate(String date);
+
+  /// No description provided for @sakeDetailOrangePurpleThisSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'橙・紫：このお酒'**
+  String get sakeDetailOrangePurpleThisSake;
+
+  /// No description provided for @sakeDetailBlueYourPreferences.
+  ///
+  /// In ja, this message translates to:
+  /// **'青：あなたの好きな傾向'**
+  String get sakeDetailBlueYourPreferences;
+
+  /// No description provided for @sakeDetailMoreFromThisBrand.
+  ///
+  /// In ja, this message translates to:
+  /// **'同じ銘柄の商品'**
+  String get sakeDetailMoreFromThisBrand;
+
+  /// No description provided for @sakeDetailCouldNotLoadProductsRetry.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品を取得できませんでした。再試行'**
+  String get sakeDetailCouldNotLoadProductsRetry;
+
+  /// No description provided for @sakeDetailThereAreNoOtherProductsFromThis.
+  ///
+  /// In ja, this message translates to:
+  /// **'同じ銘柄のほかの商品はまだありません'**
+  String get sakeDetailThereAreNoOtherProductsFromThis;
+
+  /// No description provided for @sakeDetailNewestFirst.
+  ///
+  /// In ja, this message translates to:
+  /// **'新着順'**
+  String get sakeDetailNewestFirst;
+
+  /// No description provided for @sakeDetailOldestFirst.
+  ///
+  /// In ja, this message translates to:
+  /// **'古い順'**
+  String get sakeDetailOldestFirst;
+
+  /// No description provided for @sakeDetailBestMatch.
+  ///
+  /// In ja, this message translates to:
+  /// **'マッチ度順'**
+  String get sakeDetailBestMatch;
+
+  /// No description provided for @sakeDetailCouldNotLoadTasteMatchesRetry.
+  ///
+  /// In ja, this message translates to:
+  /// **'マッチ度を取得できませんでした。再試行'**
+  String get sakeDetailCouldNotLoadTasteMatchesRetry;
+
+  /// No description provided for @sakeDetailViewDetails.
+  ///
+  /// In ja, this message translates to:
+  /// **'詳細を見る'**
+  String get sakeDetailViewDetails;
+
+  /// No description provided for @sakeDetailYouCanChooseAnotherCandidate.
+  ///
+  /// In ja, this message translates to:
+  /// **'候補から変更できます'**
+  String get sakeDetailYouCanChooseAnotherCandidate;
+
+  /// No description provided for @sakeDetailSelected.
+  ///
+  /// In ja, this message translates to:
+  /// **'選択中'**
+  String get sakeDetailSelected;
+
+  /// No description provided for @sakeDetailChooseThisProduct.
+  ///
+  /// In ja, this message translates to:
+  /// **'この商品に変更'**
+  String get sakeDetailChooseThisProduct;
+
+  /// No description provided for @sakeDetailSearchAndSelectByName.
+  ///
+  /// In ja, this message translates to:
+  /// **'名前で探して選ぶ'**
+  String get sakeDetailSearchAndSelectByName;
+
+  /// No description provided for @sakeDetailAiFoundMoreCandidates.
+  ///
+  /// In ja, this message translates to:
+  /// **'AIが追加候補を見つけました'**
+  String get sakeDetailAiFoundMoreCandidates;
+
+  /// No description provided for @sakeDetailThisInformationIsNotEnoughToIdentify.
+  ///
+  /// In ja, this message translates to:
+  /// **'この情報だけでは商品を特定できませんでした'**
+  String get sakeDetailThisInformationIsNotEnoughToIdentify;
+
+  /// No description provided for @sakeDetailReviewTheNewlyFoundSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'新発見のお酒を確認'**
+  String get sakeDetailReviewTheNewlyFoundSake;
+
+  /// No description provided for @sakeDetailTakeALabelPhotoToConfirm.
+  ///
+  /// In ja, this message translates to:
+  /// **'ラベルを撮影して確認'**
+  String get sakeDetailTakeALabelPhotoToConfirm;
+
+  /// No description provided for @sakeDetailSakeSummary.
+  ///
+  /// In ja, this message translates to:
+  /// **'お酒の簡易情報'**
+  String get sakeDetailSakeSummary;
+
+  /// No description provided for @sakeDetailSampleFictionalProduct.
+  ///
+  /// In ja, this message translates to:
+  /// **'サンプル（架空の商品）'**
+  String get sakeDetailSampleFictionalProduct;
+
+  /// No description provided for @sakeDetailAiEstimateForReference.
+  ///
+  /// In ja, this message translates to:
+  /// **'AI推定・参考情報'**
+  String get sakeDetailAiEstimateForReference;
+
+  /// No description provided for @sakeDetailSetYourPreferencesToSeeYourTaste.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みを設定するとマッチ度を表示できます。'**
+  String get sakeDetailSetYourPreferencesToSeeYourTaste;
+
+  /// No description provided for @sakeDetailSakeCharacteristics.
+  ///
+  /// In ja, this message translates to:
+  /// **'お酒の特徴'**
+  String get sakeDetailSakeCharacteristics;
+
+  /// No description provided for @sakeDetailCouldNotLoadMoreInformationReferTo.
+  ///
+  /// In ja, this message translates to:
+  /// **'情報を取得できませんでした。読み取った説明を参考にしてください。'**
+  String get sakeDetailCouldNotLoadMoreInformationReferTo;
+
+  /// No description provided for @sakeDetailScannedDescription.
+  ///
+  /// In ja, this message translates to:
+  /// **'読み取った説明'**
+  String get sakeDetailScannedDescription;
+
+  /// No description provided for @sakeDetailSortBy.
+  ///
+  /// In ja, this message translates to:
+  /// **'並び替え：{order}'**
+  String sakeDetailSortBy(String order);
+
+  /// No description provided for @sakeDetailAroma.
+  ///
+  /// In ja, this message translates to:
+  /// **'香り'**
+  String get sakeDetailAroma;
+
+  /// No description provided for @sakeDetailUmamiAndBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'旨味・コク'**
+  String get sakeDetailUmamiAndBody;
+
+  /// No description provided for @sakeDetailLight.
+  ///
+  /// In ja, this message translates to:
+  /// **'軽快'**
+  String get sakeDetailLight;
+
+  /// No description provided for @sakeDetailBalanced.
+  ///
+  /// In ja, this message translates to:
+  /// **'バランス'**
+  String get sakeDetailBalanced;
 }
 
 class _AppLocalizationsDelegate

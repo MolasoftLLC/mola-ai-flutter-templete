@@ -13,7 +13,13 @@
   "scanMethodGoogleLens": "Google Lens",
   "scanMethodChatGpt": "ChatGPT vision",
   "registeredVenueCount": "{count} registered shops",
-  "@registeredVenueCount": {"placeholders": {"count": {"type": "int"}}},
+  "@registeredVenueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "navigationMenuAnalysis": "Menu Scan",
   "navigationRecommendation": "For You",
   "navigationScan": "Scan",
@@ -81,7 +87,13 @@
   "envyRankingTitle": "Most Envied Sake",
   "envyRankingSubtitle": "See the top 20 most-envied posts",
   "tasteLabel": "Taste: {taste}",
-  "@tasteLabel": {"placeholders": {"taste": {"type": "String"}}},
+  "@tasteLabel": {
+    "placeholders": {
+      "taste": {
+        "type": "String"
+      }
+    }
+  },
   "readMore": "Read more",
   "anonymousUser": "Anonymous user",
   "reportPostTitle": "Report this post?",
@@ -105,13 +117,25 @@
   "selectAtLeastOne": "Select at least one option",
   "preferencesChangeAnytime": "You can change this anytime from My Page!",
   "betaVersion": "Beta {version}",
-  "@betaVersion": {"placeholders": {"version": {"type": "String"}}},
+  "@betaVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "noBottleImages": "No bottle images have been saved",
   "captureBottleHint": "Try taking a photo with Bottle Scan",
   "errorOccurred": "An error occurred",
   "unknownSake": "Unknown sake",
   "capturedDate": "Captured: {date}",
-  "@capturedDate": {"placeholders": {"date": {"type": "String"}}},
+  "@capturedDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "deleteBottleImageTitle": "Delete image",
   "deleteBottleImageDescription": "Delete this sake bottle image?",
   "errorSelectImage": "Could not select the image",
@@ -158,7 +182,13 @@
   "achievementEnvyDescription": "Collect envy and become the center of attention",
   "badgeComplete": "Complete! You earned this badge",
   "badgeRemaining": "{count} more to the next badge",
-  "@badgeRemaining": {"placeholders": {"count": {"type": "int"}}},
+  "@badgeRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "badgeStart": "Start your first challenge",
   "goldBadge": "Gold badge",
   "silverBadge": "Silver badge",
@@ -167,11 +197,23 @@
   "totalEnvyPoints": "Total envy points",
   "mapContributionPoints": "Map contribution points",
   "mapContributionPointCount": "{count} pt",
-  "@mapContributionPointCount": {"placeholders": {"count": {"type": "int"}}},
+  "@mapContributionPointCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mapContributionHint": "Earn 10 pt for adding a shop and sake, once per shop and sake.",
   "collectEnvy": "Collect envy",
   "envyEarnedCount": "You have received {count} envy points",
-  "@envyEarnedCount": {"placeholders": {"count": {"type": "int"}}},
+  "@envyEarnedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "envyShareHint": "Share on the timeline to receive envy from the community",
   "everyonePraises": "Community favorite!",
   "tryCollecting": "Start collecting",
@@ -185,7 +227,13 @@
   "loginToToggleAutoPost": "Sign in to change automatic posting.",
   "autoPostUpdateFailed": "Could not update automatic posting. Please wait and try again.",
   "autoPostUpdated": "Automatic posting to X is now {status}.",
-  "@autoPostUpdated": {"placeholders": {"status": {"type": "String"}}},
+  "@autoPostUpdated": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "statusOn": "on",
   "statusOff": "off",
   "autoPostDialogTitle": "About automatic posting to X",
@@ -225,7 +273,13 @@
   "userFallbackName": "User",
   "signedIn": "Signed in",
   "helloUser": "Hello, {name}!",
-  "@helloUser": {"placeholders": {"name": {"type": "String"}}},
+  "@helloUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "authPageTitle": "Sign in or register with email",
   "signIn": "Sign in",
   "signUp": "Create account",
@@ -320,9 +374,21 @@
   "filterByTag": "Filter by tag",
   "noAvailableTags": "No tags are available yet.",
   "savedSakeLimit": "You can save up to {count} sake entries. Please remove an entry before saving another.",
-  "@savedSakeLimit": {"placeholders": {"count": {"type": "int"}}},
+  "@savedSakeLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "removedFromSaved": "Removed {name} from saved sake",
-  "@removedFromSaved": {"placeholders": {"name": {"type": "String"}}},
+  "@removedFromSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "sakeDetails": "Sake details",
   "price": "Price",
   "recommendationScore": "Recommendation",
@@ -332,12 +398,24 @@
   "noDetailedInformation": "No detailed information is available.",
   "processing": "Processing…",
   "savedDate": "Saved {date}",
-  "@savedDate": {"placeholders": {"date": {"type": "String"}}},
+  "@savedDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "syncedToServer": "Saved to server",
   "localOnly": "Not synced (stored on this device only)",
   "notSynced": "Not synced",
   "consumedAt": "Where you drank or bought it: {place}",
-  "@consumedAt": {"placeholders": {"place": {"type": "String"}}},
+  "@consumedAt": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "noMatchingTags": "No sake matches the selected tags.",
   "syncToServer": "Sync to server",
   "manualNameSearchHint": "You can search by entering the name manually",
@@ -351,7 +429,13 @@
   "impressionHint": "Record your impressions of the flavor and aroma",
   "placeConsumed": "Where you drank or bought it",
   "registeredShop": "Registered shop: {shop}",
-  "@registeredShop": {"placeholders": {"shop": {"type": "String"}}},
+  "@registeredShop": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
   "placeConsumedHint": "Select a shop from Google search results",
   "addConsumedPlace": "Add shop",
   "changeConsumedPlace": "Change shop",
@@ -364,7 +448,13 @@
   "noNearbyPlaces": "No nearby places found",
   "noPlaceResults": "No matching places found",
   "useEnteredPlace": "Use “{place}”",
-  "@useEnteredPlace": {"placeholders": {"place": {"type": "String"}}},
+  "@useEnteredPlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "placeSearchFailed": "Could not search for shops. Please try again later.",
   "locationServicesDisabled": "Turn on Location Services on your device",
   "locationPermissionDenied": "Location permission is required to find nearby places",
@@ -408,7 +498,13 @@
   "favoriteSake": "Favorite sake",
   "favoriteEmpty": "No favorites yet.\nSearch for sake and tap the heart icon!",
   "removedFromFavorites": "Removed {name} from favorites",
-  "@removedFromFavorites": {"placeholders": {"name": {"type": "String"}}},
+  "@removedFromFavorites": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "favoriteDiagnosis": "Sake analysis from your favorites",
   "diagnosisDailyLimit": "You can run this analysis up to three times per day. Please try again later.",
   "needMoreFavorites": "Add a few more favorite sake first.",
@@ -426,7 +522,13 @@
   "deleteMenuHistoryConfirmation": "Delete this menu scan from history?",
   "delete": "Delete",
   "sakeCount": "{count} sake entries",
-  "@sakeCount": {"placeholders": {"count": {"type": "int"}}},
+  "@sakeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "enterStoreName": "Enter restaurant name",
   "enterStoreNameHint": "Enter the restaurant name",
   "preferenceSearchDescription": "Find sake by region and flavor!",
@@ -443,10 +545,22 @@
   "askAi": "Ask AI",
   "savedLimitTitle": "Saved sake limit reached",
   "savedLimitMessage": "Create a free account to increase your saved sake limit.\nYour current limit is {count}.\nRegister before analysis to save more sake for free!",
-  "@savedLimitMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@savedLimitMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "favoriteLimitTitle": "Favorites limit reached",
   "favoriteLimitMessage": "Create a free account to increase your favorites limit.\nYour current limit is {count}.\nRegister to add unlimited favorites!",
-  "@favoriteLimitMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@favoriteLimitMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "goToLoginOrRegister": "Sign in or register",
   "adConfirmation": "Watch an ad?",
   "adFeatureDescription": "Watch an ad to use this feature.",
@@ -480,9 +594,21 @@
   "errorEnterSakeName": "Enter a sake name.",
   "manualSakeSearchTitle": "We could not identify the sake name with enough confidence",
   "manualSakeSearchDescription": "Search for “{query}” and choose from the candidates.",
-  "@manualSakeSearchDescription": {"placeholders": {"query": {"type": "String"}}},
+  "@manualSakeSearchDescription": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "manualSakeSearchAction": "Search for “{query}”",
-  "@manualSakeSearchAction": {"placeholders": {"query": {"type": "String"}}},
+  "@manualSakeSearchAction": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "errorSakeNotFound": "No sake information was found.",
   "errorSakeFetch": "Could not load sake information.",
   "errorImageNotFound": "The image to analyze could not be found.",
@@ -532,7 +658,13 @@
   "shareScannedSakeToTimeline": "Publish to the timeline after saving",
   "communityImpressions": "What people say about this sake",
   "communityImpressionCount": "{count} impressions",
-  "@communityImpressionCount": {"placeholders": {"count": {"type": "int"}}},
+  "@communityImpressionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "recentPublicPosts": "Recent public posts",
   "sameBrandSakes": "More from this brand",
   "menuHistorySaveFailed": "The analysis could not be saved to history. You can retry without losing the result.",
@@ -582,5 +714,299 @@
         "type": "String"
       }
     }
-  }
+  },
+  "sakeDetailAnalysisComplete": "Analysis complete",
+  "sakeDetailRetry": "Retry",
+  "sakeDetailCouldNotLoadDetailsForTheSuggested": "Could not load details for the suggested sake",
+  "sakeDetailASakeIDIsRequiredToLoad": "A sake ID is required to load details",
+  "sakeDetailSakeActions": "Sake actions",
+  "sakeDetailSearchForThisNameInYourBrowser": "Search for this name in your browser",
+  "sakeDetailEditTimelinePost": "Edit timeline post",
+  "sakeDetailShareToTimeline": "Share to timeline",
+  "sakeDetailChooseAnotherProductFromThisBrand": "Choose another product from this brand",
+  "sakeDetailChangeTheProductLinkedToYourSaved": "Change the product linked to your saved record",
+  "sakeDetailWrongSakeAnalyzeAgain": "Wrong sake? Analyze again",
+  "sakeDetailAnalyzeTheSavedLabelImageAgain": "Analyze the saved label image again",
+  "sakeDetailCouldNotOpenTheBrowser": "Could not open the browser",
+  "sakeDetailCouldNotLoadProductsFromThisBrand": "Could not load products from this brand. Please try again.",
+  "sakeDetailThereAreNoOtherRegisteredProductsFrom": "There are no other registered products from this brand.",
+  "sakeDetailChooseAProductFromTheSameBrand": "Choose a product from the same brand",
+  "sakeDetailYourPhotosPlacesRatingAndNotesWill": "Your photos, places, rating and notes will move to the selected product.",
+  "sakeDetailCouldNotLoadMoreProductsFromThis": "Could not load more products from this brand",
+  "sakeDetailCouldNotMoveYourRecordToThe": "Could not move your record to the selected product.",
+  "sakeDetailYourPhotosPlacesRatingAndNotesWere": "Your photos, places, rating and notes were moved to the selected product.",
+  "sakeDetailCouldNotChangeTheSelectedProduct": "Could not change the selected product.",
+  "sakeDetailThereIsNoSavedImageToAnalyze": "There is no saved image to analyze again.",
+  "sakeDetailYourPhotosPlacesRatingAndNotesWere2": "Your photos, places, rating and notes were moved to the new analysis result.",
+  "sakeDetailCouldNotStartAnalysisWithTheSaved": "Could not start analysis with the saved image.",
+  "sakeDetailSavedImageNotFound": "Saved image not found",
+  "sakeDetailCouldNotLoadTheImage": "Could not load the image",
+  "sakeDetailCouldNotLoadProductDetails": "Could not load product details.",
+  "sakeDetailSignInToReport": "Sign in to report",
+  "sakeDetailPleaseSignInToPreventDuplicateReports": "Please sign in to prevent duplicate reports of the same image.",
+  "sakeDetailDeleteThisImage": "Delete this image",
+  "sakeDetailReportThisImage": "Report this image",
+  "sakeDetailReportThisImage2": "Report this image?",
+  "sakeDetailItWillBeRemovedFromProductDetails": "It will be removed from product details and label reference images.",
+  "sakeDetailThisImageWillBeReportedToThe": "This image will be reported to the moderators.",
+  "sakeDetailReport": "Report",
+  "sakeDetailImageDeleted": "Image deleted.",
+  "sakeDetailImageReported": "Image reported.",
+  "sakeDetailCouldNotCompleteThisAction": "Could not complete this action.",
+  "sakeDetailSignInToRate": "Sign in to rate",
+  "sakeDetailYourReviewWillBePublicWithYour": "Your review will be public with your display name and icon.",
+  "sakeDetailPublicReviewDeleted": "Public review deleted.",
+  "sakeDetailYourReviewHasBeenPublished": "Your review has been published.",
+  "sakeDetailCouldNotSaveYourReview": "Could not save your review.",
+  "sakeDetailPleaseSignInToPreventDuplicateReports2": "Please sign in to prevent duplicate reports of the same review.",
+  "sakeDetailReportThisReview": "Report this review?",
+  "sakeDetailThisPostWillBeReportedToThe": "This post will be reported to the moderators.",
+  "sakeDetailReviewReported": "Review reported.",
+  "sakeDetailCouldNotReportTheReview": "Could not report the review.",
+  "sakeDetailSaveThisSakeToRecordWhereYou": "Save this sake to record where you drank or bought it.",
+  "sakeDetailCouldNotAddThePlaceToThe": "Could not add the place to the map.",
+  "sakeDetailPlaceAddedToTheMap": "Place added to the map.",
+  "sakeDetailSignInToShare": "Sign in to share",
+  "sakeDetailSignInToPreviewYourPublicPost": "Sign in to preview your public post and share it to the timeline.",
+  "sakeDetailCouldNotSyncTheSavedRecordNeeded": "Could not sync the saved record needed for sharing.",
+  "sakeDetailCouldNotUpdateTheTimelineVisibility": "Could not update the timeline visibility.",
+  "sakeDetailYourTimelinePostIsNoLongerPublic": "Your timeline post is no longer public.",
+  "sakeDetailTimelinePostUpdated": "Timeline post updated.",
+  "sakeDetailPostedToTheTimeline": "Posted to the timeline.",
+  "sakeDetailChooseWhereYouDrankOrBoughtIt": "Choose where you drank or bought it",
+  "sakeDetailReviewAnswersAndSave": "Review answers and save",
+  "sakeDetailLater": "Later",
+  "sakeDetailChooseAnotherCandidate": "Choose another candidate",
+  "sakeDetailRateThisSake": "Rate this sake!",
+  "sakeDetailReportImage": "Report image",
+  "sakeDetailLoadingProductDetails": "Loading product details",
+  "sakeDetailAnalyzingTheTasteProfile": "Analyzing the taste profile",
+  "sakeDetailRiceVariety": "Rice variety",
+  "sakeDetailRicePolishingRatio": "Rice polishing ratio",
+  "sakeDetailAlcoholContent": "Alcohol content",
+  "sakeDetailAcidity": "Acidity",
+  "sakeDetailAminoAcidLevel": "Amino acid level",
+  "sakeDetailPasteurization": "Pasteurization",
+  "sakeDetailAvailability": "Availability",
+  "sakeDetailReleaseSeason": "Release season",
+  "sakeDetailSweetness": "Sweetness",
+  "sakeDetailBody": "Body",
+  "sakeDetailCorrectSakeInformation": "Correct sake information",
+  "sakeDetailYourTasteMatch": "Your taste match",
+  "sakeDetailTasteProfile": "Taste profile",
+  "sakeDetailAIEstimate": "AI estimate",
+  "sakeDetailOfficialInformation": "Official information",
+  "sakeDetailReferenceInformation": "Reference information",
+  "sakeDetailAboutThisSake": "About this sake",
+  "sakeDetailCommunityReviews": "Community reviews",
+  "sakeDetailTryTheseFoodPairings": "Try these food pairings",
+  "sakeDetailAFewDishesSelectedForThisTaste": "A few dishes selected for this taste profile.",
+  "sakeDetailSpecifications": "Specifications",
+  "sakeDetailRecommendedServingTemperature": "Recommended serving temperature",
+  "sakeDetailBottleSizesAndReferencePrices": "Bottle sizes and reference prices",
+  "sakeDetailBottleSizeUnavailable": "Bottle size unavailable",
+  "sakeDetailPricesAreForReferenceAndReflectThe": "Prices are for reference and reflect the information at registration.",
+  "sakeDetailBrandAndBrewery": "Brand and brewery",
+  "sakeDetailOfficialBreweryWebsite": "Official brewery website",
+  "sakeDetailViewTheSourceOfThisProductInformation": "View the source of this product information",
+  "sakeDetailViewThisProductOnYahooShopping": "View this product on Yahoo! Shopping",
+  "sakeDetailWebServicesByYahooJAPAN": "Web services by Yahoo! JAPAN",
+  "sakeDetailAsAnAmazonAssociateSAKEPEDIAEarnsFrom": "As an Amazon Associate, SAKEPEDIA earns from qualifying purchases.",
+  "sakeDetailFindNearbyPlacesServingThisSake": "Find nearby places serving this sake",
+  "sakeDetailCouldNotUpdateYourSavedStatusPlease": "Could not update your saved status. Please try again.",
+  "sakeDetailPreviewYourPublicPost": "Preview your public post",
+  "sakeDetailNameNotSet": "Name not set",
+  "sakeDetailYourFrontLabelImageWillBePublic": "Your front label image will be public",
+  "sakeDetailPublicCommentOptional": "Public comment (optional)",
+  "sakeDetailWhatWouldYouLikeToShare": "What would you like to share?",
+  "sakeDetailYourTastingNotesPersonalTagsDrinkingOr": "Your tasting notes, personal tags, drinking or purchase locations and back label images will not be public.\nRating this sake is a separate public feature.",
+  "sakeDetailUpdatePost": "Update post",
+  "sakeDetailPostToTimeline": "Post to timeline",
+  "sakeDetailMakePrivate": "Make private",
+  "sakeDetailSaveThisSake": "Save this sake",
+  "sakeDetailYourRecord": "Your record",
+  "sakeDetailEdit": "Edit",
+  "sakeDetailNoDrinkingOrPurchasePlaceRecorded": "No drinking or purchase place recorded",
+  "sakeDetailEditYourRecord": "Edit your record",
+  "sakeDetailRecordSaved": "Record saved.",
+  "sakeDetailSignInToSeeHowWellThis": "Sign in to see how well this sake matches your taste!",
+  "sakeDetailCompareYourPreferencesWithThisSakeTo": "Compare your preferences with this sake to see your match.",
+  "sakeDetailRecordNotFound": "Record not found.",
+  "sakeDetailCouldNotSyncYourSavedSakeTo": "Could not sync your saved sake to the server.",
+  "sakeDetailCouldNotSaveCheckYourConnectionAnd": "Could not save. Check your connection and try again.",
+  "sakeDetailYouCanAddUpToThreePhotos": "You can add up to three photos.",
+  "sakeDetailTakeAPhoto": "Take a photo",
+  "sakeDetailChooseFromPhotoLibrary": "Choose from photo library",
+  "sakeDetailCouldNotDeleteThePhoto": "Could not delete the photo.",
+  "sakeDetailPhotoDeleted": "Photo deleted.",
+  "sakeDetailCouldNotDeleteThePhotoPleaseTry": "Could not delete the photo. Please try again.",
+  "sakeDetailSaveThisSakeFirst": "Save this sake first.",
+  "sakeDetailCouldNotAddThePhoto": "Could not add the photo.",
+  "sakeDetailPhotoAdded": "Photo added.",
+  "sakeDetailCouldNotAddThePhotoPleaseTry": "Could not add the photo. Please try again.",
+  "sakeDetailChooseByCurrentLocationOrPlaceName": "Choose by current location or place name",
+  "sakeDetailTags": "Tags",
+  "sakeDetailKeepAMemory": "Keep a memory",
+  "sakeDetailTastingNotes": "Tasting notes",
+  "sakeDetailRecordTheAromaFlavorAndFoodPairings": "Record the aroma, flavor and food pairings",
+  "sakeDetailSaving": "Saving…",
+  "sakeDetailSaveRecord": "Save record",
+  "sakeDetailDeleteThisPhoto": "Delete this photo?",
+  "sakeDetailThisActionCannotBeUndone": "This action cannot be undone.",
+  "sakeDetailNoReviewsYet": "No reviews yet",
+  "sakeDetailRateThisSake2": "Rate this sake",
+  "sakeDetailEditYourReview": "Edit your review",
+  "sakeDetailReportThisReview2": "Report this review",
+  "sakeDetailYourRatingTasteScoresAndCommentWill": "Your rating, taste scores and comment will be public with your display name and icon.",
+  "sakeDetailPublicTastingCommentOptional": "Public tasting comment (optional)",
+  "sakeDetailSaveAndPublish": "Save and publish",
+  "sakeDetailDeletePublicReview": "Delete public review",
+  "sakeDetailBuyThisSake": "Buy this sake",
+  "sakeDetailAdsAndReferencePrices": "Ads and reference prices",
+  "sakeDetailRakuten": "Rakuten",
+  "sakeDetailCouldNotOpenTheLink": "Could not open the link.",
+  "sakeDetailSashimiAndGrilledWhiteFish": "Sashimi and grilled white fish",
+  "sakeDetailACleanFinishComplementsTheDelicateFlavor": "A clean finish complements the delicate flavor of fish.",
+  "sakeDetailSaltGrilledChickenSkewers": "Salt-grilled chicken skewers",
+  "sakeDetailTheSavoryGrilledFlavorPairsWithA": "The savory grilled flavor pairs with a light, clean finish.",
+  "sakeDetailSimmeredFishAndDaikon": "Simmered fish and daikon",
+  "sakeDetailRichUmamiComplementsTheDashiBasedSeasoning": "Rich umami complements the dashi-based seasoning.",
+  "sakeDetailMushroomRice": "Mushroom rice",
+  "sakeDetailEnjoyRiceDerivedBodyAlongsideEarthyMushroom": "Enjoy rice-derived body alongside earthy mushroom aromas.",
+  "sakeDetailProsciuttoAndCreamCheese": "Prosciutto and cream cheese",
+  "sakeDetailAromaticSakePairsWithGentleSaltinessAnd": "Aromatic sake pairs with gentle saltiness and creamy richness.",
+  "sakeDetailTeriyakiChicken": "Teriyaki chicken",
+  "sakeDetailTheSweetSavorySauceComplementsASoft": "The sweet-savory sauce complements a soft, lingering finish.",
+  "sakeDetailUnpasteurized": "Unpasteurized",
+  "sakeDetailTempura": "Tempura",
+  "sakeDetailRefreshingAcidityBalancesTheRichnessOfFried": "Refreshing acidity balances the richness of fried food.",
+  "sakeDetailGrilledFishAndSeasonalSideDishes": "Grilled fish and seasonal side dishes",
+  "sakeDetailGentleFlavorsPairWellWithGrilledFish": "Gentle flavors pair well with grilled fish and dashi-based sides.",
+  "sakeDetailPriceUnavailable": "Price unavailable",
+  "sakeDetailTaxIncluded": " (tax included)",
+  "sakeDetailExcludingTax": " (excluding tax)",
+  "sakeDetailSakeNameCopied": "Sake name copied",
+  "sakeDetailTranslatingProductInformationIntoEnglish": "Translating product information into English",
+  "sakeDetailEnglishTranslationIsUnavailablePleaseReloadTo": "English translation is unavailable. Please reload to try again.",
+  "sakeDetailNotesAdded": "Notes added",
+  "sakeDetailNoNotes": "No notes",
+  "sakeDetailRich": "Rich",
+  "sakeDetailJunmai": "Junmai",
+  "sakeDetailJunmaiGinjo": "Junmai Ginjo",
+  "sakeDetailJunmaiDaiginjo": "Junmai Daiginjo",
+  "sakeDetailTokubetsuJunmai": "Tokubetsu Junmai",
+  "sakeDetailDaiginjo": "Daiginjo",
+  "sakeDetailGinjo": "Ginjo",
+  "sakeDetailHonjozo": "Honjozo",
+  "sakeDetailTokubetsuHonjozo": "Tokubetsu Honjozo",
+  "sakeDetailFutsushu": "Futsushu",
+  "sakeDetailJunmaiGinjo2": "Junmai Ginjo",
+  "sakeDetailJunmaiDaiginjo2": "Junmai Daiginjo",
+  "sakeDetailTokubetsuJunmai2": "Tokubetsu Junmai",
+  "sakeDetailDaiginjo2": "Daiginjo",
+  "sakeDetailGinjo2": "Ginjo",
+  "sakeDetailHonjozo2": "Honjozo",
+  "sakeDetailTokubetsuHonjozo2": "Tokubetsu Honjozo",
+  "sakeDetailUnpasteurized2": "Unpasteurized",
+  "sakeDetailUnpasteurizedUndiluted": "Unpasteurized, undiluted",
+  "sakeDetailUndiluted": "Undiluted",
+  "sakeDetailUnfiltered": "Unfiltered",
+  "sakeDetailStoredUnpasteurized": "Stored unpasteurized",
+  "sakeDetailPasteurizedBeforeStorage": "Pasteurized before storage",
+  "sakeDetailHiyaoroshi": "Hiyaoroshi",
+  "sakeDetailAkiagari": "Akiagari",
+  "sakeDetailSparkling": "Sparkling",
+  "sakeDetailChilled": "Chilled",
+  "sakeDetailRoomTemperature": "Room temperature",
+  "sakeDetailWarm": "Warm",
+  "sakeDetailHot": "Hot",
+  "sakeDetailYearRound": "Year-round",
+  "sakeDetailSeasonal": "Seasonal",
+  "sakeDetailSpring": "Spring",
+  "sakeDetailSummer": "Summer",
+  "sakeDetailAutumn": "Autumn",
+  "sakeDetailWinter": "Winter",
+  "sakeDetailPublicName": "Public name: {name}",
+  "@sakeDetailPublicName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sakeDetailPhotoSummary": "{count} photos · {notes}",
+  "@sakeDetailPhotoSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "notes": {
+        "type": "String"
+      }
+    }
+  },
+  "sakeDetailRatingSummary": "Community rating {rating}, {count} reviews",
+  "@sakeDetailRatingSummary": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sakeDetailReviewCount": "{count} reviews",
+  "@sakeDetailReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sakeDetailVerifiedDate": "Verified {date}",
+  "@sakeDetailVerifiedDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sakeDetailOrangePurpleThisSake": "Orange / purple: this sake",
+  "sakeDetailBlueYourPreferences": "Blue: your preferences",
+  "sakeDetailMoreFromThisBrand": "More from this brand",
+  "sakeDetailCouldNotLoadProductsRetry": "Could not load products. Retry",
+  "sakeDetailThereAreNoOtherProductsFromThis": "There are no other products from this brand yet.",
+  "sakeDetailNewestFirst": "Newest first",
+  "sakeDetailOldestFirst": "Oldest first",
+  "sakeDetailBestMatch": "Best match",
+  "sakeDetailCouldNotLoadTasteMatchesRetry": "Could not load taste matches. Retry",
+  "sakeDetailViewDetails": "View details",
+  "sakeDetailYouCanChooseAnotherCandidate": "You can choose another candidate",
+  "sakeDetailSelected": "Selected",
+  "sakeDetailChooseThisProduct": "Choose this product",
+  "sakeDetailSearchAndSelectByName": "Search and select by name",
+  "sakeDetailAiFoundMoreCandidates": "AI found more candidates",
+  "sakeDetailThisInformationIsNotEnoughToIdentify": "This information is not enough to identify the product.",
+  "sakeDetailReviewTheNewlyFoundSake": "Review the newly found sake",
+  "sakeDetailTakeALabelPhotoToConfirm": "Take a label photo to confirm",
+  "sakeDetailSakeSummary": "Sake summary",
+  "sakeDetailSampleFictionalProduct": "Sample (fictional product)",
+  "sakeDetailAiEstimateForReference": "AI estimate · for reference",
+  "sakeDetailSetYourPreferencesToSeeYourTaste": "Set your preferences to see your taste match.",
+  "sakeDetailSakeCharacteristics": "Sake characteristics",
+  "sakeDetailCouldNotLoadMoreInformationReferTo": "Could not load more information. Refer to the scanned description.",
+  "sakeDetailScannedDescription": "Scanned description",
+  "sakeDetailSortBy": "Sort: {order}",
+  "@sakeDetailSortBy": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "sakeDetailAroma": "Aroma",
+  "sakeDetailUmamiAndBody": "Umami and body",
+  "sakeDetailLight": "Light",
+  "sakeDetailBalanced": "Balanced"
 }

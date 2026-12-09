@@ -97,8 +97,9 @@ class SakeScanCandidate {
     final classification = type?.trim() ?? '';
     if (otherAlcohol.hasMatch(classification) ||
         classification == 'ジン' ||
-        classification == 'ラム')
+        classification == 'ラム') {
       return true;
+    }
     // Sake aged in whisky barrels is still sake. Prefer an explicit sake type.
     if (RegExp(r'日本酒|清酒|純米|吟醸|本醸造|普通酒').hasMatch(classification)) {
       return false;
@@ -231,6 +232,9 @@ class SakeOverview {
     required this.sake,
     required this.analysisCompleted,
     this.analysisPayload,
+    this.localizedSake,
+    this.localizedMaster,
+    this.translationStatus,
     this.masterEnrichmentPending = false,
     this.isProvisional = false,
     this.lensDetailAnalysisStatus,
@@ -289,8 +293,49 @@ class SakeOverview {
     merged['community'] = communityJson;
     merged['sameBrandSakes'] = sameBrandSakes;
 
+    final localized = _asStringMap(json['localizedSake']);
+    // Older servers can already return an English analysis cache. Use only its
+    // display text; master identity, numerical specs and saved records stay canonical.
+    if (localized.isEmpty &&
+        json['locale'] == 'en' &&
+        analysisSakeJson.isNotEmpty) {
+      for (final key in [
+        'description',
+        'riceVariety',
+        'riceOrigin',
+        'pasteurizationType',
+        'availabilityType',
+        'releaseSeason',
+        'tasteTags',
+        'aromaTags',
+        'recommendedTemperatures',
+      ]) {
+        final value = analysisSakeJson[key];
+        if (value is String &&
+            RegExp(r'[A-Za-z]').hasMatch(value) &&
+            !RegExp(r'[\u3040-\u30ff\u3400-\u9fff]').hasMatch(value)) {
+          localized[key] = value;
+        }
+        if (value is List &&
+            value.every(
+              (x) =>
+                  x is String &&
+                  !RegExp(r'[\u3040-\u30ff\u3400-\u9fff]').hasMatch(x),
+            )) {
+          localized[key] = value;
+        }
+      }
+    }
+    final display = localized.isEmpty
+        ? null
+        : <String, dynamic>{...merged, ...localized};
     return SakeOverview(
       sake: Sake.fromJson(merged),
+      localizedSake: display == null ? null : Sake.fromJson(display),
+      localizedMaster: display == null
+          ? null
+          : SakeMasterDetails.fromJson(display),
+      translationStatus: _asStringMap(json['translation'])['status'] as String?,
       analysisCompleted: analysisJson.isNotEmpty,
       analysisPayload: analysisJson.isEmpty ? null : analysisJson,
       masterEnrichmentPending: enrichmentJson['status'] == 'pending',
@@ -306,6 +351,12 @@ class SakeOverview {
   }
 
   final Sake sake;
+  final Sake? localizedSake;
+  final SakeMasterDetails? localizedMaster;
+  final String? translationStatus;
+  Sake get displaySake => localizedSake ?? sake;
+  SakeMasterDetails get displayMaster => localizedMaster ?? master;
+  bool get translationPending => translationStatus == 'pending';
   final bool analysisCompleted;
   final Map<String, dynamic>? analysisPayload;
   final bool masterEnrichmentPending;

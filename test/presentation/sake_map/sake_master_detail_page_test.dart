@@ -37,6 +37,127 @@ import 'package:mola_gemini_flutter_template/presentation/new_home/widgets/japan
 void main() {
   setUpAll(loggerConfigure);
   setUp(() => SharedPreferences.setMockInitialValues({}));
+  testWidgets(
+    'English product display and locale changes preserve canonical saved data',
+    (tester) async {
+      final canonical = <String, dynamic>{
+        'sakeId': 123,
+        'name': 'テスト酒',
+        'description': '原文の説明',
+        'type': '純米',
+        'riceVariety': '山田錦',
+        'tasteProfile': {
+          'fruity': .4,
+          'sweetness': .3,
+          'acidity': .6,
+          'umami': .7,
+          'kire': .8,
+          'dryness': .6,
+        },
+      };
+      final english = SakeOverview.fromJson({
+        'sake': canonical,
+        'locale': 'en',
+        'localizedSake': {
+          ...canonical,
+          'description': 'English product description',
+          'riceVariety': 'Yamada Nishiki',
+        },
+        'translation': {'status': 'ready'},
+      });
+      final repository = _FakeSakeScanRepository(overview: english);
+      final saved = SavedSakeNotifier()
+        ..read = (<T>() => _GuestAuthRepository() as T);
+      await _pumpCorrectionPage(
+        tester,
+        repository,
+        saved,
+        locale: const Locale('en'),
+      );
+      expect(find.text('Taste profile'), findsOneWidget);
+      expect(find.text('English product description'), findsOneWidget);
+      expect(find.text('原文の説明'), findsNothing);
+      expect(find.text('Fruity'), findsOneWidget);
+      expect(find.text('No reviews yet'), findsOneWidget);
+      expect(find.text('まだ評価はありません'), findsNothing);
+      expect(tester.takeException(), isNull);
+      final calls = repository.fetchCalls;
+      repository.overview = SakeOverview.fromJson({
+        'sake': canonical,
+        'locale': 'ja',
+      });
+      await _pumpCorrectionPage(
+        tester,
+        repository,
+        saved,
+        locale: const Locale('ja'),
+      );
+      expect(repository.fetchCalls, greaterThan(calls));
+      expect(find.text('原文の説明'), findsOneWidget);
+      expect(find.text('味わいプロフィール'), findsOneWidget);
+      expect(english.sake.description, '原文の説明');
+      expect(saved.savedSakes, isEmpty);
+    },
+  );
+
+  testWidgets(
+    'English translation continues polling even when the six-axis profile is already ready',
+    (tester) async {
+      final canonical = <String, dynamic>{
+        'sakeId': 123,
+        'name': 'テスト酒',
+        'description': '原文の説明',
+        'tasteProfile': {
+          'fruity': .4,
+          'sweetness': .3,
+          'acidity': .6,
+          'umami': .7,
+          'kire': .8,
+          'dryness': .6,
+        },
+      };
+      final repository = _FakeSakeScanRepository(
+        overview: SakeOverview.fromJson({
+          'sake': canonical,
+          'locale': 'en',
+          'translation': {'status': 'pending'},
+        }),
+      );
+      final saved = SavedSakeNotifier()
+        ..read = (<T>() => _GuestAuthRepository() as T);
+      await _pumpCorrectionPage(
+        tester,
+        repository,
+        saved,
+        locale: const Locale('en'),
+        settle: false,
+      );
+      await tester.pump();
+      expect(
+        find.text('Translating product information into English'),
+        findsOneWidget,
+      );
+      expect(find.text('原文の説明'), findsNothing);
+      repository.overview = SakeOverview.fromJson({
+        'sake': canonical,
+        'locale': 'en',
+        'localizedSake': {
+          ...canonical,
+          'description': 'Translated description',
+        },
+        'translation': {'status': 'ready'},
+      });
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(repository.fetchCalls, greaterThan(1));
+      expect(find.text('Translated description'), findsOneWidget);
+      expect(
+        find.text('Translating product information into English'),
+        findsNothing,
+      );
+    },
+  );
+
   testWidgets('閲覧だけでは酒印を付与せず、自分のラベル解析からのみ付与する', (tester) async {
     final store = SakeStampStore(accountId: 'award-test');
     await store.ready;
@@ -402,7 +523,14 @@ void main() {
     final repository = _LensDetailsRepository();
     await _pumpLensPage(tester, repository);
     await tester.pump();
-    await tester.pumpWidget(const MaterialApp(home: Text('閉じた画面')));
+    await tester.pumpWidget(
+      const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('ja'),
+        home: Text('閉じた画面'),
+      ),
+    );
     repository.done = true;
     repository.completion.complete('completed');
     await tester.pumpAndSettle();
@@ -625,6 +753,9 @@ void main() {
       Provider<SakeScanRepository>.value(
         value: repository,
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('ja'),
           home: SakeMasterDetailPage(
             venueSake: VenueSake(sakeId: 123, name: '一覧の名称', recordCount: 2),
           ),
@@ -719,6 +850,9 @@ void main() {
       Provider<SakeScanRepository>.value(
         value: repository,
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('ja'),
           home: SakeMasterDetailPage(
             venueSake: VenueSake(sakeId: 123, name: '来福', recordCount: 0),
           ),
@@ -798,6 +932,9 @@ void main() {
           ),
         ),
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('ja'),
           home: SakeMasterDetailPage(
             venueSake: VenueSake(sakeId: 123, name: '来福', recordCount: 0),
           ),
@@ -861,6 +998,9 @@ void main() {
             ),
           ),
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: Locale('ja'),
             home: SakeMasterDetailPage(
               venueSake: VenueSake(sakeId: 123, name: '来福', recordCount: 0),
             ),
@@ -915,6 +1055,9 @@ void main() {
         child: Provider<SakeScanRepository>.value(
           value: repository,
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: Locale('ja'),
             home: SakeMasterDetailPage(
               venueSake: VenueSake(sakeId: 123, name: '来福', recordCount: 0),
             ),
@@ -956,6 +1099,9 @@ void main() {
       Provider<SakeScanRepository>.value(
         value: _FakeSakeScanRepository(),
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('ja'),
           home: SakeMasterDetailPage(
             venueSake: VenueSake(sakeId: 123, name: '来福', recordCount: 0),
           ),
@@ -1091,6 +1237,9 @@ void main() {
           Provider<SakeScanRepository>.value(value: _FakeSakeScanRepository()),
         ],
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('ja'),
           home: SakeMasterDetailPage(
             venueSake: VenueSake(sakeId: 123, name: '来福', recordCount: 0),
           ),
@@ -1153,6 +1302,9 @@ void main() {
       Provider<SakeScanRepository>.value(
         value: repository,
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('ja'),
           home: SakeMasterDetailPage(
             venueSake: VenueSake(sakeId: 123, name: '一覧の名称', recordCount: 0),
           ),
@@ -1178,6 +1330,9 @@ void main() {
       Provider<SakeMenuRecognitionRepository>.value(
         value: repository,
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('ja'),
           home: SakeMasterDetailPage(
             venueSake: VenueSake(
               searchToken: 'candidate:12',
@@ -1222,6 +1377,9 @@ void main() {
       Provider<SakeMenuRecognitionRepository>.value(
         value: repository,
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('ja'),
           home: SakeMasterDetailPage(
             venueSake: VenueSake(
               searchToken: 'candidate:12',
@@ -1412,6 +1570,8 @@ Future<void> _pumpCorrectionPage(
   SakeScanRepository repository,
   SavedSakeNotifier saved, {
   Widget? home,
+  Locale locale = const Locale('ja'),
+  bool settle = true,
   RecentSakeHistory? history,
   PlaceMapRepository? catalog,
   SakeStampStore? stampStore,
@@ -1441,7 +1601,7 @@ Future<void> _pumpCorrectionPage(
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('ja'),
+        locale: locale,
         home:
             home ??
             const SakeMasterDetailPage(
@@ -1454,7 +1614,11 @@ Future<void> _pumpCorrectionPage(
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
 }
 
 Future<void> _openSameBrandSelection(WidgetTester tester) async {
@@ -1668,7 +1832,8 @@ class _FakeSakeScanRepository implements SakeScanRepository {
 
   _FakeSakeScanRepository({this.overview});
 
-  final SakeOverview? overview;
+  SakeOverview? overview;
+  int fetchCalls = 0;
   bool fail = false;
   bool? lastTrackView;
 
@@ -1682,6 +1847,7 @@ class _FakeSakeScanRepository implements SakeScanRepository {
     int sakeId, {
     bool trackView = false,
   }) async {
+    fetchCalls++;
     lastTrackView = trackView;
     if (fail) throw Exception('test failure');
     return overview ??
@@ -1756,6 +1922,9 @@ Future<void> _pumpLensPage(
     Provider<SakeScanRepository>.value(
       value: repository,
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('ja'),
         home: SakeMasterDetailPage(
           offerScanQuestions: offerScanQuestions,
           venueSake: const VenueSake(
