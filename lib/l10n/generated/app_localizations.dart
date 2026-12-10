@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In ja, this message translates to:
-  /// **'SAKEPEDIA'**
+  /// **'SAKE MIKKE'**
   String get appTitle;
 
   /// No description provided for @navigationSearch.
@@ -359,13 +359,13 @@ abstract class AppLocalizations {
   /// No description provided for @termsTitle.
   ///
   /// In ja, this message translates to:
-  /// **'SAKEPEDIA利用規約'**
+  /// **'SAKE MIKKE利用規約'**
   String get termsTitle;
 
   /// No description provided for @termsAiUsage.
   ///
   /// In ja, this message translates to:
-  /// **'SAKEPEDIAはGoogle LLCおよびOpenAI社が提供するAIを利用した日本酒特化型のアプリです。以下の内容に抵触する場合サービスがご利用いただけなくなる場合があります。\n\n・不必要な回数のリクエストを送る\n・生成されたデータの商用利用\n・その他Google LLCやOpenAI社が定める規約の違反'**
+  /// **'SAKE MIKKEはGoogle LLCおよびOpenAI社が提供するAIを利用した日本酒特化型のアプリです。以下の内容に抵触する場合サービスがご利用いただけなくなる場合があります。\n\n・不必要な回数のリクエストを送る\n・生成されたデータの商用利用\n・その他Google LLCやOpenAI社が定める規約の違反'**
   String get termsAiUsage;
 
   /// No description provided for @termsAiDisclaimer.
@@ -395,7 +395,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsClosing.
   ///
   /// In ja, this message translates to:
-  /// **'以上をご承諾の上、SAKEPEDIAを楽しく使っていただけたらと思います。'**
+  /// **'以上をご承諾の上、SAKE MIKKEを楽しく使っていただけたらと思います。'**
   String get termsClosing;
 
   /// No description provided for @sakeTrivia.
@@ -1325,7 +1325,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeTitle.
   ///
   /// In ja, this message translates to:
-  /// **'Sakepediaにようこそ！'**
+  /// **'SAKE MIKKEにようこそ！'**
   String get welcomeTitle;
 
   /// No description provided for @welcomeDescription.

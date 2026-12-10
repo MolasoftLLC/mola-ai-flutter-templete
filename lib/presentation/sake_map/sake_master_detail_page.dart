@@ -2119,7 +2119,7 @@ class _Details extends StatelessWidget {
               ),
             if (master.amazonOffer != null || master.amazonSearchUrl != null)
               const Text(
-                'Amazonのアソシエイトとして、SAKEPEDIAは適格販売により収入を得ています。',
+                'Amazonのアソシエイトとして、SAKE MIKKEは適格販売により収入を得ています。',
                 style: TextStyle(color: Color(0xFF616161), fontSize: 11),
               ),
           ],

@@ -204,7 +204,7 @@ class FeatureGuideOverlay extends StatefulWidget {
     this.circleSteps = const {},
     this.outlineSteps = const {},
     this.welcomeTitle = '一杯の出会いを、日々の思い出に',
-    this.welcomeMessage = '撮って調べる。記録する。次の一本に出会う。\nSAKEPEDIAの使い方を、画面に沿ってご案内します。',
+    this.welcomeMessage = '撮って調べる。記録する。次の一本に出会う。\nSAKE MIKKEの使い方を、画面に沿ってご案内します。',
     this.stepIcons = const [],
     this.capturePreviewAnchor,
     this.bottomMessageSteps = const {},

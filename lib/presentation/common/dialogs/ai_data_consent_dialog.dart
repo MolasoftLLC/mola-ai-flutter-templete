@@ -29,7 +29,7 @@ Future<bool> ensureAiDataConsent(BuildContext context) async {
           children: [
             Text(
               english
-                  ? 'To identify sake and analyze its characteristics, SAKEPEDIA sends the photos you choose, label or menu text, search terms, and taste preferences needed for each feature to our server and, depending on the feature, Google, OpenAI, or Perplexity.\n\nDo not include faces, names, addresses, or other personal information in photos or search terms. You can cancel and continue browsing sake and maps without AI analysis.'
+                  ? 'To identify sake and analyze its characteristics, SAKE MIKKE sends the photos you choose, label or menu text, search terms, and taste preferences needed for each feature to our server and, depending on the feature, Google, OpenAI, or Perplexity.\n\nDo not include faces, names, addresses, or other personal information in photos or search terms. You can cancel and continue browsing sake and maps without AI analysis.'
                   : '日本酒の特定や特徴の解析のため、選んだ写真、ラベルやメニューの読み取り文字、検索語、味の好みのうち、その機能に必要な情報を当社サーバーへ送信します。機能に応じてGoogle、OpenAI、Perplexityへも送信して処理します。\n\n写真や検索語に人物の顔、氏名、住所などの個人情報を含めないでください。同意しなくても、お酒や地図の閲覧は利用できます。',
             ),
             TextButton(

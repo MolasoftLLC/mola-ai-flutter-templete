@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'SAKEPEDIA';
+  String get appTitle => 'SAKE MIKKE';
 
   @override
   String get navigationSearch => 'Search';
@@ -146,11 +146,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'AI analyzes your preferences from your favorite sake. You can also edit the resulting preference profile yourself.';
 
   @override
-  String get termsTitle => 'SAKEPEDIA Terms of Use';
+  String get termsTitle => 'SAKE MIKKE Terms of Use';
 
   @override
   String get termsAiUsage =>
-      'SAKEPEDIA is a sake-focused app that uses AI provided by Google LLC and OpenAI. You may lose access to the service if you do any of the following:\n\n• Send an unnecessary number of requests\n• Use generated data commercially\n• Violate any other terms established by Google LLC or OpenAI';
+      'SAKE MIKKE is a sake-focused app that uses AI provided by Google LLC and OpenAI. You may lose access to the service if you do any of the following:\n\n• Send an unnecessary number of requests\n• Use generated data commercially\n• Violate any other terms established by Google LLC or OpenAI';
 
   @override
   String get termsAiDisclaimer =>
@@ -170,7 +170,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsClosing =>
-      'By accepting the terms above, we hope you enjoy using SAKEPEDIA.';
+      'By accepting the terms above, we hope you enjoy using SAKE MIKKE.';
 
   @override
   String get sakeTrivia => 'SAKE TRIVIA';
@@ -672,7 +672,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateRequiredMessage =>
-      'Thank you for using SAKEPEDIA. This version is no longer supported. Please update the app from the store.';
+      'Thank you for using SAKE MIKKE. This version is no longer supported. Please update the app from the store.';
 
   @override
   String get openAppStore => 'Open App Store';
@@ -681,7 +681,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openPlayStore => 'Open Google Play';
 
   @override
-  String get welcomeTitle => 'Welcome to Sakepedia!';
+  String get welcomeTitle => 'Welcome to SAKE MIKKE!';
 
   @override
   String get welcomeDescription =>
