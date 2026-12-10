@@ -986,9 +986,15 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       return rowDetails[key];
     } catch (error) {
       if (mounted && context.mounted && generation == _detailsGeneration) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('追加できませんでした。$error')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              Localizations.localeOf(context).languageCode == 'en'
+                  ? 'Could not add this sake. Please try again.'
+                  : '追加できませんでした。$error',
+            ),
+          ),
+        );
       }
       return null;
     } finally {

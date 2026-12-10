@@ -1309,7 +1309,11 @@ class _SavedSakeDetailPageState extends State<SavedSakeDetailPage> {
     AppAnalytics.instance.event('detail', 'place');
     FocusScope.of(context).unfocus();
     if (_currentSake.sakeId == null) {
-      _showSnack('お酒の詳細を確認してから、飲んだ場所を登録してください。');
+      _showSnack(
+        Localizations.localeOf(context).languageCode == 'en'
+            ? 'Load the sake details before adding where you drank it.'
+            : 'お酒の詳細を確認してから、飲んだ場所を登録してください。',
+      );
       return;
     }
     var place = await PlacePickerSheet.show(

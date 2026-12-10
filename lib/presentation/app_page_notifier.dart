@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:version/version.dart';
 
 import '../common/logger.dart';
+import '../common/localization/fixed_ui_localizations.dart';
 import '../common/localization/localization_extensions.dart';
 import '../domain/notifier/my_page/my_page_notifier.dart';
 import '../domain/eintities/app_content.dart';
@@ -291,7 +292,7 @@ class AppPageNotifier extends StateNotifier<AppPageState>
     await showGeneralDialog<void>(
       context: context,
       barrierDismissible: false,
-      barrierLabel: 'お知らせ',
+      barrierLabel: context.uiText('お知らせ'),
       pageBuilder: (dialogContext, _, __) => Scaffold(
         backgroundColor: Colors.white,
         body: SafeArea(
@@ -300,7 +301,7 @@ class AppPageNotifier extends StateNotifier<AppPageState>
               Align(
                 alignment: Alignment.centerRight,
                 child: IconButton(
-                  tooltip: '閉じる',
+                  tooltip: dialogContext.uiText('閉じる'),
                   icon: const Icon(Icons.close),
                   onPressed: () => Navigator.of(dialogContext).pop(),
                 ),
@@ -345,7 +346,7 @@ class AppPageNotifier extends StateNotifier<AppPageState>
                             Navigator.of(dialogContext).pop();
                             await openPromotion(selected);
                           },
-                          child: const Text('詳しく見る'),
+                          child: Text(dialogContext.uiText('詳しく見る')),
                         ),
                       ],
                     ],

@@ -217,7 +217,7 @@ class _AppFeedbackDialogState extends State<_AppFeedbackDialog> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Text(
-                    _error!,
+                    context.uiText(_error!),
                     style: const TextStyle(color: Colors.red, fontSize: 12),
                   ),
                 ),

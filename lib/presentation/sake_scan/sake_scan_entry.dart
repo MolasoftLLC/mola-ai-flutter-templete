@@ -217,9 +217,19 @@ Future<bool> _checkScanCapacity(BuildContext context, String userId) async {
   await showDialog<void>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: Text(atLimit ? '保存酒が上限に達しています' : '保存件数を確認できませんでした'),
+      title: Text(
+        Localizations.localeOf(context).languageCode == 'en'
+            ? (atLimit
+                  ? 'Saved sake limit reached'
+                  : 'Could not check your saved sake count')
+            : (atLimit ? '保存酒が上限に達しています' : '保存件数を確認できませんでした'),
+      ),
       content: Text(
-        atLimit
+        Localizations.localeOf(context).languageCode == 'en'
+            ? (atLimit
+                  ? 'You can save up to ${SavedSakeNotifier.memberSavedLimit} sake. Remove a saved sake from My Page and try again.'
+                  : 'Check your connection and signed-in account, then try again.')
+            : atLimit
             ? '保存酒は${SavedSakeNotifier.memberSavedLimit}件まで登録できます。マイページで保存を解除してから、もう一度お試しください。'
             : '通信状況とログイン中のアカウントを確認して、もう一度お試しください。',
       ),

@@ -43,7 +43,7 @@ class _BlockedUsersDialogState extends State<BlockedUsersDialog> {
           ? Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(_error!),
+                Text(context.uiText(_error!)),
                 TextButton(
                   onPressed: _load,
                   child: Text(context.uiText('再試行')),
@@ -61,7 +61,9 @@ class _BlockedUsersDialogState extends State<BlockedUsersDialog> {
                 children: _users!
                     .map(
                       (user) => ListTile(
-                        title: Text(user['username'] as String? ?? 'ユーザー'),
+                        title: Text(
+                          user['username'] as String? ?? context.uiText('ユーザー'),
+                        ),
                         trailing: TextButton(
                           onPressed: _pending != null
                               ? null
@@ -96,7 +98,7 @@ class _BlockedUsersDialogState extends State<BlockedUsersDialog> {
                                 },
                           child: Text(
                             _pending == user['id']
-                                ? '解除中…'
+                                ? context.uiText('解除中…')
                                 : context.uiText('解除'),
                           ),
                         ),

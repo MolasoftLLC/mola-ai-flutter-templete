@@ -164,7 +164,7 @@ class ComparisonCartView extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 16),
                         child: Text(
-                          error!,
+                          context.uiText(error!),
                           style: const TextStyle(color: Colors.deepOrange),
                         ),
                       ),
@@ -464,7 +464,9 @@ class ComparisonCartView extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                progress.isEmpty ? context.uiText('カートを更新中…') : progress,
+                progress.isEmpty
+                    ? context.uiText('カートを更新中…')
+                    : context.uiText(progress),
                 style: const TextStyle(fontSize: 12, color: _navy),
                 textAlign: TextAlign.center,
               ),
@@ -566,7 +568,10 @@ class _Tag extends StatelessWidget {
       color: const Color(0xFFEEF3F8),
       borderRadius: BorderRadius.circular(8),
     ),
-    child: Text(text, style: const TextStyle(fontSize: 11, color: _navy)),
+    child: Text(
+      context.uiText(text),
+      style: const TextStyle(fontSize: 11, color: _navy),
+    ),
   );
 }
 

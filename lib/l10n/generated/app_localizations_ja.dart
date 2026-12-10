@@ -3448,4 +3448,146 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get fixedYourPicksDonTHaveEnoughTasteDataFor =>
       '推しのお酒に、解析に使える味わいデータがまだありません。';
+
+  @override
+  String get auditListLoadFailed => '一覧を取得できませんでした。';
+
+  @override
+  String get auditUser => 'ユーザー';
+
+  @override
+  String get auditUnblocking => '解除中…';
+
+  @override
+  String get auditIdentityUnavailable => 'ユーザー情報を確認できませんでした。画面を開き直してください。';
+
+  @override
+  String get auditUnknownSake => '名称不明の日本酒';
+
+  @override
+  String get auditSweetness => '甘み';
+
+  @override
+  String get auditBody => 'コク';
+
+  @override
+  String get auditFinish => 'キレ';
+
+  @override
+  String get auditDryness => '辛さ';
+
+  @override
+  String get auditSearching => '検索中…';
+
+  @override
+  String get auditSearchFilters => 'この条件で検索';
+
+  @override
+  String get auditSearchFailed => '検索に失敗しました。通信状況を確認してもう一度お試しください。';
+
+  @override
+  String get auditNotice => 'お知らせ';
+
+  @override
+  String get auditCartLoadFailed => '比較カートを読み込めませんでした。';
+
+  @override
+  String get auditSelectTextArea => '文字を読み取る範囲を選んでください';
+
+  @override
+  String get auditReadingName => '商品名と説明文を読み取り中…';
+
+  @override
+  String get auditCheckingTaste => '味わいとマッチ度を確認中…';
+
+  @override
+  String get auditReadSaveFailed => '読み取りまたは保存ができませんでした。通信状況を確認して、もう一度お試しください。';
+
+  @override
+  String get auditCart20 => '比較カートは20件までです。';
+
+  @override
+  String get auditCart20Remove => '比較カートは20件までです。不要な候補を外してください。';
+
+  @override
+  String get auditPhotoLogin => '写真の読み取りにはログインが必要です。マイページからログインしてください。';
+
+  @override
+  String get auditReadNameFailed => '商品名を読み取れませんでした。範囲を絞って撮り直してください。';
+
+  @override
+  String get auditTasteUnavailable => '味わい情報を取得できなかったため、文字だけを追加します。マッチ度は未算出です。';
+
+  @override
+  String get auditAlreadyInCart => 'このお酒はすでにカートに入っています。';
+
+  @override
+  String get auditCartSaveFailed => 'カートを保存できませんでした。';
+
+  @override
+  String get auditMakeRoom => 'カートの空きを作ってください。';
+
+  @override
+  String get auditSampleFailed => 'サンプルを追加できませんでした。';
+
+  @override
+  String get auditChooseMood => '今、飲みたい気分を選んでください。';
+
+  @override
+  String get auditComparisonInfo =>
+      '今の条件を比較できる情報が足りません。気分を選ぶか、説明のある候補を追加してください。';
+
+  @override
+  String get auditNoPlaces => '登録した場所はまだありません。';
+
+  @override
+  String get auditNoPlacesInArea => 'この範囲には店舗と日本酒の登録がありません。';
+
+  @override
+  String get auditMapSearchFailed => '日本酒を検索できませんでした。';
+
+  @override
+  String get auditMapLoadFailed => '地図の店舗情報を取得できませんでした。';
+
+  @override
+  String get auditFavoritesLoadFailed => 'お気に入りを読み込めませんでした。もう一度お試しください。';
+
+  @override
+  String get auditFavoriteAdded => 'お気に入りに追加しました';
+
+  @override
+  String get auditFavoriteRemoved => 'お気に入りから外しました';
+
+  @override
+  String get auditFavoriteFailed => 'お気に入りを保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get auditRemoveFavorite => 'お気に入りから外す';
+
+  @override
+  String get auditAddFavorite => 'お気に入りに登録';
+
+  @override
+  String get auditRecordDeleted => '記録を削除しました。';
+
+  @override
+  String get auditRecordDeleteFailed => '削除できませんでした。通信状態を確認してもう一度お試しください。';
+
+  @override
+  String get auditPreviousAnalysis => '前の解析が処理中です。完了してからもう一度お試しください。';
+
+  @override
+  String get auditFaceDetected => '人の顔が検出されました。顔が写らないように撮影してください。';
+
+  @override
+  String get auditSavedLimit => '保存酒が上限に達しています。マイページで保存を解除してから、もう一度お試しください。';
+
+  @override
+  String get auditRetakeFront => '表ラベルを撮り直す';
+
+  @override
+  String get auditDry => '辛口';
+
+  @override
+  String get auditUmami => '旨み';
 }

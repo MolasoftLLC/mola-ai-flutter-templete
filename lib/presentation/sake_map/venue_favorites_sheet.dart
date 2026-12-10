@@ -26,11 +26,13 @@ class VenueFavoriteButton extends StatelessWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          saved
-              ? (controller.isFavorite(venue.venueId)
-                    ? 'お気に入りに追加しました'
-                    : 'お気に入りから外しました')
-              : 'お気に入りを保存できませんでした。もう一度お試しください。',
+          context.uiText(
+            saved
+                ? (controller.isFavorite(venue.venueId)
+                      ? 'お気に入りに追加しました'
+                      : 'お気に入りから外しました')
+                : 'お気に入りを保存できませんでした。もう一度お試しください。',
+          ),
         ),
       ),
     );
@@ -44,7 +46,9 @@ class VenueFavoriteButton extends StatelessWidget {
       return Semantics(
         toggled: selected,
         child: Tooltip(
-          message: selected ? 'お気に入りから外す' : 'お気に入りに登録',
+          message: context.uiText(
+            selected ? 'お気に入りから外す' : 'お気に入りに登録',
+          ),
           child: compact
               ? IconButton.filledTonal(
                   constraints: const BoxConstraints.tightFor(
@@ -71,7 +75,11 @@ class VenueFavoriteButton extends StatelessWidget {
                   icon: Icon(
                     selected ? Icons.star_rounded : Icons.star_border_rounded,
                   ),
-                  label: Text(selected ? context.uiText('解除') : 'お気に入りに登録'),
+                  label: Text(
+                    selected
+                        ? context.uiText('解除')
+                        : context.uiText('お気に入りに登録'),
+                  ),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFF143861),
                     iconColor: selected
@@ -247,7 +255,7 @@ class VenueFavoritesSheet extends StatelessWidget {
                               ),
                               const SizedBox(height: 12),
                               Text(
-                                controller.errorMessage!,
+                                context.uiText(controller.errorMessage!),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   color: _navy,

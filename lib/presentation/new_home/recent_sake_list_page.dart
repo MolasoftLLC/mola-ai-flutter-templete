@@ -164,7 +164,7 @@ class _RecentSakeListPageState extends State<RecentSakeListPage> {
                     CheckedPopupMenuItem(
                       value: order,
                       checked: order == _order,
-                      child: Text(order.label),
+                      child: Text(context.uiText(order.label)),
                     ),
                 ],
               ),

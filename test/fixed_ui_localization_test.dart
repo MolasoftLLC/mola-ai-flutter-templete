@@ -68,7 +68,9 @@ void main() {
           jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync()) as Map;
       expect(en.keys.toSet(), ja.keys.toSet());
       for (final key in ja.keys.where(
-        (k) => k.toString().startsWith('fixed'),
+        (k) =>
+            k.toString().startsWith('fixed') ||
+            k.toString().startsWith('audit'),
       )) {
         expect(en[key], isNotEmpty, reason: '$key');
         expect(

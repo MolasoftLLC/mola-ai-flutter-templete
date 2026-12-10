@@ -159,7 +159,9 @@ class _FavoriteSearchPageState extends State<FavoriteSearchPage> {
                             ),
                           )
                         : const Icon(Icons.search),
-                    label: Text(_isSearching ? '検索中…' : 'この条件で検索'),
+                    label: Text(
+                      context.uiText(_isSearching ? '検索中…' : 'この条件で検索'),
+                    ),
                   ),
                   if (_hasSearched) ...[
                     const SizedBox(height: 32),
@@ -282,7 +284,10 @@ class _SearchResults extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (errorMessage != null) {
-      return Text(errorMessage!, style: const TextStyle(color: Colors.white));
+      return Text(
+        context.uiText(errorMessage!),
+        style: const TextStyle(color: Colors.white),
+      );
     }
     if (results.isEmpty) {
       return Text(

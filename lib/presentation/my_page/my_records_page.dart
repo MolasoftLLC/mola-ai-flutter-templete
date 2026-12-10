@@ -75,7 +75,9 @@ class _MyRecordsPageState extends State<MyRecordsPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          success ? '記録を削除しました。' : '削除できませんでした。通信状態を確認してもう一度お試しください。',
+          context.uiText(
+            success ? '記録を削除しました。' : '削除できませんでした。通信状態を確認してもう一度お試しください。',
+          ),
         ),
       ),
     );
@@ -191,7 +193,7 @@ class _RecordCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          sake.name ?? '名称不明の日本酒',
+                          sake.name ?? context.uiText('名称不明の日本酒'),
                           style: const TextStyle(
                             color: _navy,
                             fontSize: 17,
@@ -249,7 +251,7 @@ class _RecordCard extends StatelessWidget {
             if (sake.personalTasteRatings?.isNotEmpty == true) ...[
               const SizedBox(height: 8),
               Text(
-                _tasteSummary(sake.personalTasteRatings!),
+                _tasteSummary(context, sake.personalTasteRatings!),
                 style: const TextStyle(color: Color(0xFF647184), fontSize: 12),
               ),
             ],
@@ -305,7 +307,7 @@ class _RecordCard extends StatelessWidget {
   }
 }
 
-String _tasteSummary(Map<String, int> ratings) {
+String _tasteSummary(BuildContext context, Map<String, int> ratings) {
   const labels = {
     'fruity': 'フルーティ',
     'sweetness': '甘み',
@@ -316,6 +318,6 @@ String _tasteSummary(Map<String, int> ratings) {
   };
   return ratings.entries
       .where((entry) => labels.containsKey(entry.key))
-      .map((entry) => '${labels[entry.key]} ${entry.value}/5')
+      .map((entry) => '${context.uiText(labels[entry.key]!)} ${entry.value}/5')
       .join('  ');
 }

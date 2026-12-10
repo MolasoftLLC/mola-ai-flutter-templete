@@ -120,7 +120,7 @@ class _SakeComparisonPageState extends State<SakeComparisonPage>
     if (mounted) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(value)));
+      ).showSnackBar(SnackBar(content: Text(context.uiText(value))));
     }
   }
 

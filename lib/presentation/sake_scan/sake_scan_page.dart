@@ -2134,7 +2134,9 @@ class _SakeScanPageState extends State<SakeScanPage>
                   faceDetected ? Icons.camera_alt_outlined : Icons.refresh,
                 ),
                 label: Text(
-                  faceDetected ? '表ラベルを撮り直す' : context.uiText('この写真でもう一度探す'),
+                  faceDetected
+                      ? context.uiText('表ラベルを撮り直す')
+                      : context.uiText('この写真でもう一度探す'),
                 ),
               ),
               if (!faceDetected)
@@ -2172,11 +2174,19 @@ class _SakeScanPageState extends State<SakeScanPage>
 
   String _errorText(SakeScanException? error) {
     return switch (error?.kind) {
-      SakeScanErrorKind.dailyLimit => error!.message,
-      SakeScanErrorKind.analysisBusy => '前の解析が処理中です。完了してからもう一度お試しください。',
-      SakeScanErrorKind.faceDetected => '人の顔が検出されました。顔が写らないように撮影してください。',
-      SakeScanErrorKind.savedLimit =>
+      SakeScanErrorKind.dailyLimit =>
+        Localizations.localeOf(context).languageCode == 'en'
+            ? 'You have reached today’s analysis limit. Please try again tomorrow.'
+            : error!.message,
+      SakeScanErrorKind.analysisBusy => context.uiText(
+        '前の解析が処理中です。完了してからもう一度お試しください。',
+      ),
+      SakeScanErrorKind.faceDetected => context.uiText(
+        '人の顔が検出されました。顔が写らないように撮影してください。',
+      ),
+      SakeScanErrorKind.savedLimit => context.uiText(
         '保存酒が上限に達しています。マイページで保存を解除してから、もう一度お試しください。',
+      ),
       SakeScanErrorKind.cameraPermission =>
         context.l10n.scanCameraPermissionDenied,
       SakeScanErrorKind.compression => context.l10n.scanErrorCompression,

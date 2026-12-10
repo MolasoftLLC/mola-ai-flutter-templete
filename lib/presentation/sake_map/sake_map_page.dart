@@ -486,7 +486,11 @@ class _SakeMapPageState extends State<SakeMapPage> with WidgetsBindingObserver {
                       child: Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: Chip(
-                          label: Text('${state.selectedSake!.name}が登録されている店舗'),
+                          label: Text(
+                            Localizations.localeOf(context).languageCode == 'en'
+                                ? 'Places serving ${state.selectedSake!.name}'
+                                : '${state.selectedSake!.name}が登録されている店舗',
+                          ),
                           onDeleted: () {
                             _searchController.clear();
                             notifier.clearSakeFilter();
@@ -533,7 +537,9 @@ class _SakeMapPageState extends State<SakeMapPage> with WidgetsBindingObserver {
                         ? (state.ownOnly
                               ? '登録した場所はまだありません。'
                               : 'この範囲には店舗と日本酒の登録がありません。')
-                        : '「${state.selectedSake!.name}」が登録されている店舗はありません。'),
+                        : (Localizations.localeOf(context).languageCode == 'en'
+                              ? 'No places serving ${state.selectedSake!.name} have been added.'
+                              : '「${state.selectedSake!.name}」が登録されている店舗はありません。')),
                 onRetry: state.errorMessage == null ? null : notifier.refresh,
               ),
             ),
@@ -1292,7 +1298,7 @@ class _MapMessage extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       child: Row(
         children: [
-          Expanded(child: Text(message)),
+          Expanded(child: Text(context.uiText(message))),
           if (onRetry != null)
             IconButton(onPressed: onRetry, icon: const Icon(Icons.refresh)),
         ],

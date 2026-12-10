@@ -6577,6 +6577,288 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'推しのお酒に、解析に使える味わいデータがまだありません。'**
   String get fixedYourPicksDonTHaveEnoughTasteDataFor;
+
+  /// No description provided for @auditListLoadFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'一覧を取得できませんでした。'**
+  String get auditListLoadFailed;
+
+  /// No description provided for @auditUser.
+  ///
+  /// In ja, this message translates to:
+  /// **'ユーザー'**
+  String get auditUser;
+
+  /// No description provided for @auditUnblocking.
+  ///
+  /// In ja, this message translates to:
+  /// **'解除中…'**
+  String get auditUnblocking;
+
+  /// No description provided for @auditIdentityUnavailable.
+  ///
+  /// In ja, this message translates to:
+  /// **'ユーザー情報を確認できませんでした。画面を開き直してください。'**
+  String get auditIdentityUnavailable;
+
+  /// No description provided for @auditUnknownSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'名称不明の日本酒'**
+  String get auditUnknownSake;
+
+  /// No description provided for @auditSweetness.
+  ///
+  /// In ja, this message translates to:
+  /// **'甘み'**
+  String get auditSweetness;
+
+  /// No description provided for @auditBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'コク'**
+  String get auditBody;
+
+  /// No description provided for @auditFinish.
+  ///
+  /// In ja, this message translates to:
+  /// **'キレ'**
+  String get auditFinish;
+
+  /// No description provided for @auditDryness.
+  ///
+  /// In ja, this message translates to:
+  /// **'辛さ'**
+  String get auditDryness;
+
+  /// No description provided for @auditSearching.
+  ///
+  /// In ja, this message translates to:
+  /// **'検索中…'**
+  String get auditSearching;
+
+  /// No description provided for @auditSearchFilters.
+  ///
+  /// In ja, this message translates to:
+  /// **'この条件で検索'**
+  String get auditSearchFilters;
+
+  /// No description provided for @auditSearchFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'検索に失敗しました。通信状況を確認してもう一度お試しください。'**
+  String get auditSearchFailed;
+
+  /// No description provided for @auditNotice.
+  ///
+  /// In ja, this message translates to:
+  /// **'お知らせ'**
+  String get auditNotice;
+
+  /// No description provided for @auditCartLoadFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'比較カートを読み込めませんでした。'**
+  String get auditCartLoadFailed;
+
+  /// No description provided for @auditSelectTextArea.
+  ///
+  /// In ja, this message translates to:
+  /// **'文字を読み取る範囲を選んでください'**
+  String get auditSelectTextArea;
+
+  /// No description provided for @auditReadingName.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品名と説明文を読み取り中…'**
+  String get auditReadingName;
+
+  /// No description provided for @auditCheckingTaste.
+  ///
+  /// In ja, this message translates to:
+  /// **'味わいとマッチ度を確認中…'**
+  String get auditCheckingTaste;
+
+  /// No description provided for @auditReadSaveFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'読み取りまたは保存ができませんでした。通信状況を確認して、もう一度お試しください。'**
+  String get auditReadSaveFailed;
+
+  /// No description provided for @auditCart20.
+  ///
+  /// In ja, this message translates to:
+  /// **'比較カートは20件までです。'**
+  String get auditCart20;
+
+  /// No description provided for @auditCart20Remove.
+  ///
+  /// In ja, this message translates to:
+  /// **'比較カートは20件までです。不要な候補を外してください。'**
+  String get auditCart20Remove;
+
+  /// No description provided for @auditPhotoLogin.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真の読み取りにはログインが必要です。マイページからログインしてください。'**
+  String get auditPhotoLogin;
+
+  /// No description provided for @auditReadNameFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品名を読み取れませんでした。範囲を絞って撮り直してください。'**
+  String get auditReadNameFailed;
+
+  /// No description provided for @auditTasteUnavailable.
+  ///
+  /// In ja, this message translates to:
+  /// **'味わい情報を取得できなかったため、文字だけを追加します。マッチ度は未算出です。'**
+  String get auditTasteUnavailable;
+
+  /// No description provided for @auditAlreadyInCart.
+  ///
+  /// In ja, this message translates to:
+  /// **'このお酒はすでにカートに入っています。'**
+  String get auditAlreadyInCart;
+
+  /// No description provided for @auditCartSaveFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'カートを保存できませんでした。'**
+  String get auditCartSaveFailed;
+
+  /// No description provided for @auditMakeRoom.
+  ///
+  /// In ja, this message translates to:
+  /// **'カートの空きを作ってください。'**
+  String get auditMakeRoom;
+
+  /// No description provided for @auditSampleFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'サンプルを追加できませんでした。'**
+  String get auditSampleFailed;
+
+  /// No description provided for @auditChooseMood.
+  ///
+  /// In ja, this message translates to:
+  /// **'今、飲みたい気分を選んでください。'**
+  String get auditChooseMood;
+
+  /// No description provided for @auditComparisonInfo.
+  ///
+  /// In ja, this message translates to:
+  /// **'今の条件を比較できる情報が足りません。気分を選ぶか、説明のある候補を追加してください。'**
+  String get auditComparisonInfo;
+
+  /// No description provided for @auditNoPlaces.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録した場所はまだありません。'**
+  String get auditNoPlaces;
+
+  /// No description provided for @auditNoPlacesInArea.
+  ///
+  /// In ja, this message translates to:
+  /// **'この範囲には店舗と日本酒の登録がありません。'**
+  String get auditNoPlacesInArea;
+
+  /// No description provided for @auditMapSearchFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'日本酒を検索できませんでした。'**
+  String get auditMapSearchFailed;
+
+  /// No description provided for @auditMapLoadFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'地図の店舗情報を取得できませんでした。'**
+  String get auditMapLoadFailed;
+
+  /// No description provided for @auditFavoritesLoadFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'お気に入りを読み込めませんでした。もう一度お試しください。'**
+  String get auditFavoritesLoadFailed;
+
+  /// No description provided for @auditFavoriteAdded.
+  ///
+  /// In ja, this message translates to:
+  /// **'お気に入りに追加しました'**
+  String get auditFavoriteAdded;
+
+  /// No description provided for @auditFavoriteRemoved.
+  ///
+  /// In ja, this message translates to:
+  /// **'お気に入りから外しました'**
+  String get auditFavoriteRemoved;
+
+  /// No description provided for @auditFavoriteFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'お気に入りを保存できませんでした。もう一度お試しください。'**
+  String get auditFavoriteFailed;
+
+  /// No description provided for @auditRemoveFavorite.
+  ///
+  /// In ja, this message translates to:
+  /// **'お気に入りから外す'**
+  String get auditRemoveFavorite;
+
+  /// No description provided for @auditAddFavorite.
+  ///
+  /// In ja, this message translates to:
+  /// **'お気に入りに登録'**
+  String get auditAddFavorite;
+
+  /// No description provided for @auditRecordDeleted.
+  ///
+  /// In ja, this message translates to:
+  /// **'記録を削除しました。'**
+  String get auditRecordDeleted;
+
+  /// No description provided for @auditRecordDeleteFailed.
+  ///
+  /// In ja, this message translates to:
+  /// **'削除できませんでした。通信状態を確認してもう一度お試しください。'**
+  String get auditRecordDeleteFailed;
+
+  /// No description provided for @auditPreviousAnalysis.
+  ///
+  /// In ja, this message translates to:
+  /// **'前の解析が処理中です。完了してからもう一度お試しください。'**
+  String get auditPreviousAnalysis;
+
+  /// No description provided for @auditFaceDetected.
+  ///
+  /// In ja, this message translates to:
+  /// **'人の顔が検出されました。顔が写らないように撮影してください。'**
+  String get auditFaceDetected;
+
+  /// No description provided for @auditSavedLimit.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存酒が上限に達しています。マイページで保存を解除してから、もう一度お試しください。'**
+  String get auditSavedLimit;
+
+  /// No description provided for @auditRetakeFront.
+  ///
+  /// In ja, this message translates to:
+  /// **'表ラベルを撮り直す'**
+  String get auditRetakeFront;
+
+  /// No description provided for @auditDry.
+  ///
+  /// In ja, this message translates to:
+  /// **'辛口'**
+  String get auditDry;
+
+  /// No description provided for @auditUmami.
+  ///
+  /// In ja, this message translates to:
+  /// **'旨み'**
+  String get auditUmami;
 }
 
 class _AppLocalizationsDelegate

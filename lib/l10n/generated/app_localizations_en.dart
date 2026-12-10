@@ -3618,4 +3618,159 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fixedYourPicksDonTHaveEnoughTasteDataFor =>
       'Your picks don\'t have enough taste data for analysis yet.';
+
+  @override
+  String get auditListLoadFailed => 'Could not load the list.';
+
+  @override
+  String get auditUser => 'User';
+
+  @override
+  String get auditUnblocking => 'Unblocking…';
+
+  @override
+  String get auditIdentityUnavailable =>
+      'Could not verify your account. Please reopen this screen.';
+
+  @override
+  String get auditUnknownSake => 'Unknown sake';
+
+  @override
+  String get auditSweetness => 'Sweetness';
+
+  @override
+  String get auditBody => 'Body';
+
+  @override
+  String get auditFinish => 'Finish';
+
+  @override
+  String get auditDryness => 'Dryness';
+
+  @override
+  String get auditSearching => 'Searching…';
+
+  @override
+  String get auditSearchFilters => 'Search with these filters';
+
+  @override
+  String get auditSearchFailed =>
+      'Search failed. Check your connection and try again.';
+
+  @override
+  String get auditNotice => 'Notice';
+
+  @override
+  String get auditCartLoadFailed => 'Could not load your comparison cart.';
+
+  @override
+  String get auditSelectTextArea => 'Select the area containing the text';
+
+  @override
+  String get auditReadingName => 'Reading the product name and description…';
+
+  @override
+  String get auditCheckingTaste => 'Checking flavor and your match…';
+
+  @override
+  String get auditReadSaveFailed =>
+      'Could not read or save. Check your connection and try again.';
+
+  @override
+  String get auditCart20 => 'Your comparison cart can hold up to 20 items.';
+
+  @override
+  String get auditCart20Remove =>
+      'Your comparison cart can hold up to 20 items. Remove an item to make room.';
+
+  @override
+  String get auditPhotoLogin => 'Sign in from My Page to scan a photo.';
+
+  @override
+  String get auditReadNameFailed =>
+      'Could not read the product name. Select a smaller area and try again.';
+
+  @override
+  String get auditTasteUnavailable =>
+      'Added the text only because flavor information was unavailable. No match score yet.';
+
+  @override
+  String get auditAlreadyInCart => 'This sake is already in your cart.';
+
+  @override
+  String get auditCartSaveFailed => 'Could not save your cart.';
+
+  @override
+  String get auditMakeRoom => 'Make room in your cart first.';
+
+  @override
+  String get auditSampleFailed => 'Could not add the sample.';
+
+  @override
+  String get auditChooseMood => 'Choose what you feel like drinking.';
+
+  @override
+  String get auditComparisonInfo =>
+      'There is not enough information to compare. Choose a mood or add a sake with a description.';
+
+  @override
+  String get auditNoPlaces => 'You have not added any places yet.';
+
+  @override
+  String get auditNoPlacesInArea =>
+      'No places or sake have been added in this area.';
+
+  @override
+  String get auditMapSearchFailed => 'Could not search for sake.';
+
+  @override
+  String get auditMapLoadFailed => 'Could not load places on the map.';
+
+  @override
+  String get auditFavoritesLoadFailed =>
+      'Could not load your favorites. Please try again.';
+
+  @override
+  String get auditFavoriteAdded => 'Added to favorites';
+
+  @override
+  String get auditFavoriteRemoved => 'Removed from favorites';
+
+  @override
+  String get auditFavoriteFailed =>
+      'Could not save your favorites. Please try again.';
+
+  @override
+  String get auditRemoveFavorite => 'Remove from favorites';
+
+  @override
+  String get auditAddFavorite => 'Add to favorites';
+
+  @override
+  String get auditRecordDeleted => 'Record deleted.';
+
+  @override
+  String get auditRecordDeleteFailed =>
+      'Could not delete the record. Check your connection and try again.';
+
+  @override
+  String get auditPreviousAnalysis =>
+      'Your previous analysis is still running. Please wait for it to finish.';
+
+  @override
+  String get auditFaceDetected =>
+      'A face was detected. Please take a photo without any faces.';
+
+  @override
+  String get auditSavedLimit =>
+      'Your saved sake limit has been reached. Remove a saved sake from My Page and try again.';
+
+  @override
+  String get auditRetakeFront => 'Retake the front label';
+
+  @override
+  String get auditDry => 'Dry';
+
+  @override
+  String get auditUmami => 'Umami';
 }
