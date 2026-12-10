@@ -31,11 +31,19 @@ class AppLocaleController extends ChangeNotifier {
     if (_language == language) {
       return;
     }
+    final previous = _language;
     _language = language;
-    notifyListeners();
-    await SharedPreference.staticSetString(
-      key: appLanguageKey,
-      value: language.name,
-    );
+    try {
+      // Requests resolve their language from persisted preferences. Persist first
+      // so a locale-triggered refetch cannot still request the previous language.
+      await SharedPreference.staticSetString(
+        key: appLanguageKey,
+        value: language.name,
+      );
+    } catch (_) {
+      if (_language == language) _language = previous;
+      rethrow;
+    }
+    if (_language == language) notifyListeners();
   }
 }

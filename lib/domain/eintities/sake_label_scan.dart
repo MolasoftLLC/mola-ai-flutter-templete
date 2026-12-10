@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'response/sake_menu_recognition_response/sake_menu_recognition_response.dart';
 
 enum SakeScanApiStatus {
@@ -235,6 +237,8 @@ class SakeOverview {
     this.localizedSake,
     this.localizedMaster,
     this.translationStatus,
+    this.displaySource = const {},
+    this.localizedFields = const {},
     this.masterEnrichmentPending = false,
     this.isProvisional = false,
     this.lensDetailAnalysisStatus,
@@ -335,6 +339,8 @@ class SakeOverview {
       localizedMaster: display == null
           ? null
           : SakeMasterDetails.fromJson(display),
+      displaySource: Map.unmodifiable(merged),
+      localizedFields: Map.unmodifiable(localized),
       translationStatus: _asStringMap(json['translation'])['status'] as String?,
       analysisCompleted: analysisJson.isNotEmpty,
       analysisPayload: analysisJson.isEmpty ? null : analysisJson,
@@ -354,6 +360,91 @@ class SakeOverview {
   final Sake? localizedSake;
   final SakeMasterDetails? localizedMaster;
   final String? translationStatus;
+  final Map<String, dynamic> displaySource;
+  final Map<String, dynamic> localizedFields;
+
+  /// Keep already displayed English when a refresh temporarily lacks its cache.
+  /// Never carry it across products, locales or a change to the source text.
+  SakeOverview retainEnglishDisplayFrom(SakeOverview? previous, String locale) {
+    if (locale != 'en' ||
+        previous == null ||
+        sake.sakeId == null ||
+        sake.sakeId != previous.sake.sakeId)
+      return this;
+    final source = displaySource.isEmpty ? sake.toJson() : displaySource;
+    final oldSource = previous.displaySource.isEmpty
+        ? previous.sake.toJson()
+        : previous.displaySource;
+    final previousDisplay = previous.localizedSake;
+    if (previousDisplay == null) return this;
+    final values = <String, dynamic>{
+      ...source,
+      ...?localizedSake?.toJson(),
+      ...localizedFields,
+    };
+    // Only descriptive fields from an unchanged canonical source can survive.
+    // Specs, provenance, counters, images, profile and community always refresh.
+    final oldDisplay = previous.localizedFields.isEmpty
+        ? previous.localizedSake!.toJson()
+        : previous.localizedFields;
+    final carried = <String, dynamic>{...localizedFields};
+    var kept = false;
+    for (final key in [
+      'description',
+      'type',
+      'category',
+      'specialDesignation',
+      'riceVariety',
+      'riceOrigin',
+      'pasteurizationType',
+      'availabilityType',
+      'releaseSeason',
+      'tasteTags',
+      'aromaTags',
+      'recommendedTemperatures',
+      'styles',
+    ]) {
+      final oldValue = oldDisplay[key];
+      if (_isEnglishDisplayText(oldValue) &&
+          !_isEnglishDisplayText(values[key]) &&
+          jsonEncode(source[key]) == jsonEncode(oldSource[key])) {
+        values[key] = oldValue;
+        carried[key] = oldValue;
+        kept = true;
+      }
+    }
+    if (!kept) return this;
+    return SakeOverview(
+      sake: sake,
+      analysisCompleted: analysisCompleted,
+      analysisPayload: analysisPayload,
+      localizedSake: Sake.fromJson(values),
+      localizedMaster: displaySource.isEmpty
+          ? (localizedMaster ?? master)
+          : SakeMasterDetails.fromJson(values),
+      translationStatus: translationStatus,
+      displaySource: displaySource,
+      localizedFields: Map.unmodifiable(carried),
+      masterEnrichmentPending: masterEnrichmentPending,
+      isProvisional: isProvisional,
+      lensDetailAnalysisStatus: lensDetailAnalysisStatus,
+      master: master,
+      brand: brand,
+      brewery: brewery,
+      publicSavedSakeCount: publicSavedSakeCount,
+      relatedProducts: relatedProducts,
+      community: community,
+    );
+  }
+
+  static bool _isEnglishDisplayText(dynamic value) => value is Map
+      ? _isEnglishDisplayText(value['name'])
+      : value is List
+      ? value.isNotEmpty && value.every(_isEnglishDisplayText)
+      : value is String &&
+            RegExp(r'[A-Za-z]').hasMatch(value) &&
+            !RegExp(r'[\u3040-\u30ff\u3400-\u9fff]').hasMatch(value);
+
   Sake get displaySake => localizedSake ?? sake;
   SakeMasterDetails get displayMaster => localizedMaster ?? master;
   bool get translationPending => translationStatus == 'pending';

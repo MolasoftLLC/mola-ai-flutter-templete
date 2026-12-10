@@ -194,7 +194,9 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       if (status != 'completed' && status != 'partial') {
         throw StateError('Lens detail analysis: $status');
       }
-      final updated = await repository.fetchOverview(sakeId);
+      final updated = (await repository.fetchOverview(
+        sakeId,
+      )).retainEnglishDisplayFrom(_headerOverview, _requestedLocale ?? 'ja');
       if (!mounted || !_acceptLensResult(sakeId, generation)) return;
       setState(() {
         _overviewRequestGeneration++;
@@ -339,7 +341,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
         _headerOverview?.sake.sakeId ??
         widget.venueSake.sakeId;
     try {
-      final SakeOverview overview;
+      SakeOverview overview;
       if (id != null && id > 0) {
         overview = await context.read<SakeScanRepository>().fetchOverview(
           id,
@@ -357,6 +359,10 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
         throw StateError('詳細取得に必要な日本酒IDがありません');
       }
 
+      overview = overview.retainEnglishDisplayFrom(
+        _headerOverview,
+        _requestedLocale ?? 'ja',
+      );
       if (mounted && requestGeneration == _overviewRequestGeneration) {
         setState(() => _headerOverview = overview);
         if (widget.recordRecentView && !_recentViewRecorded) {
@@ -406,9 +412,13 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
       fetching = true;
       _masterEnrichmentPollCount += 1;
       try {
-        final refreshed = await context
-            .read<SakeScanRepository>()
-            .fetchOverview(sakeId);
+        final response = await context.read<SakeScanRepository>().fetchOverview(
+          sakeId,
+        );
+        final refreshed = response.retainEnglishDisplayFrom(
+          _headerOverview,
+          _requestedLocale ?? 'ja',
+        );
         if (!mounted || requestGeneration != _overviewRequestGeneration) return;
         setState(() => _headerOverview = refreshed);
         unawaited(_syncOverviewToSavedRecord(refreshed));
@@ -2016,7 +2026,13 @@ class _Details extends StatelessWidget {
                   context.sakeText('英語の翻訳を取得できませんでした。再読み込みしてお試しください。'),
                 ),
               ),
-            if (overview?.translationPending != true &&
+            if ((overview?.translationPending != true ||
+                    (Localizations.localeOf(context).languageCode == 'en' &&
+                        overview?.localizedSake?.description == description &&
+                        RegExp(r'[A-Za-z]').hasMatch(description ?? '') &&
+                        !RegExp(
+                          r'[\u3040-\u30ff\u3400-\u9fff]',
+                        ).hasMatch(description ?? ''))) &&
                 description != null &&
                 description.trim().isNotEmpty)
               _Section(
@@ -2214,7 +2230,9 @@ class _Details extends StatelessWidget {
               ),
             if (master.amazonOffer != null || master.amazonSearchUrl != null)
               Text(
-                context.sakeText('Amazonのアソシエイトとして、SAKE MIKKEは適格販売により収入を得ています。'),
+                context.sakeText(
+                  'Amazonのアソシエイトとして、SAKE MIKKEは適格販売により収入を得ています。',
+                ),
                 style: const TextStyle(color: Color(0xFF616161), fontSize: 11),
               ),
           ],

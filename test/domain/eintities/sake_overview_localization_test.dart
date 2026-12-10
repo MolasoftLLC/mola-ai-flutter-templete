@@ -72,4 +72,97 @@ void main() {
       }
     },
   );
+  test(
+    'English survives a cache miss while latest canonical data and profile still refresh',
+    () {
+      final old = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': {...canonical, 'riceVariety': '山田錦'},
+        'localizedSake': {
+          ...canonical,
+          'description': 'English description',
+          'riceVariety': 'Yamada Nishiki',
+        },
+      });
+      final refreshed = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': {...canonical, 'riceVariety': '山田錦', 'alcoholPercentage': 16},
+        'translation': {'status': 'pending'},
+      }).retainEnglishDisplayFrom(old, 'en');
+      expect(refreshed.displaySake.description, 'English description');
+      expect(refreshed.displayMaster.riceVariety, 'Yamada Nishiki');
+      expect(refreshed.master.alcoholPercentage, 16);
+      expect(refreshed.displayMaster.alcoholPercentage, 16);
+      expect(refreshed.sake.description, '日本語の説明');
+      expect(refreshed.translationPending, isTrue);
+    },
+  );
+  test(
+    'English from another product or changed source never leaks into the result',
+    () {
+      final old = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': canonical,
+        'localizedSake': {'description': 'Old English description'},
+      });
+      final changed = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': {...canonical, 'description': '変更された説明'},
+      });
+      expect(changed.retainEnglishDisplayFrom(old, 'en').localizedSake, isNull);
+      final other = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': {...canonical, 'sakeId': 52},
+      });
+      expect(other.retainEnglishDisplayFrom(old, 'en').localizedSake, isNull);
+      final japanese = SakeOverview.fromJson({
+        'locale': 'ja',
+        'sake': canonical,
+      });
+      expect(
+        japanese.retainEnglishDisplayFrom(old, 'ja').displaySake.description,
+        '日本語の説明',
+      );
+    },
+  );
+  test(
+    'fresh English replaces older English without changing the stored source',
+    () {
+      final old = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': canonical,
+        'localizedSake': {'description': 'Old English description'},
+      });
+      final fresh = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': canonical,
+        'localizedSake': {'description': 'New English description'},
+      }).retainEnglishDisplayFrom(old, 'en');
+      expect(fresh.displaySake.description, 'New English description');
+      expect(fresh.sake.description, '日本語の説明');
+    },
+  );
+  test(
+    'keeping a prior description does not replace newly received English specs',
+    () {
+      final source = {...canonical, 'riceVariety': '山田錦'};
+      final old = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': source,
+        'localizedSake': {
+          'description': 'Kept English description',
+          'riceVariety': 'Old rice translation',
+        },
+      });
+      final fresh = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': source,
+        'localizedSake': {'riceVariety': 'Fresh rice translation'},
+        'translation': {'status': 'pending'},
+      }).retainEnglishDisplayFrom(old, 'en');
+      expect(fresh.displaySake.description, 'Kept English description');
+      expect(fresh.displayMaster.riceVariety, 'Fresh rice translation');
+      expect(fresh.master.riceVariety, '山田錦');
+    },
+  );
 }

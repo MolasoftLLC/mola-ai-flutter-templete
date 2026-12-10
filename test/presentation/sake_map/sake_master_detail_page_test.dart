@@ -101,6 +101,64 @@ void main() {
   );
 
   testWidgets(
+    'English description stays visible through a temporary Japanese-only polling result',
+    (tester) async {
+      final canonical = <String, dynamic>{
+        'sakeId': 123,
+        'name': 'テスト酒',
+        'description': '原文の説明',
+        'tasteProfile': {
+          'fruity': .4,
+          'sweetness': .3,
+          'acidity': .6,
+          'umami': .7,
+          'kire': .8,
+          'dryness': .6,
+        },
+      };
+      final repository = _FakeSakeScanRepository(
+        overview: SakeOverview.fromJson({
+          'sake': canonical,
+          'locale': 'en',
+          'localizedSake': {'description': 'Existing English description'},
+          'translation': {'status': 'pending'},
+        }),
+      );
+      final saved = SavedSakeNotifier()
+        ..read = (<T>() => _GuestAuthRepository() as T);
+      await _pumpCorrectionPage(
+        tester,
+        repository,
+        saved,
+        locale: const Locale('en'),
+        settle: false,
+      );
+      await tester.pump();
+      expect(find.text('Existing English description'), findsOneWidget);
+      repository.overview = SakeOverview.fromJson({
+        'sake': canonical,
+        'locale': 'en',
+        'translation': {'status': 'pending'},
+      });
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      expect(find.text('Existing English description'), findsOneWidget);
+      expect(find.text('原文の説明'), findsNothing);
+      repository.overview = SakeOverview.fromJson({
+        'sake': canonical,
+        'locale': 'en',
+        'localizedSake': {'description': 'Fresh English description'},
+        'translation': {'status': 'ready'},
+      });
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.text('Fresh English description'), findsOneWidget);
+      expect(find.text('Existing English description'), findsNothing);
+      expect(saved.savedSakes, isEmpty);
+    },
+  );
+
+  testWidgets(
     'English translation continues polling even when the six-axis profile is already ready',
     (tester) async {
       final canonical = <String, dynamic>{
