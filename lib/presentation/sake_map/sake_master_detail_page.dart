@@ -1185,7 +1185,7 @@ class _SakeMasterDetailPageState extends State<SakeMasterDetailPage> {
         _isAiSearchCandidate && (_headerOverview?.sake.sakeId ?? 0) <= 0;
     final overviewSake = _headerOverview?.sake;
     final detailSake = overviewSake ?? _asSake(widget.venueSake);
-    final masterName = overviewSake?.name?.trim();
+    final masterName = _headerOverview?.displaySake.name?.trim();
     final displayName = masterName == null || masterName.isEmpty
         ? widget.venueSake.name.trim()
         : masterName;
@@ -1885,7 +1885,10 @@ class _Details extends StatelessWidget {
       styles: master.styles.map((style) => style.name),
     );
     final breweryName =
-        overview?.brewery.name ?? sake?.brewery ?? fallback.brewery;
+        overview?.localizedSake?.brewery ??
+        overview?.brewery.name ??
+        sake?.brewery ??
+        fallback.brewery;
     final description = sake?.description;
     return Center(
       child: ConstrainedBox(

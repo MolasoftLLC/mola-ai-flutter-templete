@@ -382,7 +382,7 @@ class SakeOverview {
       ...?localizedSake?.toJson(),
       ...localizedFields,
     };
-    // Only descriptive fields from an unchanged canonical source can survive.
+    // Display text, including romanized names, survives only unchanged sources.
     // Specs, provenance, counters, images, profile and community always refresh.
     final oldDisplay = previous.localizedFields.isEmpty
         ? previous.localizedSake!.toJson()
@@ -390,6 +390,8 @@ class SakeOverview {
     final carried = <String, dynamic>{...localizedFields};
     var kept = false;
     for (final key in [
+      'name',
+      'brewery',
       'description',
       'type',
       'category',

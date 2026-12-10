@@ -58,8 +58,11 @@ void main() {
       final english = SakeOverview.fromJson({
         'sake': canonical,
         'locale': 'en',
+        'brewery': {'name': 'テスト酒造株式会社'},
         'localizedSake': {
           ...canonical,
+          'name': 'Test Sake Junmai',
+          'brewery': 'Test Shuzo Co., Ltd.',
           'description': 'English product description',
           'riceVariety': 'Yamada Nishiki',
         },
@@ -76,6 +79,10 @@ void main() {
       );
       expect(find.text('Taste profile'), findsOneWidget);
       expect(find.text('English product description'), findsOneWidget);
+      expect(find.text('Test Sake Junmai'), findsWidgets);
+      expect(find.text('Test Shuzo Co., Ltd.'), findsWidgets);
+      expect(english.sake.name, 'テスト酒');
+      expect(english.brewery.name, 'テスト酒造株式会社');
       expect(find.text('原文の説明'), findsNothing);
       expect(find.text('Fruity'), findsOneWidget);
       expect(find.text('No reviews yet'), findsOneWidget);

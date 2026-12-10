@@ -18,6 +18,38 @@ void main() {
     },
   };
   test(
+    'romanized names remain display-only and survive unchanged refreshes',
+    () {
+      final source = {...canonical, 'brewery': 'テスト酒造'};
+      final english = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': source,
+        'localizedSake': {
+          'name': 'Test Sake Junmai Ginjo',
+          'brewery': 'Test Shuzo',
+        },
+      });
+      final refreshed = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': source,
+      }).retainEnglishDisplayFrom(english, 'en');
+      expect(refreshed.displaySake.name, 'Test Sake Junmai Ginjo');
+      expect(refreshed.displaySake.brewery, 'Test Shuzo');
+      expect(refreshed.sake.name, canonical['name']);
+      expect(refreshed.sake.brewery, 'テスト酒造');
+      final changed = SakeOverview.fromJson({
+        'locale': 'en',
+        'sake': {...source, 'name': '別の商品'},
+      }).retainEnglishDisplayFrom(english, 'en');
+      expect(changed.displaySake.name, '別の商品');
+      final ja = SakeOverview.fromJson({
+        'locale': 'ja',
+        'sake': source,
+      }).retainEnglishDisplayFrom(english, 'ja');
+      expect(ja.displaySake.name, canonical['name']);
+    },
+  );
+  test(
     'English display data never replaces canonical fields used to save a record',
     () {
       final overview = SakeOverview.fromJson({
