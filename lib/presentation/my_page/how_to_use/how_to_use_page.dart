@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -40,9 +41,9 @@ class HowToUse extends StatelessWidget {
                 ),
                 mode: LaunchMode.externalApplication,
               ),
-              child: const Text(
-                'プライバシーポリシー',
-                style: TextStyle(
+              child: Text(
+                context.uiText('プライバシーポリシー'),
+                style: const TextStyle(
                   color: Colors.white,
                   decoration: TextDecoration.underline,
                 ),
@@ -53,9 +54,9 @@ class HowToUse extends StatelessWidget {
                 Uri.parse('https://molasoft.jp/contact/'),
                 mode: LaunchMode.externalApplication,
               ),
-              child: const Text(
-                'お問い合わせ',
-                style: TextStyle(
+              child: Text(
+                context.uiText('お問い合わせ'),
+                style: const TextStyle(
                   color: Colors.white,
                   decoration: TextDecoration.underline,
                 ),

@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -272,9 +273,12 @@ class _AppFeedbackDialogState extends State<_AppFeedbackDialog> {
                     ),
                   ),
                   if (!english)
-                    const Text(
-                      'まで',
-                      style: TextStyle(color: Color(0xFF647184), fontSize: 11),
+                    Text(
+                      context.uiText('まで'),
+                      style: const TextStyle(
+                        color: Color(0xFF647184),
+                        fontSize: 11,
+                      ),
                     ),
                 ],
               ),
@@ -284,7 +288,7 @@ class _AppFeedbackDialogState extends State<_AppFeedbackDialog> {
         actions: [
           TextButton(
             onPressed: _sending ? null : () => Navigator.pop(context),
-            child: Text(english ? 'Close' : '閉じる'),
+            child: Text(english ? 'Close' : context.uiText('閉じる')),
           ),
         ],
       ),

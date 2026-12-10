@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_state_notifier/flutter_state_notifier.dart';
@@ -108,9 +109,9 @@ class _FavoriteSearchPageState extends State<FavoriteSearchPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
-                    '産地と味わいから、気になる日本酒を探せます。',
-                    style: TextStyle(color: Colors.white, fontSize: 13),
+                  Text(
+                    context.uiText('産地と味わいから、気になる日本酒を探せます。'),
+                    style: const TextStyle(color: Colors.white, fontSize: 13),
                   ),
                   const SizedBox(height: 28),
                   _SectionLabel(label: context.l10n.region),
@@ -284,9 +285,9 @@ class _SearchResults extends StatelessWidget {
       return Text(errorMessage!, style: const TextStyle(color: Colors.white));
     }
     if (results.isEmpty) {
-      return const Text(
-        '条件に合う日本酒が見つかりませんでした。条件を少しゆるめてお試しください。',
-        style: TextStyle(color: Colors.white),
+      return Text(
+        context.uiText('条件に合う日本酒が見つかりませんでした。条件を少しゆるめてお試しください。'),
+        style: const TextStyle(color: Colors.white),
       );
     }
     return Column(

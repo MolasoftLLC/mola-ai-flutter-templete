@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:math' as math;
 
@@ -143,7 +144,7 @@ class _RecentSakeListPageState extends State<RecentSakeListPage> {
         child: Scaffold(
           backgroundColor: const Color(0xFFF5F7FA),
           appBar: PrimaryAppBar(
-            title: '最近調べたお酒',
+            title: context.uiText('最近調べたお酒'),
             actions: [
               PopupMenuButton<_RecentSakeOrder>(
                 tooltip: '並び替え：${_order.label}',
@@ -184,7 +185,7 @@ class _RecentSakeListPageState extends State<RecentSakeListPage> {
                   return Center(
                     child: TextButton(
                       onPressed: () => setState(() => _profileCache.clear()),
-                      child: const Text('マッチ度を取得できませんでした。再試行'),
+                      child: Text(context.uiText('マッチ度を取得できませんでした。再試行')),
                     ),
                   );
                 }
@@ -227,12 +228,12 @@ class _RecentSakeListPageState extends State<RecentSakeListPage> {
                 child: allSakes.isEmpty
                     ? ListView(
                         physics: const AlwaysScrollableScrollPhysics(),
-                        children: const [
-                          SizedBox(height: 180),
+                        children: [
+                          const SizedBox(height: 180),
                           Center(
                             child: Text(
-                              '調べたお酒はまだありません',
-                              style: TextStyle(color: _muted),
+                              context.uiText('調べたお酒はまだありません'),
+                              style: const TextStyle(color: _muted),
                             ),
                           ),
                         ],
@@ -321,10 +322,10 @@ class _RecentSakeCard extends StatelessWidget {
                       children: [
                         const Icon(Icons.edit_note, size: 19, color: _muted),
                         const SizedBox(width: 7),
-                        const Expanded(
+                        Expanded(
                           child: Text(
-                            '記録した内容',
-                            style: TextStyle(
+                            context.uiText('記録した内容'),
+                            style: const TextStyle(
                               color: _muted,
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
@@ -381,9 +382,9 @@ class _RecordedContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (!hasContent)
-            const Text(
-              '場所や感想はまだ記録されていません。',
-              style: TextStyle(color: _muted, fontSize: 13),
+            Text(
+              context.uiText('場所や感想はまだ記録されていません。'),
+              style: const TextStyle(color: _muted, fontSize: 13),
             ),
           if (place?.isNotEmpty == true)
             _RecordLine(icon: Icons.place_outlined, text: place!),

@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'dart:convert';
 import '../../common/review/review_request_coordinator.dart';
 import 'dart:async';
@@ -45,7 +46,7 @@ Future<void> openPlaceRegistrationInbox(BuildContext context) async {
   } catch (_) {
     if (context.mounted)
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('記録を読み込めませんでした。もう一度お試しください。')),
+        SnackBar(content: Text(context.uiText('記録を読み込めませんでした。もう一度お試しください。'))),
       );
   } finally {
     store.dispose();
@@ -163,9 +164,9 @@ class _PlaceRegistrationPageState extends State<PlaceRegistrationPage> {
       widget.store.owner;
   void _error() {
     if (mounted)
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('保存できませんでした。もう一度お試しください。')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.uiText('保存できませんでした。もう一度お試しください。'))),
+      );
   }
 
   Future<void> _register(PlaceRegistrationItem item) async {
@@ -183,9 +184,9 @@ class _PlaceRegistrationPageState extends State<PlaceRegistrationPage> {
             );
       if (!mounted || place == null || !_sameOwner) return;
       if (!hasMapPlace(place)) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('地図に表示できるお店を選んでください。')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.uiText('地図に表示できるお店を選んでください。'))),
+        );
         return;
       }
       if (item.isMenu) {
@@ -200,7 +201,9 @@ class _PlaceRegistrationPageState extends State<PlaceRegistrationPage> {
           final result = await saved.syncSavedSakeToServer(current.savedId!);
           if (result == null && mounted && _sameOwner) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('端末に保存しました。同期は記録画面から再試行できます。')),
+              SnackBar(
+                content: Text(context.uiText('端末に保存しました。同期は記録画面から再試行できます。')),
+              ),
             );
           }
           if (result == null) return;
@@ -234,9 +237,9 @@ class _PlaceRegistrationPageState extends State<PlaceRegistrationPage> {
       if (!mounted || !_sameOwner) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('この案内を外しました。記録は残っています。'),
+          content: Text(context.uiText('この案内を外しました。記録は残っています。')),
           action: SnackBarAction(
-            label: '元に戻す',
+            label: context.uiText('元に戻す'),
             onPressed: () async {
               if (!mounted || !_sameOwner) return;
               try {
@@ -308,7 +311,7 @@ class _PlaceRegistrationPageState extends State<PlaceRegistrationPage> {
     final menus = context.watch<MenuSearchPageState>().menuAnalysisHistory;
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FA),
-      appBar: const PrimaryAppBar(title: '場所を登録する'),
+      appBar: PrimaryAppBar(title: context.uiText('場所を登録する')),
       body: ListenableBuilder(
         listenable: widget.store,
         builder: (context, _) {
@@ -324,19 +327,22 @@ class _PlaceRegistrationPageState extends State<PlaceRegistrationPage> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              const Text(
-                '飲んだお酒や見つけたメニューを、地図に残してみませんか。',
-                style: TextStyle(color: _navy, fontSize: 15, height: 1.6),
+              Text(
+                context.uiText('飲んだお酒や見つけたメニューを、地図に残してみませんか。'),
+                style: const TextStyle(color: _navy, fontSize: 15, height: 1.6),
               ),
               const SizedBox(height: 20),
               if (items.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 70),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 70),
                   child: Column(
                     children: [
-                      Icon(Icons.map_outlined, color: _navy, size: 40),
-                      SizedBox(height: 12),
-                      Text('場所を登録できる記録はありません', style: TextStyle(color: _navy)),
+                      const Icon(Icons.map_outlined, color: _navy, size: 40),
+                      const SizedBox(height: 12),
+                      Text(
+                        context.uiText('場所を登録できる記録はありません'),
+                        style: const TextStyle(color: _navy),
+                      ),
                     ],
                   ),
                 ),
@@ -355,7 +361,7 @@ class _PlaceRegistrationPageState extends State<PlaceRegistrationPage> {
                             children: [
                               Semantics(
                                 button: item.hasPhoto,
-                                label: '写真を拡大',
+                                label: context.uiText('写真を拡大'),
                                 child: InkWell(
                                   key: ValueKey('place-photo-${item.key}'),
                                   onTap: _busy == null && item.hasPhoto
@@ -384,7 +390,9 @@ class _PlaceRegistrationPageState extends State<PlaceRegistrationPage> {
                                           WrapCrossAlignment.center,
                                       children: [
                                         Text(
-                                          item.isMenu ? 'メニュー' : '酒瓶',
+                                          item.isMenu
+                                              ? context.uiText('メニュー')
+                                              : '酒瓶',
                                           style: const TextStyle(
                                             color: Colors.black54,
                                             fontSize: 11,
@@ -452,7 +460,7 @@ class _PlaceRegistrationPageState extends State<PlaceRegistrationPage> {
                                           Icons.add_location_alt_outlined,
                                           size: 18,
                                         ),
-                                  label: const Text('場所を登録'),
+                                  label: Text(context.uiText('場所を登録')),
                                 ),
                               ),
                               const SizedBox(width: 8),
@@ -460,9 +468,9 @@ class _PlaceRegistrationPageState extends State<PlaceRegistrationPage> {
                                 onPressed: _busy == null
                                     ? () => _forget(item)
                                     : null,
-                                child: const Text(
-                                  '覚えていない',
-                                  style: TextStyle(
+                                child: Text(
+                                  context.uiText('覚えていない'),
+                                  style: const TextStyle(
                                     color: Colors.black54,
                                     fontSize: 12,
                                   ),
@@ -501,11 +509,11 @@ class _RecordImage extends StatelessWidget {
               color: fit == BoxFit.contain ? Colors.white54 : _navy,
             ),
             if (fit == BoxFit.contain)
-              const Padding(
-                padding: EdgeInsets.all(16),
+              Padding(
+                padding: const EdgeInsets.all(16),
                 child: Text(
-                  '写真を読み込めませんでした',
-                  style: TextStyle(color: Colors.white70),
+                  context.uiText('写真を読み込めませんでした'),
+                  style: const TextStyle(color: Colors.white70),
                 ),
               ),
           ],

@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -38,16 +39,16 @@ Future<void> showRenameNoticeIfNeeded(
       canPop: false,
       child: AlertDialog(
         scrollable: true,
-        title: const Text(
-          'アプリ名変更のお知らせ！',
+        title: Text(
+          context.uiText('アプリ名変更のお知らせ！'),
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
         ),
 
-        content: const Column(
+        content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(
+            const Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Flexible(
@@ -71,10 +72,12 @@ Future<void> showRenameNoticeIfNeeded(
                 ),
               ],
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Text(
-              'SAKEPEDIAは、SAKE MIKKEに名前が変わりました。これまでの記録はそのまま使えます。これからもよろしくお願いします。',
-              style: TextStyle(height: 1.6),
+              context.uiText(
+                'SAKEPEDIAは、SAKE MIKKEに名前が変わりました。これまでの記録はそのまま使えます。これからもよろしくお願いします。',
+              ),
+              style: const TextStyle(height: 1.6),
             ),
           ],
         ),

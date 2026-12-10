@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -135,7 +136,9 @@ class TimelineEnvyRankingPage extends StatelessWidget {
         }
         if (!changed) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('保存状態を変更できませんでした。もう一度お試しください。')),
+            SnackBar(
+              content: Text(context.uiText('保存状態を変更できませんでした。もう一度お試しください。')),
+            ),
           );
           return;
         }

@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_state_notifier/flutter_state_notifier.dart';
@@ -62,7 +63,9 @@ class MenuHistoryPreview extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      locale.languageCode == 'ja' ? 'メニュー解析履歴' : 'Menu history',
+                      locale.languageCode == 'ja'
+                          ? context.uiText('メニュー解析履歴')
+                          : 'Menu history',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
@@ -77,7 +80,9 @@ class MenuHistoryPreview extends StatelessWidget {
                         foregroundColor: Colors.amber,
                       ),
                       child: Text(
-                        locale.languageCode == 'ja' ? 'もっと見る' : 'View more',
+                        locale.languageCode == 'ja'
+                            ? context.uiText('もっと見る')
+                            : 'View more',
                       ),
                     ),
                 ],

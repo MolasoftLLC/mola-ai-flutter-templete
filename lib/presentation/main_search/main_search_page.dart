@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -370,7 +371,7 @@ class MainSearchPage extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             context.l10n.selectBottleImage,
-            style: TextStyle(fontSize: 14, color: Colors.black87),
+            style: const TextStyle(fontSize: 14, color: Colors.black87),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
@@ -425,16 +426,16 @@ class MainSearchPage extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Image(
+                          const Image(
                             image: Assets.medalBin,
                             width: 48,
                             height: 48,
-                            color: const Color(0xFF1D3567),
+                            color: Color(0xFF1D3567),
                           ),
                           const SizedBox(height: 12),
                           Text(
                             context.l10n.tapToSelectImage,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: Color(0xFF1D3567),
                               fontWeight: FontWeight.bold,
                             ),
@@ -477,7 +478,7 @@ class MainSearchPage extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             title: Text(
               context.l10n.autoPostToX,
-              style: TextStyle(fontWeight: FontWeight.w600),
+              style: const TextStyle(fontWeight: FontWeight.w600),
             ),
             subtitle: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -487,12 +488,12 @@ class MainSearchPage extends StatelessWidget {
                 if (!isLoggedIn)
                   Text(
                     context.l10n.loginToChangeSetting,
-                    style: TextStyle(fontSize: 12),
+                    style: const TextStyle(fontSize: 12),
                   ),
                 if (isLoggedIn && autoTweetEnabled == null)
                   Text(
                     context.l10n.loadingAutoPostSetting,
-                    style: TextStyle(fontSize: 12),
+                    style: const TextStyle(fontSize: 12),
                   ),
                 if (isAutoTweetUpdating)
                   Padding(
@@ -544,7 +545,10 @@ class MainSearchPage extends StatelessWidget {
                   ),
                   child: Text(
                     context.l10n.analyzeAndSave,
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
@@ -572,7 +576,10 @@ class MainSearchPage extends StatelessWidget {
                   ),
                   child: Text(
                     context.l10n.analyzeOnly,
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),
@@ -698,8 +705,10 @@ class MainSearchPage extends StatelessWidget {
                       }
                       if (!changed) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('保存状態を変更できませんでした。もう一度お試しください。'),
+                          SnackBar(
+                            content: Text(
+                              context.uiText('保存状態を変更できませんでした。もう一度お試しください。'),
+                            ),
                           ),
                         );
                         return;
@@ -914,7 +923,7 @@ class MainSearchPage extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 context.l10n.searchByType,
-                style: TextStyle(
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
                   color: Colors.white,
@@ -976,14 +985,14 @@ class MainSearchPage extends StatelessWidget {
             children: [
               Text(
                 context.l10n.sweet,
-                style: TextStyle(
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   color: Colors.pink,
                 ),
               ),
               Text(
                 context.l10n.dry,
-                style: TextStyle(
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   color: Colors.blue,
                 ),
@@ -1480,24 +1489,28 @@ class _MasterSakeSearchPanelState extends State<MasterSakeSearchPanel> {
               style: const TextStyle(color: Color(0xFFFF7A1A)),
             ),
             const SizedBox(height: 5),
-            const Text(
-              'さらに右上のAI解析から追加検索が可能です',
+            Text(
+              context.uiText('さらに右上のAI解析から追加検索が可能です'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white, fontSize: 12),
+              style: const TextStyle(color: Colors.white, fontSize: 12),
             ),
           ],
           if (displayedResults.isNotEmpty) ...[
             const SizedBox(height: 12),
             if (showRecentSearches) ...[
-              const Padding(
-                padding: EdgeInsets.only(left: 4, bottom: 8),
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 8),
                 child: Row(
                   children: [
-                    Icon(Icons.history, size: 17, color: Color(0xFFFFC58A)),
-                    SizedBox(width: 6),
+                    const Icon(
+                      Icons.history,
+                      size: 17,
+                      color: Color(0xFFFFC58A),
+                    ),
+                    const SizedBox(width: 6),
                     Text(
-                      '最近見た日本酒',
-                      style: TextStyle(
+                      context.uiText('最近見た日本酒'),
+                      style: const TextStyle(
                         color: Color(0xFFFFC58A),
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -1508,11 +1521,11 @@ class _MasterSakeSearchPanelState extends State<MasterSakeSearchPanel> {
               ),
             ],
             if (showNormalCandidates)
-              const Padding(
-                padding: EdgeInsets.only(left: 4, bottom: 8),
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 8),
                 child: Text(
-                  '候補の日本酒',
-                  style: TextStyle(
+                  context.uiText('候補の日本酒'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -1575,7 +1588,7 @@ class _MasterSakeSearchPanelState extends State<MasterSakeSearchPanel> {
                         maxLines: showRecentSearches ? 1 : 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: Color(0xFF1D3567),
+                          color: const Color(0xFF1D3567),
                           fontWeight: FontWeight.w700,
                           fontSize: showRecentSearches ? 13 : null,
                         ),
@@ -1598,12 +1611,12 @@ class _MasterSakeSearchPanelState extends State<MasterSakeSearchPanel> {
               ),
             ),
             if (showNormalCandidates)
-              const Padding(
-                padding: EdgeInsets.only(top: 8, bottom: 4),
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 4),
                 child: Text(
-                  '候補になければ右上のAI解析！',
+                  context.uiText('候補になければ右上のAI解析！'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white, fontSize: 12),
+                  style: const TextStyle(color: Colors.white, fontSize: 12),
                 ),
               ),
           ],
@@ -1898,8 +1911,8 @@ class _SearchShortcutCard extends StatelessWidget {
 
 final ButtonStyle flatButtonStyle = TextButton.styleFrom(
   foregroundColor: Colors.black,
-  minimumSize: Size(88, 36),
-  padding: EdgeInsets.symmetric(horizontal: 16),
+  minimumSize: const Size(88, 36),
+  padding: const EdgeInsets.symmetric(horizontal: 16),
   shape: const RoundedRectangleBorder(
     borderRadius: BorderRadius.all(Radius.circular(2)),
   ),

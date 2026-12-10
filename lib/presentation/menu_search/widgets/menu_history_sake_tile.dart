@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../common/localization/localization_extensions.dart';
@@ -97,7 +98,9 @@ class MenuHistorySakeTile extends StatelessWidget {
           }
           if (!changed) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('保存状態を変更できませんでした。もう一度お試しください。')),
+              SnackBar(
+                content: Text(context.uiText('保存状態を変更できませんでした。もう一度お試しください。')),
+              ),
             );
             return isSaved;
           }

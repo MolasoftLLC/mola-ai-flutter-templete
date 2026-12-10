@@ -127,7 +127,7 @@ extension SakeDetailLocalization on BuildContext {
     "画像の商品をYahoo!ショッピングで見る" => l10n.sakeDetailViewThisProductOnYahooShopping,
     "Webサービス by Yahoo! JAPAN" => l10n.sakeDetailWebServicesByYahooJAPAN,
     "Amazonのアソシエイトとして、SAKE MIKKEは適格販売により収入を得ています。" =>
-      l10n.sakeDetailAsAnAmazonAssociateSAKE MIKKEEarnsFrom,
+      l10n.sakeDetailAsAnAmazonAssociateSAKEPEDIAEarnsFrom,
     "近くで飲める場所を探す" => l10n.sakeDetailFindNearbyPlacesServingThisSake,
     "保存状態を変更できませんでした。もう一度お試しください。" =>
       l10n.sakeDetailCouldNotUpdateYourSavedStatusPlease,

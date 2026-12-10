@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -29,10 +30,10 @@ class VenueMenuCarousel extends StatelessWidget {
                       base64Image: menu.base64Image,
                     ),
                     fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => const Center(
+                    errorBuilder: (_, __, ___) => Center(
                       child: Text(
-                        '画像を読み込めませんでした。',
-                        style: TextStyle(color: Colors.white),
+                        context.uiText('画像を読み込めませんでした。'),
+                        style: const TextStyle(color: Colors.white),
                       ),
                     ),
                   ),
@@ -42,7 +43,7 @@ class VenueMenuCarousel extends StatelessWidget {
                 top: 8,
                 right: 8,
                 child: IconButton(
-                  tooltip: '閉じる',
+                  tooltip: context.uiText('閉じる'),
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close, color: Colors.white),
                 ),
@@ -60,11 +61,11 @@ class VenueMenuCarousel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: Text(
-            'メニュー',
-            style: TextStyle(
+            context.uiText('メニュー'),
+            style: const TextStyle(
               color: Color(0xFF143861),
               fontSize: 13,
               fontWeight: FontWeight.w600,

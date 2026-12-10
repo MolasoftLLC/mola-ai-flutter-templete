@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import '../../../common/review/review_request_coordinator.dart';
 import 'dart:io';
 
@@ -66,7 +67,7 @@ Future<void> showAppReviewDialog(BuildContext context) async {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialogContext),
-          child: Text(english ? 'Close' : '閉じる'),
+          child: Text(english ? 'Close' : context.uiText('閉じる')),
         ),
       ],
     ),

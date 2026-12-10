@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -41,16 +42,21 @@ class _MyRecordsPageState extends State<MyRecordsPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('この記録を削除しますか？'),
-        content: const Text('保存したお酒と、写真・場所・感想などの記録を削除します。この操作は取り消せません。'),
+        title: Text(context.uiText('この記録を削除しますか？')),
+        content: Text(
+          context.uiText('保存したお酒と、写真・場所・感想などの記録を削除します。この操作は取り消せません。'),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('キャンセル'),
+            child: Text(context.uiText('キャンセル')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('削除', style: TextStyle(color: Colors.red)),
+            child: Text(
+              context.uiText('削除'),
+              style: const TextStyle(color: Colors.red),
+            ),
           ),
         ],
       ),
@@ -86,22 +92,27 @@ class _MyRecordsPageState extends State<MyRecordsPage> {
       name: 'my_records',
       child: Scaffold(
         backgroundColor: const Color(0xFFF5F7FA),
-        appBar: const PrimaryAppBar(title: 'あなたの記録'),
+        appBar: PrimaryAppBar(title: context.uiText('あなたの記録')),
         body: RefreshIndicator(
           color: _navy,
           onRefresh: _refresh,
           child: records.isEmpty
               ? ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  children: const [
-                    SizedBox(height: 160),
-                    Icon(Icons.edit_note, size: 48, color: _navy),
-                    SizedBox(height: 16),
+                  children: [
+                    const SizedBox(height: 160),
+                    const Icon(Icons.edit_note, size: 48, color: _navy),
+                    const SizedBox(height: 16),
                     Center(
-                      child: Text('まだ記録がありません', style: TextStyle(color: _navy)),
+                      child: Text(
+                        context.uiText('まだ記録がありません'),
+                        style: const TextStyle(color: _navy),
+                      ),
                     ),
-                    SizedBox(height: 8),
-                    Center(child: Text('感想や場所、味わいを記録すると、ここで振り返れます。')),
+                    const SizedBox(height: 8),
+                    Center(
+                      child: Text(context.uiText('感想や場所、味わいを記録すると、ここで振り返れます。')),
+                    ),
                   ],
                 )
               : ListView.separated(
@@ -249,7 +260,7 @@ class _RecordCard extends StatelessWidget {
                 TextButton.icon(
                   onPressed: busy ? null : onEdit,
                   icon: const Icon(Icons.edit_outlined, size: 18),
-                  label: const Text('編集'),
+                  label: Text(context.uiText('編集')),
                 ),
                 TextButton.icon(
                   onPressed: busy ? null : onDelete,
@@ -259,7 +270,7 @@ class _RecordCard extends StatelessWidget {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.delete_outline, size: 18),
-                  label: const Text('削除'),
+                  label: Text(context.uiText('削除')),
                   style: TextButton.styleFrom(foregroundColor: Colors.red),
                 ),
               ],

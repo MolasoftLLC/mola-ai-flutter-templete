@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../my_page/widgets/app_feedback_dialog.dart';
@@ -41,7 +42,7 @@ class JapanSakeFeedbackButton extends StatelessWidget {
               ),
             ListTile(
               leading: const Icon(Icons.close),
-              title: Text(english ? 'Cancel' : 'キャンセル'),
+              title: Text(english ? 'Cancel' : context.uiText('キャンセル')),
               onTap: () => Navigator.pop(sheetContext),
             ),
           ],

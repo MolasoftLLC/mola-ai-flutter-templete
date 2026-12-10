@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'dart:async';
 
 import '../../new_home/widgets/capture_radial_menu.dart';
@@ -204,7 +205,8 @@ class FeatureGuideOverlay extends StatefulWidget {
     this.circleSteps = const {},
     this.outlineSteps = const {},
     this.welcomeTitle = '一杯の出会いを、日々の思い出に',
-    this.welcomeMessage = '撮って調べる。記録する。次の一本に出会う。\nSAKE MIKKEの使い方を、画面に沿ってご案内します。',
+    this.welcomeMessage =
+        '撮って調べる。記録する。次の一本に出会う。\nSAKE MIKKEの使い方を、画面に沿ってご案内します。',
     this.stepIcons = const [],
     this.capturePreviewAnchor,
     this.bottomMessageSteps = const {},
@@ -349,7 +351,7 @@ class FeatureGuideOverlayState extends State<FeatureGuideOverlay>
                             48,
                       ),
                   progress: progress,
-                  english: false,
+                  english: Localizations.localeOf(context).languageCode == 'en',
                   onSelected: (_) {},
                   onClose: () {},
                 ),
@@ -415,7 +417,7 @@ class FeatureGuideOverlayState extends State<FeatureGuideOverlay>
                               Expanded(
                                 child: Text(
                                   _step < 0
-                                      ? 'SAKEPEDIA GUIDE'
+                                      ? 'SAKE MIKKE GUIDE'
                                       : '${_step + 1} / ${widget.titles.length}',
                                   style: const TextStyle(
                                     color: Color(0xFF687880),
@@ -441,8 +443,8 @@ class FeatureGuideOverlayState extends State<FeatureGuideOverlay>
                           const SizedBox(height: 20),
                           Text(
                             _step < 0
-                                ? widget.welcomeTitle
-                                : widget.titles[_step],
+                                ? context.uiText(widget.welcomeTitle)
+                                : context.uiText(widget.titles[_step]),
                             style: const TextStyle(
                               color: Color(0xFF143861),
                               fontSize: 21,
@@ -453,8 +455,8 @@ class FeatureGuideOverlayState extends State<FeatureGuideOverlay>
                           const SizedBox(height: 12),
                           Text(
                             _step < 0
-                                ? widget.welcomeMessage
-                                : widget.messages[_step],
+                                ? context.uiText(widget.welcomeMessage)
+                                : context.uiText(widget.messages[_step]),
                             style: const TextStyle(
                               color: Color(0xFF42566A),
                               fontSize: 14,
@@ -470,7 +472,7 @@ class FeatureGuideOverlayState extends State<FeatureGuideOverlay>
                                   style: TextButton.styleFrom(
                                     foregroundColor: const Color(0xFF143861),
                                   ),
-                                  child: const Text('戻る'),
+                                  child: Text(context.uiText('戻る')),
                                 ),
                               const Spacer(),
                               FilledButton(
@@ -485,10 +487,10 @@ class FeatureGuideOverlayState extends State<FeatureGuideOverlay>
                                 ),
                                 child: Text(
                                   _step == widget.titles.length - 1
-                                      ? 'はじめる'
+                                      ? context.uiText('はじめる')
                                       : _step < 0
-                                      ? '使い方を見る'
-                                      : '次へ',
+                                      ? context.uiText('使い方を見る')
+                                      : context.uiText('次へ'),
                                 ),
                               ),
                             ],
@@ -506,7 +508,10 @@ class FeatureGuideOverlayState extends State<FeatureGuideOverlay>
           left: 16,
           child: TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('スキップ', style: TextStyle(color: Colors.white)),
+            child: Text(
+              context.uiText('スキップ'),
+              style: const TextStyle(color: Colors.white),
+            ),
           ),
         ),
       ],

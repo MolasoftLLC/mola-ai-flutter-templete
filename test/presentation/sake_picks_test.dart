@@ -96,6 +96,9 @@ void main() {
     Widget view(String? uid) => ChangeNotifierProvider.value(
       value: repo,
       child: MaterialApp(
+        locale: const Locale('ja'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: MyPicksPreview(
             ownerUid: uid,
@@ -163,6 +166,9 @@ void main() {
         ChangeNotifierProvider.value(
           value: repo,
           child: MaterialApp(
+            locale: const Locale('ja'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: MyPicksPreview(
                 ownerUid: uid,
@@ -263,7 +269,12 @@ void main() {
           ChangeNotifierProvider.value(value: repo),
           Provider.value(value: AuthState(user: _User())),
         ],
-        child: const MaterialApp(home: Scaffold(body: PicksFeed())),
+        child: const MaterialApp(
+          locale: const Locale('ja'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: PicksFeed()),
+        ),
       ),
     );
     await t.pumpAndSettle();
@@ -369,6 +380,7 @@ void main() {
           locale: Locale('ja'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+
           home: PickProfilePage(id: 7),
         ),
       ),
@@ -417,6 +429,9 @@ void main() {
         Provider<PlaceMapRepository>.value(value: _Place()),
       ],
       child: const MaterialApp(
+        locale: const Locale('ja'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: PicksSakePicker(ownerUid: 'me', usedIds: {21}),
         ),
@@ -543,6 +558,7 @@ void main() {
           locale: Locale('ja'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+
           home: PicksEditor(ownerUid: 'me'),
         ),
       ),

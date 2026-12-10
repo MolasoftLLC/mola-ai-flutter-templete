@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import '../../common/analytics/app_analytics.dart';
 import '../../domain/eintities/sake_catalog_browse.dart';
@@ -91,7 +92,7 @@ class _SakeStampBookSectionState extends State<SakeStampBookSection> {
                     Text(
                       _english(context)
                           ? 'Turn each sake encounter into an everyday memory.'
-                          : '一杯の出会いを、日々の思い出に',
+                          : context.uiText('一杯の出会いを、日々の思い出に'),
                       style: const TextStyle(
                         color: Color(0xFF687880),
                         fontSize: 13,
@@ -285,7 +286,7 @@ class _SakeStampBookPageState extends State<SakeStampBookPage> {
               Text(
                 _english(context)
                     ? 'Turn each sake encounter into an everyday memory.'
-                    : '一杯の出会いを、日々の思い出に',
+                    : context.uiText('一杯の出会いを、日々の思い出に'),
                 style: const TextStyle(
                   color: japanMapNavy,
                   fontSize: 20,

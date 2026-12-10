@@ -2069,7 +2069,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sakeDetailAsAnAmazonAssociateSAKEPEDIAEarnsFrom =>
-      'Amazonのアソシエイトとして、SAKEPEDIAは適格販売により収入を得ています。';
+      'Amazonのアソシエイトとして、SAKE MIKKEは適格販売により収入を得ています。';
 
   @override
   String get sakeDetailFindNearbyPlacesServingThisSake => '近くで飲める場所を探す';
@@ -2549,4 +2549,876 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sakeDetailBalanced => 'バランス';
+
+  @override
+  String get fixedUseTheSelectedSakeForThisMenuItem =>
+      '選んだお酒を、このメニューの結果に反映します。';
+
+  @override
+  String get fixedSearchByBrandOrProductName => '銘柄・商品名で検索';
+
+  @override
+  String get fixedSearchFailedPleaseTryAgain => '検索できませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedSelect => '選択';
+
+  @override
+  String get fixedOtherOptionsFromThisBrand => 'この銘柄の他の候補';
+
+  @override
+  String get fixedCouldNotLoadRetry => '取得できませんでした。再試行';
+
+  @override
+  String get fixedDiscoverSakeByRegionAndFlavor => '産地と味わいから、気になる日本酒を探せます。';
+
+  @override
+  String get fixedNoSakeMatchedYourFiltersTryBroadeningYourSearch =>
+      '条件に合う日本酒が見つかりませんでした。条件を少しゆるめてお試しください。';
+
+  @override
+  String get fixedYourTasteBasedOnYourPicks => '推しから見たあなたの好み';
+
+  @override
+  String get fixedYourSignInStatusHasChanged => 'ログイン状態が変わりました。';
+
+  @override
+  String get fixedDiscardYourChanges => '編集内容を破棄しますか？';
+
+  @override
+  String get fixedKeepEditing => '編集を続ける';
+
+  @override
+  String get fixedDiscard => '破棄する';
+
+  @override
+  String get fixedEditPicks => '推しを編集';
+
+  @override
+  String get fixedMySevenPicks => 'わたしの推し7本';
+
+  @override
+  String get fixedReloadPicks => '推しを読み込み直す';
+
+  @override
+  String get fixedAnalyzeTasteFromPicks => '推しから好みを解析';
+
+  @override
+  String get fixedYourPublicComment => '公開するひとこと';
+
+  @override
+  String get fixedConfirm => '決定';
+
+  @override
+  String get fixedChooseFromSavedSake => '保存酒から選ぶ';
+
+  @override
+  String get fixedFilterSavedSake => '保存酒を絞り込む';
+
+  @override
+  String get fixedSearchAndChooseAProduct => '商品を検索して選択';
+
+  @override
+  String get fixedSelected => '選択済み';
+
+  @override
+  String get fixedSearchAllSake => 'すべてのお酒から探す';
+
+  @override
+  String get fixedReload => '読み込み直す';
+
+  @override
+  String get fixedEveryoneSSevenPicks => 'みんなの推し7本';
+
+  @override
+  String get fixedAddYourPicks => '推しを登録';
+
+  @override
+  String get fixedLoadMore => '続きを見る';
+
+  @override
+  String get fixedCommunityPicks => 'みんなの推し';
+
+  @override
+  String get fixedSevenFavorites => '至高の7本';
+
+  @override
+  String get fixedTastePreferences => '好みの傾向';
+
+  @override
+  String get fixedThisSakeIsCurrentlyPrivate => '現在は非公開のお酒です';
+
+  @override
+  String get fixedFavoritePlaces => 'お気に入りのお店一覧';
+
+  @override
+  String get fixedSuggestionDismissedYourRecordIsStillSaved =>
+      'この案内を外しました。記録は残っています。';
+
+  @override
+  String get fixedAddAPlace => '場所を登録する';
+
+  @override
+  String get fixedPinTheSakeYouEnjoyedOrMenusYouFound =>
+      '飲んだお酒や見つけたメニューを、地図に残してみませんか。';
+
+  @override
+  String get fixedEnlargePhoto => '写真を拡大';
+
+  @override
+  String get fixedAddAPlaceLabel => '場所を登録';
+
+  @override
+  String get fixedIDonTRemember => '覚えていない';
+
+  @override
+  String get fixedViewMapWithoutLocationAccess => '現在地を使わずに地図を見る';
+
+  @override
+  String get fixedSakeMap => '日本酒マップ';
+
+  @override
+  String get fixedFilterPlacesBySakeName => '日本酒名で店舗を絞り込む';
+
+  @override
+  String get fixedGoToMyLocation => '現在地へ移動';
+
+  @override
+  String get fixedOpenInMaps => 'マップで開く';
+
+  @override
+  String get fixedViewOnTheSakeMap => '日本酒マップで見る';
+
+  @override
+  String get fixedGoogleMaps => 'Googleマップ';
+
+  @override
+  String get fixedSkip => 'スキップ';
+
+  @override
+  String get fixedRemovePlace => '店舗登録を削除';
+
+  @override
+  String get fixedWhichSakeIsIt => 'どの日本酒ですか？';
+
+  @override
+  String get fixedNoneOfThese => '該当する日本酒がありません';
+
+  @override
+  String get fixedViewSakeDetails => 'お酒の詳細を確認';
+
+  @override
+  String get fixedPrivacyPolicy => 'プライバシーポリシー';
+
+  @override
+  String get fixedContactUs => 'お問い合わせ';
+
+  @override
+  String get fixedDeleteThisRecord => 'この記録を削除しますか？';
+
+  @override
+  String get fixedThisDeletesTheSavedSakeAndItsPhotosPlaces =>
+      '保存したお酒と、写真・場所・感想などの記録を削除します。この操作は取り消せません。';
+
+  @override
+  String get fixedReloadPhoto => '写真を読み込み直す';
+
+  @override
+  String get fixedTo => 'まで';
+
+  @override
+  String get fixedMySevenPicksLabel => '私の推し7本';
+
+  @override
+  String get fixedShareYourSevenFavoriteSakeWithEveryone =>
+      'あなたの好きな日本酒top7をみんなに教えてあげよう！';
+
+  @override
+  String get fixedAddYourPicksLabel => '推しを登録する';
+
+  @override
+  String get fixedBlockedUsers => 'ブロックしたユーザー';
+
+  @override
+  String get fixedYouHavenTBlockedAnyone => 'ブロックしたユーザーはいません。';
+
+  @override
+  String get fixedCouldNotLoadTheMapRetry => '地図を取得できませんでした。再試行';
+
+  @override
+  String get fixedOpenYourFullMap => 'あなたの地図を大きいマップで見る';
+
+  @override
+  String get fixedOpenFullMap => '大きいマップで見る';
+
+  @override
+  String get fixedYourPreferencesArenTSetYet => '好みはまだ設定されていません';
+
+  @override
+  String get fixedChooseSweetDryOrOtherTastesToSeeYour =>
+      '甘口・辛口などを選ぶと、あなたの好みマッチ度を表示できます。';
+
+  @override
+  String get fixedSetPreferences => '好みを選ぶ';
+
+  @override
+  String get fixedCouldNotLoadMatchScoresPleaseTryAgain =>
+      'マッチ度を取得できませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedContactAndReporting => 'お問い合わせ・通報について';
+
+  @override
+  String get fixedNoneOfTheseAddAsRead => 'この中にない・そのまま追加';
+
+  @override
+  String get fixedChooseYourSake => 'お酒えらび';
+
+  @override
+  String get fixedHowItWorks => '使い方';
+
+  @override
+  String get fixedComparisonCart => '比較カート';
+
+  @override
+  String get fixedTapForDetails => 'タップで詳しく';
+
+  @override
+  String get fixedRemove => '解除';
+
+  @override
+  String get fixedSakeActions => 'お酒の操作';
+
+  @override
+  String get fixedRemoveFromCart => 'カートから外す';
+
+  @override
+  String get fixedTasteProfileUnavailable => '味わい未取得';
+
+  @override
+  String get fixedChooseAMoodToSeeMatchScores => '気分を選ぶとマッチ度を表示';
+
+  @override
+  String get fixedScanToAdd => '撮影して追加';
+
+  @override
+  String get fixedAddFromPhotos => '写真から追加';
+
+  @override
+  String get fixedWhatKindOfSakeAreYouLookingFor => 'どんなお酒を選びたい？';
+
+  @override
+  String get fixedChooseOneFewer => '1本減らす';
+
+  @override
+  String get fixedChooseOneMore => '1本増やす';
+
+  @override
+  String get fixedIncludeLimitedEditions => '限定ものも気になる';
+
+  @override
+  String get fixedSeeRecommendations => 'この条件でおすすめを見る';
+
+  @override
+  String get fixedForMoreResultsUseAIAnalysisInTheTop =>
+      'さらに右上のAI解析から追加検索が可能です';
+
+  @override
+  String get fixedThatSNotSake => '日本酒じゃないじゃーん！';
+
+  @override
+  String get fixedPleasePhotographASakeLabel => '日本酒のラベルを撮影してね。';
+
+  @override
+  String get fixedAFaceWasDetected => '人の顔が検出されました';
+
+  @override
+  String get fixedPleaseRetakeThePhotoWithoutAnyFaces => '顔が写らないように撮影してください。';
+
+  @override
+  String get fixedSearchAgainWithThisPhoto => 'この写真でもう一度探す';
+
+  @override
+  String get fixedSearchByName => '名前から検索する';
+
+  @override
+  String get fixedYouCanAddOrEditPlacesNotesAndTaste =>
+      '場所や感想、味わいは後からでも追加・変更できます。';
+
+  @override
+  String get fixedNotes => 'ひとこと・感想';
+
+  @override
+  String get fixedSignInToScanLabels => 'ラベル撮影にはログインが必要です';
+
+  @override
+  String get fixedPleaseSignInToConsentToImageUseAnd =>
+      '撮影画像の利用同意と、画像・評価の管理のためログインしてください。';
+
+  @override
+  String get fixedHowYourPhotosAreUsed => '撮影画像の利用について';
+
+  @override
+  String get fixedLabelPhotosCapturedWithThisFeatureWillBeUsed =>
+      'この機能で撮影した酒瓶のラベル画像は、次の用途で必ず利用されます。';
+
+  @override
+  String get fixedDisplayToOtherUsersOnThisSakeSDetail =>
+      '・このお酒の詳細画面で、他のユーザーにも表示';
+
+  @override
+  String get fixedTrainingAndImprovingAILabelMatching => '・AIラベル照合機能の学習・精度向上';
+
+  @override
+  String get fixedPhotographOnlyTheBottleLabelAvoidFacesNamesAddresses =>
+      '人物の顔、氏名、住所、伝票などの個人情報が写らないよう、酒瓶のラベルだけを撮影してください。投稿後は、お酒の詳細画面から自分の画像を削除できます。ただし、削除前にAIの学習・精度向上に利用された結果を取り消すことはできません。';
+
+  @override
+  String get fixedAgreeAndScanALabel => '上記に同意してラベルを撮影する';
+
+  @override
+  String get fixedAgreeAndContinue => '同意して進む';
+
+  @override
+  String get fixedOurAppHasANewName => 'アプリ名変更のお知らせ！';
+
+  @override
+  String get fixedRemoveFromTheTimeline => 'タイムラインから削除しますか？';
+
+  @override
+  String get fixedYourSavedSakePhotosAndNotesWillRemainPosts =>
+      '保存したお酒・写真・感想などの記録は残ります。Xに投稿済みの内容は削除されません。';
+
+  @override
+  String get fixedRemovedFromTheTimeline => 'タイムラインから削除しました。';
+
+  @override
+  String get fixedCouldNotDeletePleaseTryAgain => '削除できませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedBlockThisUser => 'このユーザーをブロックしますか？';
+
+  @override
+  String get fixedYouWonTSeeThisUserSPostsYou =>
+      'このユーザーの投稿が表示されなくなります。マイページの設定から解除できます。';
+
+  @override
+  String get fixedBlock => 'ブロックする';
+
+  @override
+  String get fixedUserBlocked => 'ブロックしました。';
+
+  @override
+  String get fixedCouldNotBlockThisUserPleaseTryAgain =>
+      'ブロックできませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedRemoveFromTimeline => 'タイムラインから削除';
+
+  @override
+  String get fixedReportPost => '投稿を通報する';
+
+  @override
+  String get fixedBlockUser => 'ユーザーをブロックする';
+
+  @override
+  String get fixedUnderMaintenance => '現在メンテナンス中です';
+
+  @override
+  String get fixedNoPlacesOrNotesRecordedYet => '場所や感想はまだ記録されていません。';
+
+  @override
+  String get fixedYouVeRefreshedThisMonthSRecommendationsTryAgain =>
+      '今月の再選定は済んでいます。次回は来月お試しください。';
+
+  @override
+  String get fixedSetYourTastePreferencesFirst => '先に「好きなお酒の傾向」を登録してください。';
+
+  @override
+  String get fixedCouldNotRefreshRecommendations => 'おすすめの再選定に失敗しました。';
+
+  @override
+  String get fixedSakeYouMightLike => 'あなたが好きそうな日本酒';
+
+  @override
+  String get fixedHelp => 'ヘルプ';
+
+  @override
+  String get fixedReplayTutorial => 'もう一度チュートリアルを見る';
+
+  @override
+  String get fixedCouldNotSavePreferencesPleaseTryAgain =>
+      '好みを保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedCouldNotRemoveSavedSakePleaseTryAgain =>
+      '保存解除できませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedSortSavedSake => '保存酒の並び替え';
+
+  @override
+  String get fixedNewestFirst => '新しい順';
+
+  @override
+  String get fixedSetYourTastePreferencesToSeeRecommendationsYouCan =>
+      '「好きなお酒の傾向」を登録すると表示されます。おすすめは月1回入れ替えられます。';
+
+  @override
+  String get fixedAnalyzingYourTasteFromYourPicks => '推しのお酒から好みを解析しています…';
+
+  @override
+  String get fixedSaveAsMyPreferences => '好みに登録する';
+
+  @override
+  String get fixedSaving => '登録中…';
+
+  @override
+  String get fixedNoRecordsYet => 'まだ記録がありません';
+
+  @override
+  String get fixedAddNotesPlacesOrTasteDetailsToRevisitThem =>
+      '感想や場所、味わいを記録すると、ここで振り返れます。';
+
+  @override
+  String get fixedFavoritePlacesLabel => 'お気に入りのお店';
+
+  @override
+  String get fixedNoFavoritePlacesYet => 'お気に入りのお店はまだありません。';
+
+  @override
+  String get fixedSelectAPlaceOnTheMapAndTapThe => '地図でお店を選び、星を押すとここに保存できます。';
+
+  @override
+  String get fixedAddAPlaceToASakeRecordToSee => 'お酒に場所を登録すると\nここにピンが表示されます。';
+
+  @override
+  String get fixedSevenPicksFromPeopleWithSimilarTastes => 'この人と好みが近い人の推し7本';
+
+  @override
+  String get fixedClosestTaste => '好みが近い順';
+
+  @override
+  String get fixedSignatureThree => '不動の3本';
+
+  @override
+  String get fixedFourFavorites => '推し4本';
+
+  @override
+  String get fixedFromFourFavorites => '推し4本から';
+
+  @override
+  String get fixedPublish => '公開する';
+
+  @override
+  String get fixedMakePrivate => '非公開にする';
+
+  @override
+  String get fixedEditComment => 'ひとことを編集';
+
+  @override
+  String get fixedReorderOrSwapSlots => '順番・枠を入れ替える';
+
+  @override
+  String get fixedChooseAnotherSake => '別のお酒を選ぶ';
+
+  @override
+  String get fixedRemoveFromThisSlot => 'この枠から外す';
+
+  @override
+  String get fixedChooseASlotToSwap => '入れ替え先を選ぶ';
+
+  @override
+  String get fixedChooseYourFavoriteSake => '推しのお酒を選ぶ';
+
+  @override
+  String get fixedNoPublicPicksYet => '公開されている推しはまだありません。';
+
+  @override
+  String get fixedNoPicksAvailableForTasteComparisonYet =>
+      '好みを比較できる推しはまだありません。';
+
+  @override
+  String get fixedUnnamedSake => '名称未登録';
+
+  @override
+  String get fixedNoSavedSakeYet => '保存酒はまだありません。';
+
+  @override
+  String get fixedNoMatchingSavedSake => '一致する保存酒がありません。';
+
+  @override
+  String get fixedYourSelectedSakeCommentAndTastePreferencesYourMy =>
+      '選んだお酒とひとこと、あなたの好みの傾向（マイページのチャート）が公開されます。';
+
+  @override
+  String get fixedAddYourPicksLabelLabel => '推しを登録してね';
+
+  @override
+  String get fixedSAKEPEDIAIsNowSAKEMIKKEAllYourRecordsAre =>
+      'SAKEPEDIAは、SAKE MIKKEに名前が変わりました。これまでの記録はそのまま使えます。これからもよろしくお願いします。';
+
+  @override
+  String get fixedNoOtherProductsFromThisBrandYet => '同じ銘柄の他の商品はまだありません';
+
+  @override
+  String get fixedPleaseSignInAgain => 'ログインし直してください。';
+
+  @override
+  String get fixedCouldNotLoadYourRecordsPleaseTryAgain =>
+      '記録を読み込めませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedCouldNotSavePleaseTryAgain => '保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedChooseAPlaceThatCanBeShownOnThe => '地図に表示できるお店を選んでください。';
+
+  @override
+  String get fixedSavedOnThisDeviceYouCanRetrySyncingFrom =>
+      '端末に保存しました。同期は記録画面から再試行できます。';
+
+  @override
+  String get fixedNoRecordsAvailableToAddAPlaceTo => '場所を登録できる記録はありません';
+
+  @override
+  String get fixedCouldNotLoadThePhoto => '写真を読み込めませんでした';
+
+  @override
+  String get fixedAllPlaces => 'すべての店舗';
+
+  @override
+  String get fixedMyPlaces => '自分の登録';
+
+  @override
+  String get fixedCouldNotOpenTheMapPleaseTryAgain =>
+      '地図を開けませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedCouldNotLoadTheImage => '画像を読み込めませんでした。';
+
+  @override
+  String get fixedMenu => 'メニュー';
+
+  @override
+  String get fixedLoadingTasteProfile => '味わいプロフィールを取得中';
+
+  @override
+  String get fixedCouldNotLoadSakeDetailsPleaseTryAgainLater =>
+      'お酒の詳細を確認できませんでした。時間をおいて、もう一度お試しください。';
+
+  @override
+  String get fixedCouldNotRemoveThisItemPleaseTryAgain =>
+      '解除できませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedYourMap => 'あなたの地図';
+
+  @override
+  String get fixedWhichSakeWouldYouLikeToAdd => 'どのお酒を追加する？';
+
+  @override
+  String get fixedWhichSakeIsItLabel => 'どのお酒ですか？';
+
+  @override
+  String get fixedChooseYourSakeDemo => 'お酒えらび・デモ';
+
+  @override
+  String get fixedScanShelfCardsOrMenusOneAtATime => '説明カードやメニューを1件ずつ撮影';
+
+  @override
+  String get fixedCollectAndCompareSakeYouLike => '気になるお酒を集めて比較';
+
+  @override
+  String get fixedChooseYourMoodAndQuantityForRecommendations =>
+      '気分と本数を選んで、おすすめを確認';
+
+  @override
+  String get fixedScansCountTowardYourMenuAnalysisAllowanceTheCart =>
+      '読み取りはメニュー解析の利用回数に含まれます。カートは20本まで。写真はカートに保存しません。';
+
+  @override
+  String get fixedAIDescriptionsTasteProfilesAndMatchScoresAreEstimates =>
+      'AI推定の説明・味わい・マッチ度は参考情報です。限定品は説明の記載を参考にし、希少性を保証するものではありません。サンプルは架空の商品です。';
+
+  @override
+  String get fixedYourAccountHasChangedPleaseReopenThisScreen =>
+      'アカウントが変わりました。画面を開き直してください。';
+
+  @override
+  String get fixedSakeToTry => '気になるお酒';
+
+  @override
+  String get fixedRecommendationsForNow => '今のおすすめ';
+
+  @override
+  String get fixedHowManyWouldYouLike => '何本選ぶ？';
+
+  @override
+  String get fixedChooseTheMoodYouReIn => '飲みたい気分をひとつ選んでね';
+
+  @override
+  String get fixedRecentlyViewedSake => '最近見た日本酒';
+
+  @override
+  String get fixedSakeSuggestions => '候補の日本酒';
+
+  @override
+  String get fixedCanTFindItTryAIAnalysisInThe => '候補になければ右上のAI解析！';
+
+  @override
+  String get fixedCouldNotSaveToPhotosAllowPhotoAdditionsIn =>
+      '写真ライブラリに保存できませんでした。端末の設定で写真への追加を許可してください。解析は続けます。';
+
+  @override
+  String get fixedNoProductImage => '商品画像なし';
+
+  @override
+  String get fixedNoImage => '画像なし';
+
+  @override
+  String get fixedYouCanNoteThePlaceWhileYouWait => '場所だけ、先にメモできます。';
+
+  @override
+  String get fixedCouldNotLoadThePhotoUsageTerms => '撮影画像の利用条件を確認できませんでした。';
+
+  @override
+  String get fixedCouldNotSaveYourConsentPleaseTryAgain =>
+      '同意を保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedYourAccountHasChangedPleaseReopenTheScanner =>
+      'アカウントが変わりました。もう一度スキャンを開いてください。';
+
+  @override
+  String get fixedCheckingYourSavedSake => '保存件数を確認しています…';
+
+  @override
+  String get fixedNoScannedSakeYet => '調べたお酒はまだありません';
+
+  @override
+  String get fixedYourRecord => '記録した内容';
+
+  @override
+  String get fixedUnpublish => '公開を取り下げる';
+
+  @override
+  String get fixedEmptySlot => '空き枠';
+
+  @override
+  String get fixedCurrentlyPrivate => '現在は非公開';
+
+  @override
+  String get fixedYouVeAlreadySelectedThisSake => 'このお酒はすでに選んでいます。';
+
+  @override
+  String get fixedYourPicksAreNowPrivate => '公開を取り下げました。';
+
+  @override
+  String get fixedYourPicksHaveBeenSaved => '推しを保存しました。';
+
+  @override
+  String get fixedYourTastePreferencesHaveBeenSaved => '好みに登録しました。';
+
+  @override
+  String get fixedCouldNotSavePleaseTryAgainLabel => '登録できませんでした。もう一度お試しください。';
+
+  @override
+  String get fixedCouldNotAnalyzeYourTastePleaseTryAgainLater =>
+      '好みを解析できませんでした。時間をおいてお試しください。';
+
+  @override
+  String get fixedRefreshing => '更新中…';
+
+  @override
+  String get fixedRefreshPicks => '再選定';
+
+  @override
+  String get fixedSeeMore => 'もっとみる';
+
+  @override
+  String get fixedSorryForTheInterruptionPleaseTryAgainLater =>
+      'ご不便をおかけしています。しばらくしてからもう一度お試しください。';
+
+  @override
+  String get fixedStartWithAnalyze => 'まずは「解析」から';
+
+  @override
+  String get fixedSearchByNameOrFilters => '名前や条件で探す';
+
+  @override
+  String get fixedCollectStampsForSakeYouDiscover => '出会った銘柄を酒印に';
+
+  @override
+  String get fixedTheCommunityMap => 'みんなのマップ';
+
+  @override
+  String get fixedFindSakeToSuitYourTaste => '好みに合う一本を見つける';
+
+  @override
+  String get fixedAJourneyThroughSake => '日本酒を旅する';
+
+  @override
+  String get fixedUseScanALabelForBottlesOrScanA =>
+      '「ラベルを撮る」はボトル、「メニューを撮る」はお店のメニューへ。保存済みの写真は「写真から選ぶ」を使います。今は案内用の表示です。';
+
+  @override
+  String get fixedUseTheHomeSearchBarToFindSakeBy =>
+      'ホームの検索欄から、お酒の名前や条件で探せます。気になる一本の詳細を見てみましょう。';
+
+  @override
+  String get fixedCollectStampsFromSakeYouScanOrRecordBrowse =>
+      '自分で解析したお酒の詳細や、飲んだ記録から酒印を集められます。全国・県別で見返せます。';
+
+  @override
+  String get fixedFindPlacesWithRecordedSakeOnTheMapSwitch =>
+      'お酒が登録されたお店を地図で探せます。「すべての店舗」と「自分の登録」を切り替え、お酒の名前でも絞り込めます。';
+
+  @override
+  String get fixedViewSavedSakeFavoritesAndMenuHistoryTogetherAdd =>
+      '保存したお酒・お気に入り・メニュー解析履歴をまとめて確認。飲んだ感想や場所を残したり、好みの設定を変更したりできます。';
+
+  @override
+  String get fixedSetYourTastePreferencesInMyPageToPersonalize =>
+      'マイページで好きなお酒の傾向を設定すると、おすすめや好みマッチ度の参考になります。新しい一本を探すきっかけに。';
+
+  @override
+  String get fixedExploreTheSakeOthersHaveDiscoveredTapAPost =>
+      'みんなのお酒との出会いを見てみましょう。気になる投稿はタップして詳細へ。「もっと見る」で一覧を開けます。';
+
+  @override
+  String get fixedPinchToZoomThenTapAPrefectureToBrowse =>
+      '地図をピンチで拡大して県をタップ。銘柄・商品や県別の記録一覧を見られます。記録した商品数で県の色が変わり、10商品以上でオレンジになります。';
+
+  @override
+  String get fixedMakeEverySakeAMemory => '一杯の出会いを、日々の思い出に';
+
+  @override
+  String get fixedScanExploreAndRememberDiscoverYourNextFavoriteNLet =>
+      '撮って調べる。記録する。次の一本に出会う。\nSAKE MIKKEの使い方を、画面に沿ってご案内します。';
+
+  @override
+  String get fixedGetStarted => 'はじめる';
+
+  @override
+  String get fixedTakeATour => '使い方を見る';
+
+  @override
+  String get fixedYourSavedSakeFavoriteFlavorsAndMemoriesAllIn =>
+      '保存した一本も、好きな味も。\nあなたのお酒の記録を、ここにまとめます。';
+
+  @override
+  String get fixedProfileAndPoints => 'プロフィール・ポイント';
+
+  @override
+  String get fixedSavedSake => '保存したお酒';
+
+  @override
+  String get fixedMenuHistory => 'メニュー解析履歴';
+
+  @override
+  String get fixedManageYourProfileOrSignInHereTapYour =>
+      'プロフィールの設定やログインはこちらから。うらやま・マップ貢献ポイントやバッジは、タップすると詳しく確認できます。';
+
+  @override
+  String get fixedRevisitSakeYouVeScannedAndSavedTapA =>
+      'スキャンして保存したお酒を振り返れます。お酒をタップして、写真や飲んだ場所などの記録を確認しましょう。';
+
+  @override
+  String get fixedRevisitMenusYouVeScannedOpenAHistoryEntry =>
+      '撮影・解析したメニューを見返せます。履歴を開くと、お酒の詳細や好みマッチ度を確認できます。';
+
+  @override
+  String get fixedSeeSakeWithRecordedPlacesOnYourOwnMap =>
+      '場所を登録したお酒を、自分の地図で振り返れます。地図をタップすると「自分の登録」に絞った大きなマップが開きます。';
+
+  @override
+  String get fixedTapTheHeartOnSakeYouLikeToKeep =>
+      '気になるお酒はハートでお気に入りに。好きな一本をまとめて見返せます。';
+
+  @override
+  String get fixedAddAtLeastTwoFavoritesToAnalyzeYourTaste =>
+      'お気に入りを２つ以上登録すると「お気に入りからお酒診断」を使えます。好きな味を自分で入力することもでき、マッチ度やおすすめに反映されます。';
+
+  @override
+  String get fixedUpdatingCart => 'カートを更新中…';
+
+  @override
+  String get fixedFilter => '絞り込む';
+
+  @override
+  String get fixedRefineYourChoices => 'こだわりで絞り込む';
+
+  @override
+  String get fixedSurpriseMe => 'おまかせ';
+
+  @override
+  String get fixedCrispAndDry => 'すっきり辛口';
+
+  @override
+  String get fixedRichAndSavory => 'しっかり旨み';
+
+  @override
+  String get fixedGentleSweetness => 'やさしい甘み';
+
+  @override
+  String get fixedFreshAcidity => '爽やかな酸味';
+
+  @override
+  String get fixedCouldNotLoad => '取得できませんでした';
+
+  @override
+  String get fixedReloadLabel => 'もう一度読み込む';
+
+  @override
+  String get fixedYouVeReachedYourSavedSakeLimit => '保存酒の上限に達しました';
+
+  @override
+  String get fixedScanSakeYouDLikeToTry => '気になるお酒を撮ろう';
+
+  @override
+  String get fixedShelfCardsOrMenusBothWork => '説明カードも、メニューも。';
+
+  @override
+  String get fixedScan => '撮る';
+
+  @override
+  String get fixedCollect => '集める';
+
+  @override
+  String get fixedChoose => '選ぶ';
+
+  @override
+  String get fixedTryASample => 'サンプルで試す';
+
+  @override
+  String get fixedSignInToScanMenus => 'メニュー解析にはログインが必要です';
+
+  @override
+  String get fixedPleaseSignInToSaveAnalysisResultsAndTrack =>
+      '解析結果の保存と利用回数の管理のため、ログインしてください。';
+
+  @override
+  String get fixedLocationServicesAreOffTurnThemOnInSettings =>
+      '端末の位置情報がオフになっています。設定からオンにすると、近くのお店を探せます。';
+
+  @override
+  String get fixedAllowLocationAccessToFindPlacesNearby =>
+      '位置情報を許可すると、現在地の近くのお店を探せます。';
+
+  @override
+  String get fixedCouldNotGetYourLocationCheckYourConnectionAnd =>
+      '現在地を取得できませんでした。通信状況や位置情報の設定をご確認ください。';
+
+  @override
+  String get fixedAllowLocationAccess => '位置情報を許可する';
+
+  @override
+  String get fixedTryAgain => 'もう一度試す';
+
+  @override
+  String get fixedTasteMatch => '好みマッチ度';
+
+  @override
+  String get fixedTodaySMoodMatch => '今日の気分マッチ度';
 }

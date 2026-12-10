@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// お店のお気に入り一覧。保存操作の星と区別できる星＋リスト。
@@ -8,7 +9,7 @@ class VenueFavoritesAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: 'お気に入りのお店一覧',
+    tooltip: context.uiText('お気に入りのお店一覧'),
     onPressed: onPressed,
     icon: const SizedBox(
       width: 36,

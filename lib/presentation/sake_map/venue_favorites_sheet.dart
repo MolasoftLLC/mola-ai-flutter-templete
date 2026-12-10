@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../domain/repository/place_map_repository.dart';
@@ -70,7 +71,7 @@ class VenueFavoriteButton extends StatelessWidget {
                   icon: Icon(
                     selected ? Icons.star_rounded : Icons.star_border_rounded,
                   ),
-                  label: Text(selected ? '解除' : 'お気に入りに登録'),
+                  label: Text(selected ? context.uiText('解除') : 'お気に入りに登録'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFF143861),
                     iconColor: selected
@@ -122,7 +123,7 @@ class VenueHeaderActions extends StatelessWidget {
       FilledButton.icon(
         onPressed: onOpenMaps,
         icon: const Icon(Icons.open_in_new, size: 17),
-        label: const Text('マップで開く'),
+        label: Text(context.uiText('マップで開く')),
         style: FilledButton.styleFrom(
           backgroundColor: const Color(0xFF143861),
           foregroundColor: Colors.white,
@@ -197,10 +198,10 @@ class VenueFavoritesSheet extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'お気に入りのお店',
-                      style: TextStyle(
+                      context.uiText('お気に入りのお店'),
+                      style: const TextStyle(
                         color: _navy,
                         fontSize: 19,
                         fontWeight: FontWeight.w700,
@@ -209,7 +210,7 @@ class VenueFavoritesSheet extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: '閉じる',
+                    tooltip: context.uiText('閉じる'),
                     onPressed: () => Navigator.of(context).pop(),
                     style: IconButton.styleFrom(
                       foregroundColor: const Color(0xFF718094),
@@ -255,7 +256,7 @@ class VenueFavoritesSheet extends StatelessWidget {
                               ),
                               TextButton(
                                 onPressed: controller.reload,
-                                child: const Text('再試行'),
+                                child: Text(context.uiText('再試行')),
                               ),
                             ],
                           ),
@@ -264,31 +265,31 @@ class VenueFavoritesSheet extends StatelessWidget {
                     );
                   }
                   if (controller.venues.isEmpty) {
-                    return const Padding(
-                      padding: EdgeInsets.fromLTRB(28, 24, 28, 40),
+                    return Padding(
+                      padding: const EdgeInsets.fromLTRB(28, 24, 28, 40),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.star_border_rounded,
                             color: Color(0xFF9AA8B8),
                             size: 42,
                           ),
-                          SizedBox(height: 16),
+                          const SizedBox(height: 16),
                           Text(
-                            'お気に入りのお店はまだありません。',
+                            context.uiText('お気に入りのお店はまだありません。'),
                             textAlign: TextAlign.center,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: _navy,
                               fontWeight: FontWeight.w600,
                               fontSize: 15,
                             ),
                           ),
-                          SizedBox(height: 8),
+                          const SizedBox(height: 8),
                           Text(
-                            '地図でお店を選び、星を押すとここに保存できます。',
+                            context.uiText('地図でお店を選び、星を押すとここに保存できます。'),
                             textAlign: TextAlign.center,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: Color(0xFF718094),
                               fontSize: 13,
                               height: 1.7,
@@ -360,7 +361,7 @@ class VenueFavoritesSheet extends StatelessWidget {
             final primary = FilledButton.icon(
               onPressed: () => onShowVenue(venue),
               icon: const Icon(Icons.place_outlined, size: 18),
-              label: const Text('日本酒マップで見る'),
+              label: Text(context.uiText('日本酒マップで見る')),
               style: FilledButton.styleFrom(
                 backgroundColor: const Color(0xFFFFD84D),
                 foregroundColor: _navy,
@@ -381,7 +382,7 @@ class VenueFavoritesSheet extends StatelessWidget {
             final secondary = OutlinedButton.icon(
               onPressed: () => onOpenMaps(venue),
               icon: const Icon(Icons.open_in_new_rounded, size: 16),
-              label: const Text('Googleマップ'),
+              label: Text(context.uiText('Googleマップ')),
               style: OutlinedButton.styleFrom(
                 foregroundColor: _navy,
                 minimumSize: const Size(0, 46),

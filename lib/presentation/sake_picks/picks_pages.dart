@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'picks_editor.dart';
@@ -182,28 +183,36 @@ class _FeedState extends State<_Feed> {
         ? Center(
             child: Column(
               children: [
-                if (error != null) Text(error!, textAlign: TextAlign.center),
-                TextButton(onPressed: _load, child: const Text('読み込み直す')),
+                if (error != null)
+                  Text(context.uiText(error!), textAlign: TextAlign.center),
+                TextButton(
+                  onPressed: _load,
+                  child: Text(context.uiText('読み込み直す')),
+                ),
               ],
             ),
           )
         : lists.isEmpty
         ? Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-            child: Text(similar ? '好みを比較できる推しはまだありません。' : '公開されている推しはまだありません。'),
+            child: Text(
+              similar
+                  ? context.uiText('好みを比較できる推しはまだありません。')
+                  : context.uiText('公開されている推しはまだありません。'),
+            ),
           )
         : const SizedBox.shrink();
     if (widget.fullPage) {
       return Scaffold(
         backgroundColor: picksPaper,
         appBar: PrimaryAppBar(
-          title: 'みんなの推し7本',
+          title: context.uiText('みんなの推し7本'),
           actions: [
             TextButton.icon(
               onPressed: _openEditor,
               style: TextButton.styleFrom(foregroundColor: Colors.white),
               icon: const Icon(Icons.add, size: 18),
-              label: const Text('推しを登録'),
+              label: Text(context.uiText('推しを登録')),
             ),
           ],
         ),
@@ -212,9 +221,15 @@ class _FeedState extends State<_Feed> {
           children: [
             Center(
               child: SegmentedButton<bool>(
-                segments: const [
-                  ButtonSegment(value: false, label: Text('新着順')),
-                  ButtonSegment(value: true, label: Text('好みが近い順')),
+                segments: [
+                  ButtonSegment(
+                    value: false,
+                    label: Text(context.uiText('新着順')),
+                  ),
+                  ButtonSegment(
+                    value: true,
+                    label: Text(context.uiText('好みが近い順')),
+                  ),
                 ],
                 selected: {similar},
                 onSelectionChanged: (v) => _load(sort: v.single),
@@ -228,7 +243,10 @@ class _FeedState extends State<_Feed> {
               ),
             status,
             if (!busy && !failed && next != null)
-              TextButton(onPressed: _load, child: const Text('続きを見る')),
+              TextButton(
+                onPressed: _load,
+                child: Text(context.uiText('続きを見る')),
+              ),
           ],
         ),
       );
@@ -237,17 +255,19 @@ class _FeedState extends State<_Feed> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         HomeSectionTitle(
-          title: 'みんなの推し7本',
-          titleArt: Align(
-            alignment: Alignment.centerLeft,
-            child: Image.asset(
-              'assets/images/picks_community_heading.webp',
-              width: 200,
-              height: 58,
-              semanticLabel: 'みんなの推し7本',
-              fit: BoxFit.contain,
-            ),
-          ),
+          title: context.uiText('みんなの推し7本'),
+          titleArt: Localizations.localeOf(context).languageCode == 'en'
+              ? null
+              : Align(
+                  alignment: Alignment.centerLeft,
+                  child: Image.asset(
+                    'assets/images/picks_community_heading.webp',
+                    width: 200,
+                    height: 58,
+                    semanticLabel: context.uiText('みんなの推し7本'),
+                    fit: BoxFit.contain,
+                  ),
+                ),
           onMoreTap: () => Navigator.push(
             context,
             MaterialPageRoute<void>(
@@ -327,7 +347,9 @@ class _UserCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${picks.length}本',
+                    Localizations.localeOf(context).languageCode == 'en'
+                        ? '${picks.length} picks'
+                        : '${picks.length}本',
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
                   const Icon(Icons.chevron_right, size: 18, color: picksNavy),
@@ -336,7 +358,7 @@ class _UserCard extends StatelessWidget {
               const SizedBox(height: 12),
               if (homePreview || anchors.isNotEmpty) ...[
                 Text(
-                  anchors.isEmpty ? '推し4本から' : '不動の3本',
+                  context.uiText(anchors.isEmpty ? '推し4本から' : '不動の3本'),
                   style: Theme.of(
                     context,
                   ).textTheme.labelMedium?.copyWith(color: picksNavy),
@@ -390,7 +412,7 @@ class _UserCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '推し4本から',
+                            context.uiText('推し4本から'),
                             style: Theme.of(context).textTheme.labelSmall,
                           ),
                           Text(
@@ -489,7 +511,7 @@ class _PickProfilePageState extends State<PickProfilePage> {
       builder: (context, s) => Scaffold(
         backgroundColor: picksIndigo,
         appBar: PrimaryAppBar(
-          title: 'みんなの推し',
+          title: context.uiText('みんなの推し'),
           actions: [
             if (s.connectionState == ConnectionState.done &&
                 s.data?.isOwner == true &&
@@ -502,7 +524,7 @@ class _PickProfilePageState extends State<PickProfilePage> {
                     builder: (_) => PicksEditor(ownerUid: uid),
                   ),
                 ),
-                child: const Text('編集'),
+                child: Text(context.uiText('編集')),
               ),
           ],
         ),
@@ -525,7 +547,7 @@ class _PickProfilePageState extends State<PickProfilePage> {
             () => data = context.read<SakePicksRepository>().detail(widget.id),
           ),
           child: Text(
-            '${s.error ?? "取得できませんでした"}\nもう一度読み込む',
+            '${context.uiText(s.error?.toString() ?? "取得できませんでした")}\n${context.uiText("もう一度読み込む")}',
             textAlign: TextAlign.center,
           ),
         ),
@@ -535,10 +557,10 @@ class _PickProfilePageState extends State<PickProfilePage> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 40),
       children: [
-        const Text(
-          '至高の7本',
+        Text(
+          context.uiText('至高の7本'),
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             fontFamily: 'SakeSeal',
             color: Color(0xFFFAF2DE),
             fontSize: 38,
@@ -553,7 +575,9 @@ class _PickProfilePageState extends State<PickProfilePage> {
             const SizedBox(width: 8),
             Flexible(
               child: Text(
-                '${list.username}さんの推し',
+                Localizations.localeOf(context).languageCode == 'en'
+                    ? "${list.username}'s picks"
+                    : '${list.username}さんの推し',
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Color(0xFFE5DEC9), fontSize: 14),
               ),
@@ -562,10 +586,13 @@ class _PickProfilePageState extends State<PickProfilePage> {
         ),
         if (list.tasteProfile case final profile?) ...[
           const SizedBox(height: 20),
-          const Text(
-            '好みの傾向',
+          Text(
+            context.uiText('好みの傾向'),
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           PreferenceRadarChart(profile: profile, maxSize: 232),
         ],
@@ -581,11 +608,11 @@ class _PickProfilePageState extends State<PickProfilePage> {
         if (list.related.isNotEmpty) ...[
           const SizedBox(height: 24),
           const Divider(color: Color(0xFF47566A)),
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 12),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text(
-              'この人と好みが近い人の推し7本',
-              style: TextStyle(
+              context.uiText('この人と好みが近い人の推し7本'),
+              style: const TextStyle(
                 color: Color(0xFFFAF2DE),
                 fontWeight: FontWeight.bold,
                 fontSize: 17,
@@ -623,7 +650,9 @@ class _RelatedPickTile extends StatelessWidget {
         ),
         leading: PickPhoto(picks.first, width: 40, height: 48),
         title: Text(
-          '${list.username}さんの推し',
+          Localizations.localeOf(context).languageCode == 'en'
+              ? "${list.username}'s picks"
+              : '${list.username}さんの推し',
           style: const TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.w600,
@@ -656,19 +685,27 @@ class PicksIllustratedHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     header: true,
-    label: label,
+    label: context.uiText(label),
     excludeSemantics: true,
     child: Padding(
       padding: const EdgeInsets.only(top: 18, bottom: 8),
       child: Row(
         children: [
           Flexible(
-            child: Image.asset(
-              asset,
-              width: width,
-              height: width / 3,
-              fit: BoxFit.contain,
-            ),
+            child: Localizations.localeOf(context).languageCode == 'en'
+                ? Text(
+                    context.uiText(label),
+                    style: const TextStyle(
+                      color: Color(0xFFE5DEC9),
+                      fontSize: 24,
+                    ),
+                  )
+                : Image.asset(
+                    asset,
+                    width: width,
+                    height: width / 3,
+                    fit: BoxFit.contain,
+                  ),
           ),
           const SizedBox(width: 14),
           const Expanded(
@@ -788,7 +825,7 @@ class PickRow extends StatelessWidget {
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (!pick.available) const Text('現在は非公開のお酒です'),
+          if (!pick.available) Text(context.uiText('現在は非公開のお酒です')),
           if (pick.sake.brewery?.isNotEmpty == true)
             Text(
               pick.sake.brewery!,

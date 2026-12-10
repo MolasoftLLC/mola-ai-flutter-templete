@@ -210,7 +210,7 @@ class _SakeStampBookOpeningState extends State<SakeStampBookOpening>
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   const Text(
-                                    'SAKEPEDIA',
+                                    'SAKE MIKKE',
                                     style: TextStyle(
                                       color: Color(0xFFE3D3AC),
                                       fontSize: 11,

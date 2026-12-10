@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
@@ -97,13 +98,13 @@ class _MyMapPreviewState extends State<MyMapPreview> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              Icon(Icons.map_outlined, color: Colors.amber),
-              SizedBox(width: 10),
+              const Icon(Icons.map_outlined, color: Colors.amber),
+              const SizedBox(width: 10),
               Text(
-                'あなたの地図',
-                style: TextStyle(
+                context.uiText('あなたの地図'),
+                style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
@@ -123,9 +124,9 @@ class _MyMapPreviewState extends State<MyMapPreview> {
                   ? Center(
                       child: TextButton(
                         onPressed: _load,
-                        child: const Text(
-                          '地図を取得できませんでした。再試行',
-                          style: TextStyle(color: Colors.white),
+                        child: Text(
+                          context.uiText('地図を取得できませんでした。再試行'),
+                          style: const TextStyle(color: Colors.white),
                         ),
                       ),
                     )
@@ -134,19 +135,19 @@ class _MyMapPreviewState extends State<MyMapPreview> {
                       child: CircularProgressIndicator(color: Colors.amber),
                     )
                   : _venues.isEmpty
-                  ? const ColoredBox(
-                      color: Color(0xFF143861),
+                  ? ColoredBox(
+                      color: const Color(0xFF143861),
                       child: Center(
                         child: Text(
-                          'お酒に場所を登録すると\nここにピンが表示されます。',
+                          context.uiText('お酒に場所を登録すると\nここにピンが表示されます。'),
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.white70),
+                          style: const TextStyle(color: Colors.white70),
                         ),
                       ),
                     )
                   : Semantics(
                       button: true,
-                      label: 'あなたの地図を大きいマップで見る',
+                      label: context.uiText('あなたの地図を大きいマップで見る'),
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: _openMap,
@@ -199,9 +200,9 @@ class _MyMapPreviewState extends State<MyMapPreview> {
               ),
               onPressed: _openMap,
               icon: const Icon(Icons.open_in_full, size: 17),
-              label: const Text(
-                '大きいマップで見る',
-                style: TextStyle(fontWeight: FontWeight.bold),
+              label: Text(
+                context.uiText('大きいマップで見る'),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
           ),

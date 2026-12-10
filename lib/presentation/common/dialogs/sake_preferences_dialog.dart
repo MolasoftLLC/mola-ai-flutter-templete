@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -133,8 +134,12 @@ Future<bool> showSakePreferencesSelectionDialog({
                             setState(() => saving = false);
                             if (!saved) {
                               ScaffoldMessenger.of(dialogContext).showSnackBar(
-                                const SnackBar(
-                                  content: Text('好みを保存できませんでした。もう一度お試しください。'),
+                                SnackBar(
+                                  content: Text(
+                                    context.uiText(
+                                      '好みを保存できませんでした。もう一度お試しください。',
+                                    ),
+                                  ),
                                 ),
                               );
                               return;

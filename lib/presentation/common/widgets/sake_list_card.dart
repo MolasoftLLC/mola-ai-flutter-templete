@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import '../../../common/sake/taste_match.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -146,13 +147,13 @@ class _ProfileUnavailable extends StatelessWidget {
   const _ProfileUnavailable();
 
   @override
-  Widget build(BuildContext context) => const SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     height: 92,
     child: Align(
       alignment: Alignment.centerLeft,
       child: Text(
-        '味わいプロフィールを取得中',
-        style: TextStyle(color: _muted, fontSize: 12),
+        context.uiText('味わいプロフィールを取得中'),
+        style: const TextStyle(color: _muted, fontSize: 12),
       ),
     ),
   );

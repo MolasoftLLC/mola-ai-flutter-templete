@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Answers remain a draft until the user confirms the record form.
@@ -77,7 +78,7 @@ class _ScanRecordQuestionsState extends State<ScanRecordQuestions> {
         ),
         const SizedBox(height: 6),
         Text(
-          '場所だけ、先にメモできます。',
+          context.uiText('場所だけ、先にメモできます。'),
           style: TextStyle(color: ink.withValues(alpha: .8), fontSize: 13),
         ),
         const SizedBox(height: 16),

@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:async';
 import 'dart:io';
@@ -109,16 +110,21 @@ class _TimelinePageContentState extends State<_TimelinePageContent> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('タイムラインから削除しますか？'),
-        content: const Text('保存したお酒・写真・感想などの記録は残ります。Xに投稿済みの内容は削除されません。'),
+        title: Text(context.uiText('タイムラインから削除しますか？')),
+        content: Text(
+          context.uiText('保存したお酒・写真・感想などの記録は残ります。Xに投稿済みの内容は削除されません。'),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('キャンセル'),
+            child: Text(context.uiText('キャンセル')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('削除', style: TextStyle(color: Colors.red)),
+            child: Text(
+              context.uiText('削除'),
+              style: const TextStyle(color: Colors.red),
+            ),
           ),
         ],
       ),
@@ -132,12 +138,15 @@ class _TimelinePageContentState extends State<_TimelinePageContent> {
       if (!mounted) return;
       if (!success) throw StateError('投稿を削除できませんでした。');
       context.read<TimelinePageNotifier>().removePost(id);
-      SnackBarUtils.showInfoSnackBar(context, message: 'タイムラインから削除しました。');
+      SnackBarUtils.showInfoSnackBar(
+        context,
+        message: context.uiText('タイムラインから削除しました。'),
+      );
     } catch (_) {
       if (mounted) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '削除できませんでした。もう一度お試しください。',
+          message: context.uiText('削除できませんでした。もう一度お試しください。'),
         );
       }
     } finally {
@@ -458,7 +467,7 @@ class _TimelinePageContentState extends State<_TimelinePageContent> {
               MaterialPageRoute(
                 builder: (_) => Scaffold(
                   backgroundColor: const Color(0xFF1D3567),
-                  appBar: const PrimaryAppBar(title: '日本酒検索'),
+                  appBar: PrimaryAppBar(title: context.uiText('日本酒検索')),
                   body: SingleChildScrollView(
                     padding: const EdgeInsets.all(20),
                     child: MasterSakeSearchPanel(initialQuery: normalizedName),
@@ -520,7 +529,9 @@ class _TimelinePageContentState extends State<_TimelinePageContent> {
             }
             if (!changed) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('保存状態を変更できませんでした。もう一度お試しください。')),
+                SnackBar(
+                  content: Text(context.uiText('保存状態を変更できませんでした。もう一度お試しください。')),
+                ),
               );
               return;
             }
@@ -605,18 +616,18 @@ class _TimelinePageContentState extends State<_TimelinePageContent> {
                 final confirmed = await showDialog<bool>(
                   context: context,
                   builder: (context) => AlertDialog(
-                    title: const Text('このユーザーをブロックしますか？'),
-                    content: const Text(
-                      'このユーザーの投稿が表示されなくなります。マイページの設定から解除できます。',
+                    title: Text(context.uiText('このユーザーをブロックしますか？')),
+                    content: Text(
+                      context.uiText('このユーザーの投稿が表示されなくなります。マイページの設定から解除できます。'),
                     ),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context, false),
-                        child: const Text('キャンセル'),
+                        child: Text(context.uiText('キャンセル')),
                       ),
                       TextButton(
                         onPressed: () => Navigator.pop(context, true),
-                        child: const Text('ブロックする'),
+                        child: Text(context.uiText('ブロックする')),
                       ),
                     ],
                   ),
@@ -627,13 +638,13 @@ class _TimelinePageContentState extends State<_TimelinePageContent> {
                   if (context.mounted)
                     SnackBarUtils.showInfoSnackBar(
                       context,
-                      message: 'ブロックしました。',
+                      message: context.uiText('ブロックしました。'),
                     );
                 } catch (_) {
                   if (context.mounted)
                     SnackBarUtils.showWarningSnackBar(
                       context,
-                      message: 'ブロックできませんでした。もう一度お試しください。',
+                      message: context.uiText('ブロックできませんでした。もう一度お試しください。'),
                     );
                 }
               },
@@ -1067,7 +1078,7 @@ class _TimelineSakeCardState extends State<TimelineSakeCard> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(24),
                       child: IconButton(
-                        tooltip: 'タイムラインから削除',
+                        tooltip: context.uiText('タイムラインから削除'),
                         onPressed: widget.isDeleting ? null : widget.onDelete,
                         icon: widget.isDeleting
                             ? const SizedBox.square(
@@ -1102,14 +1113,16 @@ class _TimelineSakeCardState extends State<TimelineSakeCard> {
                                         leading: const Icon(
                                           Icons.flag_outlined,
                                         ),
-                                        title: const Text('投稿を通報する'),
+                                        title: Text(context.uiText('投稿を通報する')),
                                         onTap: () =>
                                             Navigator.pop(context, 'report'),
                                       ),
                                       if (widget.onBlock != null)
                                         ListTile(
                                           leading: const Icon(Icons.block),
-                                          title: const Text('ユーザーをブロックする'),
+                                          title: Text(
+                                            context.uiText('ユーザーをブロックする'),
+                                          ),
                                           onTap: () =>
                                               Navigator.pop(context, 'block'),
                                         ),

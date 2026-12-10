@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../domain/notifier/auth/auth_notifier.dart';
@@ -63,9 +64,9 @@ class _PickTasteAnalysisDialogState extends State<PickTasteAnalysisDialog> {
           canPop: !saving,
           child: AlertDialog(
             scrollable: true,
-            title: const Text(
-              '推しから見たあなたの好み',
-              style: TextStyle(
+            title: Text(
+              context.uiText('推しから見たあなたの好み'),
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: Color(0xFF1D3567),
@@ -74,7 +75,7 @@ class _PickTasteAnalysisDialogState extends State<PickTasteAnalysisDialog> {
             content: SizedBox(
               width: 320,
               child: !owner
-                  ? const Text('ログイン状態が変わりました。')
+                  ? Text(context.uiText('ログイン状態が変わりました。'))
                   : result != null
                   ? Column(
                       mainAxisSize: MainAxisSize.min,
@@ -114,21 +115,21 @@ class _PickTasteAnalysisDialogState extends State<PickTasteAnalysisDialog> {
                   ? Text(
                       error is PicksException
                           ? error.message
-                          : '好みを解析できませんでした。時間をおいてお試しください。',
+                          : context.uiText('好みを解析できませんでした。時間をおいてお試しください。'),
                     )
-                  : const Column(
+                  : Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        CircularProgressIndicator(),
-                        SizedBox(height: 12),
-                        Text('推しのお酒から好みを解析しています…'),
+                        const CircularProgressIndicator(),
+                        const SizedBox(height: 12),
+                        Text(context.uiText('推しのお酒から好みを解析しています…')),
                       ],
                     ),
             ),
             actions: [
               TextButton(
                 onPressed: saving ? null : () => Navigator.pop(context),
-                child: const Text('閉じる'),
+                child: Text(context.uiText('閉じる')),
               ),
               if (result != null)
                 FilledButton(
@@ -136,7 +137,9 @@ class _PickTasteAnalysisDialogState extends State<PickTasteAnalysisDialog> {
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFF1D3567),
                   ),
-                  child: Text(saving ? '登録中…' : '好みに登録する'),
+                  child: Text(
+                    saving ? context.uiText('登録中…') : context.uiText('好みに登録する'),
+                  ),
                 ),
             ],
           ),

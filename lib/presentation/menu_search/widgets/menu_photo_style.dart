@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -32,12 +33,17 @@ abstract final class MenuPhotoStyle {
         leadingWidth: 60,
         leading: onBack == null
             ? null
-            : IconButton(
-                tooltip: '戻る',
-                onPressed: onBack,
-                icon: const MenuPhotoIcon('back', size: 24),
+            : Builder(
+                builder: (context) => IconButton(
+                  tooltip: context.uiText('戻る'),
+                  onPressed: onBack,
+                  icon: const MenuPhotoIcon('back', size: 24),
+                ),
               ),
-        title: Text(title, style: text(20, bold: true)),
+        title: Builder(
+          builder: (context) =>
+              Text(context.uiText(title), style: text(20, bold: true)),
+        ),
         actions: const [SizedBox(width: 60)],
       );
 }
@@ -102,7 +108,9 @@ class MenuPhotoButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (icon != null) ...[MenuPhotoIcon(icon!), const SizedBox(width: 8)],
-          Flexible(child: Text(label, textAlign: TextAlign.center)),
+          Flexible(
+            child: Text(context.uiText(label), textAlign: TextAlign.center),
+          ),
         ],
       ),
     ),

@@ -1,3 +1,4 @@
+import '../common/widgets/sake_brand_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -129,15 +130,13 @@ class _OnboardingPrompt extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Center(
-                  child: Image.asset('assets/images/sake_logo.png', height: 96),
-                ),
+                const Center(child: const SakeBrandLogo(size: 96)),
                 const SizedBox(height: 24),
                 Center(
                   child: Text(
                     context.l10n.welcomeTitle,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -147,7 +146,7 @@ class _OnboardingPrompt extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   context.l10n.welcomeDescription,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 14,
                     height: 1.6,
@@ -195,7 +194,7 @@ class _OnboardingPrompt extends StatelessWidget {
                           )
                         : Text(
                             context.l10n.loginOrRegisterWithEmail,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 16,
                             ),
@@ -209,7 +208,7 @@ class _OnboardingPrompt extends StatelessWidget {
                     onPressed: onSkip,
                     child: Text(
                       context.l10n.continueAsGuest,
-                      style: TextStyle(color: Colors.white70),
+                      style: const TextStyle(color: Colors.white70),
                     ),
                   ),
                 ),
@@ -218,7 +217,7 @@ class _OnboardingPrompt extends StatelessWidget {
                   alignment: Alignment.center,
                   child: Text(
                     context.l10n.loginLaterHint,
-                    style: TextStyle(color: Colors.white38, fontSize: 12),
+                    style: const TextStyle(color: Colors.white38, fontSize: 12),
                   ),
                 ),
               ],

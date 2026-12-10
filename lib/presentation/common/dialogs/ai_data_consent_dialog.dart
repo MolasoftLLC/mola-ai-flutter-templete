@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -39,7 +40,9 @@ Future<bool> ensureAiDataConsent(BuildContext context) async {
                 ),
                 mode: LaunchMode.externalApplication,
               ),
-              child: Text(english ? 'Privacy policy' : 'プライバシーポリシー'),
+              child: Text(
+                english ? 'Privacy policy' : context.uiText('プライバシーポリシー'),
+              ),
             ),
           ],
         ),
@@ -47,11 +50,13 @@ Future<bool> ensureAiDataConsent(BuildContext context) async {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text(english ? 'Cancel' : 'キャンセル'),
+          child: Text(english ? 'Cancel' : context.uiText('キャンセル')),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(dialogContext, true),
-          child: Text(english ? 'Agree and continue' : '同意して進む'),
+          child: Text(
+            english ? 'Agree and continue' : context.uiText('同意して進む'),
+          ),
         ),
       ],
     ),

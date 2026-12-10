@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../domain/repository/saved_sake_sync_repository.dart';
@@ -35,7 +36,7 @@ class _BlockedUsersDialogState extends State<BlockedUsersDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('ブロックしたユーザー'),
+    title: Text(context.uiText('ブロックしたユーザー')),
     content: SizedBox(
       width: double.maxFinite,
       child: _error != null
@@ -43,13 +44,16 @@ class _BlockedUsersDialogState extends State<BlockedUsersDialog> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(_error!),
-                TextButton(onPressed: _load, child: const Text('再試行')),
+                TextButton(
+                  onPressed: _load,
+                  child: Text(context.uiText('再試行')),
+                ),
               ],
             )
           : _users == null
           ? const Center(heightFactor: 2, child: CircularProgressIndicator())
           : _users!.isEmpty
-          ? const Text('ブロックしたユーザーはいません。')
+          ? Text(context.uiText('ブロックしたユーザーはいません。'))
           : ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 400),
               child: ListView(
@@ -72,13 +76,16 @@ class _BlockedUsersDialogState extends State<BlockedUsersDialog> {
                                     if (mounted)
                                       setState(() => _users!.remove(user));
                                   } catch (_) {
+                                    if (!context.mounted) return;
                                     if (mounted)
                                       ScaffoldMessenger.of(
                                         context,
                                       ).showSnackBar(
-                                        const SnackBar(
+                                        SnackBar(
                                           content: Text(
-                                            '解除できませんでした。もう一度お試しください。',
+                                            context.uiText(
+                                              '解除できませんでした。もう一度お試しください。',
+                                            ),
                                           ),
                                         ),
                                       );
@@ -87,7 +94,11 @@ class _BlockedUsersDialogState extends State<BlockedUsersDialog> {
                                       setState(() => _pending = null);
                                   }
                                 },
-                          child: Text(_pending == user['id'] ? '解除中…' : '解除'),
+                          child: Text(
+                            _pending == user['id']
+                                ? '解除中…'
+                                : context.uiText('解除'),
+                          ),
                         ),
                       ),
                     )
@@ -98,7 +109,7 @@ class _BlockedUsersDialogState extends State<BlockedUsersDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('閉じる'),
+        child: Text(context.uiText('閉じる')),
       ),
     ],
   );

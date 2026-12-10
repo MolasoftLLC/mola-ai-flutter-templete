@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -52,21 +53,29 @@ class _MyPicksPreviewState extends State<MyPicksPreview> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.bookmarks_outlined, color: Colors.amber, size: 24),
-                  SizedBox(width: 12),
+                  const Icon(
+                    Icons.bookmarks_outlined,
+                    color: Colors.amber,
+                    size: 24,
+                  ),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'わたしの推し7本',
-                      style: TextStyle(
+                      context.uiText('わたしの推し7本'),
+                      style: const TextStyle(
                         fontSize: 16,
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
-                  Icon(Icons.chevron_right, color: Colors.white70, size: 22),
+                  const Icon(
+                    Icons.chevron_right,
+                    color: Colors.white70,
+                    size: 22,
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -138,7 +147,7 @@ class _MyPicksPreviewState extends State<MyPicksPreview> {
                             _picks = _repository!.mine();
                           }),
                           icon: const Icon(Icons.refresh, size: 16),
-                          label: const Text('写真を読み込み直す'),
+                          label: Text(context.uiText('写真を読み込み直す')),
                           style: TextButton.styleFrom(
                             foregroundColor: Colors.white70,
                           ),

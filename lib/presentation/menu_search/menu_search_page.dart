@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'widgets/menu_sake_search_sheet.dart';
 import '../../domain/eintities/response/sake_menu_recognition_response/sake_menu_recognition_response.dart';
 import '../sake_scan/sake_scan_page.dart';
@@ -513,9 +514,11 @@ class _MenuSearchPageState extends State<MenuSearchPage> {
                                         ScaffoldMessenger.of(
                                           context,
                                         ).showSnackBar(
-                                          const SnackBar(
+                                          SnackBar(
                                             content: Text(
-                                              '保存状態を変更できませんでした。もう一度お試しください。',
+                                              context.uiText(
+                                                '保存状態を変更できませんでした。もう一度お試しください。',
+                                              ),
                                             ),
                                           ),
                                         );

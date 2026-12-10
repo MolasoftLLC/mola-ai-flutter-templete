@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -211,9 +212,9 @@ class _UnlinkedSavedSakePageState extends State<UnlinkedSavedSakePage> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'どの日本酒ですか？',
-                  style: TextStyle(
+                Text(
+                  context.uiText('どの日本酒ですか？'),
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF143861),
@@ -269,14 +270,14 @@ class _UnlinkedSavedSakePageState extends State<UnlinkedSavedSakePage> {
                     backgroundColor: const Color(0xFFFFD54F),
                     foregroundColor: const Color(0xFF143861),
                   ),
-                  child: const Text('はい、この日本酒です'),
+                  child: Text(context.uiText('はい、この日本酒です')),
                 ),
                 TextButton(
                   onPressed: () {
                     Navigator.pop(sheetContext);
                     setState(() => _failed = true);
                   },
-                  child: const Text('該当する日本酒がありません'),
+                  child: Text(context.uiText('該当する日本酒がありません')),
                 ),
               ],
             ),
@@ -299,7 +300,7 @@ class _UnlinkedSavedSakePageState extends State<UnlinkedSavedSakePage> {
         );
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: const PrimaryAppBar(title: 'お酒の詳細を確認'),
+      appBar: PrimaryAppBar(title: context.uiText('お酒の詳細を確認')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -356,11 +357,11 @@ class _UnlinkedSavedSakePageState extends State<UnlinkedSavedSakePage> {
               ),
             ),
             if (_failed)
-              const Padding(
-                padding: EdgeInsets.only(top: 16),
+              Padding(
+                padding: const EdgeInsets.only(top: 16),
                 child: Text(
-                  'お酒の詳細を確認できませんでした。時間をおいて、もう一度お試しください。',
-                  style: TextStyle(color: Color(0xFF647184)),
+                  context.uiText('お酒の詳細を確認できませんでした。時間をおいて、もう一度お試しください。'),
+                  style: const TextStyle(color: Color(0xFF647184)),
                 ),
               ),
           ],

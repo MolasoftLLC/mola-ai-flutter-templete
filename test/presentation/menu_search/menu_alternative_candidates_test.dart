@@ -7,6 +7,7 @@ import 'package:mola_gemini_flutter_template/l10n/generated/app_localizations.da
 import 'package:mola_gemini_flutter_template/presentation/menu_search/widgets/menu_alternative_candidates.dart';
 
 Widget host(Widget child) => MaterialApp(
+  locale: const Locale('ja'),
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   home: Scaffold(body: child),

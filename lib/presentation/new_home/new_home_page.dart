@@ -1,3 +1,5 @@
+import '../common/widgets/sake_brand_logo.dart';
+import '../../common/localization/fixed_ui_localizations.dart';
 export '../common/widgets/sake_card_rail.dart' show preferredSakeCardImagePath;
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 
@@ -567,19 +569,22 @@ class _HomeRecommendationsState extends State<_HomeRecommendations> {
       if (mounted) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '今月の再選定は済んでいます。次回は来月お試しください。',
+          message: context.uiText('今月の再選定は済んでいます。次回は来月お試しください。'),
         );
       }
     } on MissingTasteProfileException {
       if (mounted) {
         SnackBarUtils.showWarningSnackBar(
           context,
-          message: '先に「好きなお酒の傾向」を登録してください。',
+          message: context.uiText('先に「好きなお酒の傾向」を登録してください。'),
         );
       }
     } catch (_) {
       if (mounted) {
-        SnackBarUtils.showWarningSnackBar(context, message: 'おすすめの再選定に失敗しました。');
+        SnackBarUtils.showWarningSnackBar(
+          context,
+          message: context.uiText('おすすめの再選定に失敗しました。'),
+        );
       }
     } finally {
       if (mounted) setState(() => _isRefreshing = false);
@@ -611,18 +616,21 @@ class _HomeRecommendationsState extends State<_HomeRecommendations> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HomeSectionTitle(
-                  title: 'あなたが好きそうな日本酒',
+                  title: context.uiText('あなたが好きそうな日本酒'),
                   japaneseTitleAsset:
                       'assets/images/home_heading_recommendations.webp',
                   onMoreTap: sakes.isEmpty ? null : _refresh,
                   actionLabel: _isRefreshing ? '更新中…' : '再選定',
                   actionAsButton: true,
                 ),
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(29, 4, 20, 0),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(29, 4, 20, 0),
                   child: Text(
-                    '「好きなお酒の傾向」を登録すると表示されます。おすすめは月1回入れ替えられます。',
-                    style: TextStyle(color: Color(0xFF777777), fontSize: 13),
+                    context.uiText('「好きなお酒の傾向」を登録すると表示されます。おすすめは月1回入れ替えられます。'),
+                    style: const TextStyle(
+                      color: Color(0xFF777777),
+                      fontSize: 13,
+                    ),
                   ),
                 ),
                 if (snapshot.connectionState != ConnectionState.done)
@@ -722,26 +730,21 @@ class _HomeHeader extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                Image.asset(
-                  'assets/images/sake_logo.png',
-                  width: 66,
-                  height: 66,
-                  fit: BoxFit.contain,
-                ),
+                const SakeBrandLogo(size: 66),
                 Positioned(
                   right: 8,
                   child: PopupMenuButton<String>(
-                    tooltip: 'ヘルプ',
+                    tooltip: context.uiText('ヘルプ'),
                     icon: const Icon(
                       Icons.help_outline_rounded,
                       color: Color(0xFFFFD166),
                       size: 25,
                     ),
                     onSelected: (_) => onTutorialTap(),
-                    itemBuilder: (_) => const [
+                    itemBuilder: (_) => [
                       PopupMenuItem(
                         value: 'tutorial',
-                        child: Text('もう一度チュートリアルを見る'),
+                        child: Text(context.uiText('もう一度チュートリアルを見る')),
                       ),
                     ],
                   ),

@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'menu_action_button.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -81,7 +82,7 @@ class _MenuAlternativeCandidatesState extends State<MenuAlternativeCandidates> {
     children: [
       MenuActionButton(
         dark: widget.dark,
-        label: 'この銘柄の他の候補',
+        label: context.uiText('この銘柄の他の候補'),
         icon: Icons.grid_view_rounded,
         trailing: _open ? Icons.expand_less : Icons.expand_more,
         onPressed: () {
@@ -126,18 +127,21 @@ class _MenuAlternativeCandidatesState extends State<MenuAlternativeCandidates> {
               if (_failed)
                 TextButton(
                   onPressed: _load,
-                  child: const Text('取得できませんでした。再試行'),
+                  child: Text(context.uiText('取得できませんでした。再試行')),
                 ),
               if (_loaded && _sakes.isEmpty && !_loading && !_failed)
-                const Padding(
-                  padding: EdgeInsets.all(12),
+                Padding(
+                  padding: const EdgeInsets.all(12),
                   child: Text(
-                    '同じ銘柄の他の商品はまだありません',
-                    style: TextStyle(color: Colors.blueGrey),
+                    context.uiText('同じ銘柄の他の商品はまだありません'),
+                    style: const TextStyle(color: Colors.blueGrey),
                   ),
                 ),
               if (_cursor != null && !_loading && !_failed)
-                TextButton(onPressed: _load, child: const Text('もっと見る')),
+                TextButton(
+                  onPressed: _load,
+                  child: Text(context.uiText('もっと見る')),
+                ),
             ],
           ),
         ),

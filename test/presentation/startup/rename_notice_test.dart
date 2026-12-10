@@ -1,3 +1,4 @@
+import 'package:mola_gemini_flutter_template/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,7 +14,13 @@ void main() {
     await prepareRenameNotice();
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
-      MaterialApp(key: UniqueKey(), home: const Scaffold()),
+      MaterialApp(
+        locale: const Locale('ja'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        key: UniqueKey(),
+        home: const Scaffold(),
+      ),
     );
     final context = tester.element(find.byType(Scaffold));
     if (!context.mounted) return;

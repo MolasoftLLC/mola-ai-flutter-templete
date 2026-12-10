@@ -4013,7 +4013,7 @@ abstract class AppLocalizations {
   /// No description provided for @sakeDetailAsAnAmazonAssociateSAKEPEDIAEarnsFrom.
   ///
   /// In ja, this message translates to:
-  /// **'Amazonのアソシエイトとして、SAKEPEDIAは適格販売により収入を得ています。'**
+  /// **'Amazonのアソシエイトとして、SAKE MIKKEは適格販売により収入を得ています。'**
   String get sakeDetailAsAnAmazonAssociateSAKEPEDIAEarnsFrom;
 
   /// No description provided for @sakeDetailFindNearbyPlacesServingThisSake.
@@ -4909,6 +4909,1632 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'バランス'**
   String get sakeDetailBalanced;
+
+  /// No description provided for @fixedUseTheSelectedSakeForThisMenuItem.
+  ///
+  /// In ja, this message translates to:
+  /// **'選んだお酒を、このメニューの結果に反映します。'**
+  String get fixedUseTheSelectedSakeForThisMenuItem;
+
+  /// No description provided for @fixedSearchByBrandOrProductName.
+  ///
+  /// In ja, this message translates to:
+  /// **'銘柄・商品名で検索'**
+  String get fixedSearchByBrandOrProductName;
+
+  /// No description provided for @fixedSearchFailedPleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'検索できませんでした。もう一度お試しください。'**
+  String get fixedSearchFailedPleaseTryAgain;
+
+  /// No description provided for @fixedSelect.
+  ///
+  /// In ja, this message translates to:
+  /// **'選択'**
+  String get fixedSelect;
+
+  /// No description provided for @fixedOtherOptionsFromThisBrand.
+  ///
+  /// In ja, this message translates to:
+  /// **'この銘柄の他の候補'**
+  String get fixedOtherOptionsFromThisBrand;
+
+  /// No description provided for @fixedCouldNotLoadRetry.
+  ///
+  /// In ja, this message translates to:
+  /// **'取得できませんでした。再試行'**
+  String get fixedCouldNotLoadRetry;
+
+  /// No description provided for @fixedDiscoverSakeByRegionAndFlavor.
+  ///
+  /// In ja, this message translates to:
+  /// **'産地と味わいから、気になる日本酒を探せます。'**
+  String get fixedDiscoverSakeByRegionAndFlavor;
+
+  /// No description provided for @fixedNoSakeMatchedYourFiltersTryBroadeningYourSearch.
+  ///
+  /// In ja, this message translates to:
+  /// **'条件に合う日本酒が見つかりませんでした。条件を少しゆるめてお試しください。'**
+  String get fixedNoSakeMatchedYourFiltersTryBroadeningYourSearch;
+
+  /// No description provided for @fixedYourTasteBasedOnYourPicks.
+  ///
+  /// In ja, this message translates to:
+  /// **'推しから見たあなたの好み'**
+  String get fixedYourTasteBasedOnYourPicks;
+
+  /// No description provided for @fixedYourSignInStatusHasChanged.
+  ///
+  /// In ja, this message translates to:
+  /// **'ログイン状態が変わりました。'**
+  String get fixedYourSignInStatusHasChanged;
+
+  /// No description provided for @fixedDiscardYourChanges.
+  ///
+  /// In ja, this message translates to:
+  /// **'編集内容を破棄しますか？'**
+  String get fixedDiscardYourChanges;
+
+  /// No description provided for @fixedKeepEditing.
+  ///
+  /// In ja, this message translates to:
+  /// **'編集を続ける'**
+  String get fixedKeepEditing;
+
+  /// No description provided for @fixedDiscard.
+  ///
+  /// In ja, this message translates to:
+  /// **'破棄する'**
+  String get fixedDiscard;
+
+  /// No description provided for @fixedEditPicks.
+  ///
+  /// In ja, this message translates to:
+  /// **'推しを編集'**
+  String get fixedEditPicks;
+
+  /// No description provided for @fixedMySevenPicks.
+  ///
+  /// In ja, this message translates to:
+  /// **'わたしの推し7本'**
+  String get fixedMySevenPicks;
+
+  /// No description provided for @fixedReloadPicks.
+  ///
+  /// In ja, this message translates to:
+  /// **'推しを読み込み直す'**
+  String get fixedReloadPicks;
+
+  /// No description provided for @fixedAnalyzeTasteFromPicks.
+  ///
+  /// In ja, this message translates to:
+  /// **'推しから好みを解析'**
+  String get fixedAnalyzeTasteFromPicks;
+
+  /// No description provided for @fixedYourPublicComment.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開するひとこと'**
+  String get fixedYourPublicComment;
+
+  /// No description provided for @fixedConfirm.
+  ///
+  /// In ja, this message translates to:
+  /// **'決定'**
+  String get fixedConfirm;
+
+  /// No description provided for @fixedChooseFromSavedSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存酒から選ぶ'**
+  String get fixedChooseFromSavedSake;
+
+  /// No description provided for @fixedFilterSavedSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存酒を絞り込む'**
+  String get fixedFilterSavedSake;
+
+  /// No description provided for @fixedSearchAndChooseAProduct.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品を検索して選択'**
+  String get fixedSearchAndChooseAProduct;
+
+  /// No description provided for @fixedSelected.
+  ///
+  /// In ja, this message translates to:
+  /// **'選択済み'**
+  String get fixedSelected;
+
+  /// No description provided for @fixedSearchAllSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'すべてのお酒から探す'**
+  String get fixedSearchAllSake;
+
+  /// No description provided for @fixedReload.
+  ///
+  /// In ja, this message translates to:
+  /// **'読み込み直す'**
+  String get fixedReload;
+
+  /// No description provided for @fixedEveryoneSSevenPicks.
+  ///
+  /// In ja, this message translates to:
+  /// **'みんなの推し7本'**
+  String get fixedEveryoneSSevenPicks;
+
+  /// No description provided for @fixedAddYourPicks.
+  ///
+  /// In ja, this message translates to:
+  /// **'推しを登録'**
+  String get fixedAddYourPicks;
+
+  /// No description provided for @fixedLoadMore.
+  ///
+  /// In ja, this message translates to:
+  /// **'続きを見る'**
+  String get fixedLoadMore;
+
+  /// No description provided for @fixedCommunityPicks.
+  ///
+  /// In ja, this message translates to:
+  /// **'みんなの推し'**
+  String get fixedCommunityPicks;
+
+  /// No description provided for @fixedSevenFavorites.
+  ///
+  /// In ja, this message translates to:
+  /// **'至高の7本'**
+  String get fixedSevenFavorites;
+
+  /// No description provided for @fixedTastePreferences.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みの傾向'**
+  String get fixedTastePreferences;
+
+  /// No description provided for @fixedThisSakeIsCurrentlyPrivate.
+  ///
+  /// In ja, this message translates to:
+  /// **'現在は非公開のお酒です'**
+  String get fixedThisSakeIsCurrentlyPrivate;
+
+  /// No description provided for @fixedFavoritePlaces.
+  ///
+  /// In ja, this message translates to:
+  /// **'お気に入りのお店一覧'**
+  String get fixedFavoritePlaces;
+
+  /// No description provided for @fixedSuggestionDismissedYourRecordIsStillSaved.
+  ///
+  /// In ja, this message translates to:
+  /// **'この案内を外しました。記録は残っています。'**
+  String get fixedSuggestionDismissedYourRecordIsStillSaved;
+
+  /// No description provided for @fixedAddAPlace.
+  ///
+  /// In ja, this message translates to:
+  /// **'場所を登録する'**
+  String get fixedAddAPlace;
+
+  /// No description provided for @fixedPinTheSakeYouEnjoyedOrMenusYouFound.
+  ///
+  /// In ja, this message translates to:
+  /// **'飲んだお酒や見つけたメニューを、地図に残してみませんか。'**
+  String get fixedPinTheSakeYouEnjoyedOrMenusYouFound;
+
+  /// No description provided for @fixedEnlargePhoto.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を拡大'**
+  String get fixedEnlargePhoto;
+
+  /// No description provided for @fixedAddAPlaceLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'場所を登録'**
+  String get fixedAddAPlaceLabel;
+
+  /// No description provided for @fixedIDonTRemember.
+  ///
+  /// In ja, this message translates to:
+  /// **'覚えていない'**
+  String get fixedIDonTRemember;
+
+  /// No description provided for @fixedViewMapWithoutLocationAccess.
+  ///
+  /// In ja, this message translates to:
+  /// **'現在地を使わずに地図を見る'**
+  String get fixedViewMapWithoutLocationAccess;
+
+  /// No description provided for @fixedSakeMap.
+  ///
+  /// In ja, this message translates to:
+  /// **'日本酒マップ'**
+  String get fixedSakeMap;
+
+  /// No description provided for @fixedFilterPlacesBySakeName.
+  ///
+  /// In ja, this message translates to:
+  /// **'日本酒名で店舗を絞り込む'**
+  String get fixedFilterPlacesBySakeName;
+
+  /// No description provided for @fixedGoToMyLocation.
+  ///
+  /// In ja, this message translates to:
+  /// **'現在地へ移動'**
+  String get fixedGoToMyLocation;
+
+  /// No description provided for @fixedOpenInMaps.
+  ///
+  /// In ja, this message translates to:
+  /// **'マップで開く'**
+  String get fixedOpenInMaps;
+
+  /// No description provided for @fixedViewOnTheSakeMap.
+  ///
+  /// In ja, this message translates to:
+  /// **'日本酒マップで見る'**
+  String get fixedViewOnTheSakeMap;
+
+  /// No description provided for @fixedGoogleMaps.
+  ///
+  /// In ja, this message translates to:
+  /// **'Googleマップ'**
+  String get fixedGoogleMaps;
+
+  /// No description provided for @fixedSkip.
+  ///
+  /// In ja, this message translates to:
+  /// **'スキップ'**
+  String get fixedSkip;
+
+  /// No description provided for @fixedRemovePlace.
+  ///
+  /// In ja, this message translates to:
+  /// **'店舗登録を削除'**
+  String get fixedRemovePlace;
+
+  /// No description provided for @fixedWhichSakeIsIt.
+  ///
+  /// In ja, this message translates to:
+  /// **'どの日本酒ですか？'**
+  String get fixedWhichSakeIsIt;
+
+  /// No description provided for @fixedNoneOfThese.
+  ///
+  /// In ja, this message translates to:
+  /// **'該当する日本酒がありません'**
+  String get fixedNoneOfThese;
+
+  /// No description provided for @fixedViewSakeDetails.
+  ///
+  /// In ja, this message translates to:
+  /// **'お酒の詳細を確認'**
+  String get fixedViewSakeDetails;
+
+  /// No description provided for @fixedPrivacyPolicy.
+  ///
+  /// In ja, this message translates to:
+  /// **'プライバシーポリシー'**
+  String get fixedPrivacyPolicy;
+
+  /// No description provided for @fixedContactUs.
+  ///
+  /// In ja, this message translates to:
+  /// **'お問い合わせ'**
+  String get fixedContactUs;
+
+  /// No description provided for @fixedDeleteThisRecord.
+  ///
+  /// In ja, this message translates to:
+  /// **'この記録を削除しますか？'**
+  String get fixedDeleteThisRecord;
+
+  /// No description provided for @fixedThisDeletesTheSavedSakeAndItsPhotosPlaces.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存したお酒と、写真・場所・感想などの記録を削除します。この操作は取り消せません。'**
+  String get fixedThisDeletesTheSavedSakeAndItsPhotosPlaces;
+
+  /// No description provided for @fixedReloadPhoto.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を読み込み直す'**
+  String get fixedReloadPhoto;
+
+  /// No description provided for @fixedTo.
+  ///
+  /// In ja, this message translates to:
+  /// **'まで'**
+  String get fixedTo;
+
+  /// No description provided for @fixedMySevenPicksLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'私の推し7本'**
+  String get fixedMySevenPicksLabel;
+
+  /// No description provided for @fixedShareYourSevenFavoriteSakeWithEveryone.
+  ///
+  /// In ja, this message translates to:
+  /// **'あなたの好きな日本酒top7をみんなに教えてあげよう！'**
+  String get fixedShareYourSevenFavoriteSakeWithEveryone;
+
+  /// No description provided for @fixedAddYourPicksLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'推しを登録する'**
+  String get fixedAddYourPicksLabel;
+
+  /// No description provided for @fixedBlockedUsers.
+  ///
+  /// In ja, this message translates to:
+  /// **'ブロックしたユーザー'**
+  String get fixedBlockedUsers;
+
+  /// No description provided for @fixedYouHavenTBlockedAnyone.
+  ///
+  /// In ja, this message translates to:
+  /// **'ブロックしたユーザーはいません。'**
+  String get fixedYouHavenTBlockedAnyone;
+
+  /// No description provided for @fixedCouldNotLoadTheMapRetry.
+  ///
+  /// In ja, this message translates to:
+  /// **'地図を取得できませんでした。再試行'**
+  String get fixedCouldNotLoadTheMapRetry;
+
+  /// No description provided for @fixedOpenYourFullMap.
+  ///
+  /// In ja, this message translates to:
+  /// **'あなたの地図を大きいマップで見る'**
+  String get fixedOpenYourFullMap;
+
+  /// No description provided for @fixedOpenFullMap.
+  ///
+  /// In ja, this message translates to:
+  /// **'大きいマップで見る'**
+  String get fixedOpenFullMap;
+
+  /// No description provided for @fixedYourPreferencesArenTSetYet.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みはまだ設定されていません'**
+  String get fixedYourPreferencesArenTSetYet;
+
+  /// No description provided for @fixedChooseSweetDryOrOtherTastesToSeeYour.
+  ///
+  /// In ja, this message translates to:
+  /// **'甘口・辛口などを選ぶと、あなたの好みマッチ度を表示できます。'**
+  String get fixedChooseSweetDryOrOtherTastesToSeeYour;
+
+  /// No description provided for @fixedSetPreferences.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みを選ぶ'**
+  String get fixedSetPreferences;
+
+  /// No description provided for @fixedCouldNotLoadMatchScoresPleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'マッチ度を取得できませんでした。もう一度お試しください。'**
+  String get fixedCouldNotLoadMatchScoresPleaseTryAgain;
+
+  /// No description provided for @fixedContactAndReporting.
+  ///
+  /// In ja, this message translates to:
+  /// **'お問い合わせ・通報について'**
+  String get fixedContactAndReporting;
+
+  /// No description provided for @fixedNoneOfTheseAddAsRead.
+  ///
+  /// In ja, this message translates to:
+  /// **'この中にない・そのまま追加'**
+  String get fixedNoneOfTheseAddAsRead;
+
+  /// No description provided for @fixedChooseYourSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'お酒えらび'**
+  String get fixedChooseYourSake;
+
+  /// No description provided for @fixedHowItWorks.
+  ///
+  /// In ja, this message translates to:
+  /// **'使い方'**
+  String get fixedHowItWorks;
+
+  /// No description provided for @fixedComparisonCart.
+  ///
+  /// In ja, this message translates to:
+  /// **'比較カート'**
+  String get fixedComparisonCart;
+
+  /// No description provided for @fixedTapForDetails.
+  ///
+  /// In ja, this message translates to:
+  /// **'タップで詳しく'**
+  String get fixedTapForDetails;
+
+  /// No description provided for @fixedRemove.
+  ///
+  /// In ja, this message translates to:
+  /// **'解除'**
+  String get fixedRemove;
+
+  /// No description provided for @fixedSakeActions.
+  ///
+  /// In ja, this message translates to:
+  /// **'お酒の操作'**
+  String get fixedSakeActions;
+
+  /// No description provided for @fixedRemoveFromCart.
+  ///
+  /// In ja, this message translates to:
+  /// **'カートから外す'**
+  String get fixedRemoveFromCart;
+
+  /// No description provided for @fixedTasteProfileUnavailable.
+  ///
+  /// In ja, this message translates to:
+  /// **'味わい未取得'**
+  String get fixedTasteProfileUnavailable;
+
+  /// No description provided for @fixedChooseAMoodToSeeMatchScores.
+  ///
+  /// In ja, this message translates to:
+  /// **'気分を選ぶとマッチ度を表示'**
+  String get fixedChooseAMoodToSeeMatchScores;
+
+  /// No description provided for @fixedScanToAdd.
+  ///
+  /// In ja, this message translates to:
+  /// **'撮影して追加'**
+  String get fixedScanToAdd;
+
+  /// No description provided for @fixedAddFromPhotos.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真から追加'**
+  String get fixedAddFromPhotos;
+
+  /// No description provided for @fixedWhatKindOfSakeAreYouLookingFor.
+  ///
+  /// In ja, this message translates to:
+  /// **'どんなお酒を選びたい？'**
+  String get fixedWhatKindOfSakeAreYouLookingFor;
+
+  /// No description provided for @fixedChooseOneFewer.
+  ///
+  /// In ja, this message translates to:
+  /// **'1本減らす'**
+  String get fixedChooseOneFewer;
+
+  /// No description provided for @fixedChooseOneMore.
+  ///
+  /// In ja, this message translates to:
+  /// **'1本増やす'**
+  String get fixedChooseOneMore;
+
+  /// No description provided for @fixedIncludeLimitedEditions.
+  ///
+  /// In ja, this message translates to:
+  /// **'限定ものも気になる'**
+  String get fixedIncludeLimitedEditions;
+
+  /// No description provided for @fixedSeeRecommendations.
+  ///
+  /// In ja, this message translates to:
+  /// **'この条件でおすすめを見る'**
+  String get fixedSeeRecommendations;
+
+  /// No description provided for @fixedForMoreResultsUseAIAnalysisInTheTop.
+  ///
+  /// In ja, this message translates to:
+  /// **'さらに右上のAI解析から追加検索が可能です'**
+  String get fixedForMoreResultsUseAIAnalysisInTheTop;
+
+  /// No description provided for @fixedThatSNotSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'日本酒じゃないじゃーん！'**
+  String get fixedThatSNotSake;
+
+  /// No description provided for @fixedPleasePhotographASakeLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'日本酒のラベルを撮影してね。'**
+  String get fixedPleasePhotographASakeLabel;
+
+  /// No description provided for @fixedAFaceWasDetected.
+  ///
+  /// In ja, this message translates to:
+  /// **'人の顔が検出されました'**
+  String get fixedAFaceWasDetected;
+
+  /// No description provided for @fixedPleaseRetakeThePhotoWithoutAnyFaces.
+  ///
+  /// In ja, this message translates to:
+  /// **'顔が写らないように撮影してください。'**
+  String get fixedPleaseRetakeThePhotoWithoutAnyFaces;
+
+  /// No description provided for @fixedSearchAgainWithThisPhoto.
+  ///
+  /// In ja, this message translates to:
+  /// **'この写真でもう一度探す'**
+  String get fixedSearchAgainWithThisPhoto;
+
+  /// No description provided for @fixedSearchByName.
+  ///
+  /// In ja, this message translates to:
+  /// **'名前から検索する'**
+  String get fixedSearchByName;
+
+  /// No description provided for @fixedYouCanAddOrEditPlacesNotesAndTaste.
+  ///
+  /// In ja, this message translates to:
+  /// **'場所や感想、味わいは後からでも追加・変更できます。'**
+  String get fixedYouCanAddOrEditPlacesNotesAndTaste;
+
+  /// No description provided for @fixedNotes.
+  ///
+  /// In ja, this message translates to:
+  /// **'ひとこと・感想'**
+  String get fixedNotes;
+
+  /// No description provided for @fixedSignInToScanLabels.
+  ///
+  /// In ja, this message translates to:
+  /// **'ラベル撮影にはログインが必要です'**
+  String get fixedSignInToScanLabels;
+
+  /// No description provided for @fixedPleaseSignInToConsentToImageUseAnd.
+  ///
+  /// In ja, this message translates to:
+  /// **'撮影画像の利用同意と、画像・評価の管理のためログインしてください。'**
+  String get fixedPleaseSignInToConsentToImageUseAnd;
+
+  /// No description provided for @fixedHowYourPhotosAreUsed.
+  ///
+  /// In ja, this message translates to:
+  /// **'撮影画像の利用について'**
+  String get fixedHowYourPhotosAreUsed;
+
+  /// No description provided for @fixedLabelPhotosCapturedWithThisFeatureWillBeUsed.
+  ///
+  /// In ja, this message translates to:
+  /// **'この機能で撮影した酒瓶のラベル画像は、次の用途で必ず利用されます。'**
+  String get fixedLabelPhotosCapturedWithThisFeatureWillBeUsed;
+
+  /// No description provided for @fixedDisplayToOtherUsersOnThisSakeSDetail.
+  ///
+  /// In ja, this message translates to:
+  /// **'・このお酒の詳細画面で、他のユーザーにも表示'**
+  String get fixedDisplayToOtherUsersOnThisSakeSDetail;
+
+  /// No description provided for @fixedTrainingAndImprovingAILabelMatching.
+  ///
+  /// In ja, this message translates to:
+  /// **'・AIラベル照合機能の学習・精度向上'**
+  String get fixedTrainingAndImprovingAILabelMatching;
+
+  /// No description provided for @fixedPhotographOnlyTheBottleLabelAvoidFacesNamesAddresses.
+  ///
+  /// In ja, this message translates to:
+  /// **'人物の顔、氏名、住所、伝票などの個人情報が写らないよう、酒瓶のラベルだけを撮影してください。投稿後は、お酒の詳細画面から自分の画像を削除できます。ただし、削除前にAIの学習・精度向上に利用された結果を取り消すことはできません。'**
+  String get fixedPhotographOnlyTheBottleLabelAvoidFacesNamesAddresses;
+
+  /// No description provided for @fixedAgreeAndScanALabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'上記に同意してラベルを撮影する'**
+  String get fixedAgreeAndScanALabel;
+
+  /// No description provided for @fixedAgreeAndContinue.
+  ///
+  /// In ja, this message translates to:
+  /// **'同意して進む'**
+  String get fixedAgreeAndContinue;
+
+  /// No description provided for @fixedOurAppHasANewName.
+  ///
+  /// In ja, this message translates to:
+  /// **'アプリ名変更のお知らせ！'**
+  String get fixedOurAppHasANewName;
+
+  /// No description provided for @fixedRemoveFromTheTimeline.
+  ///
+  /// In ja, this message translates to:
+  /// **'タイムラインから削除しますか？'**
+  String get fixedRemoveFromTheTimeline;
+
+  /// No description provided for @fixedYourSavedSakePhotosAndNotesWillRemainPosts.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存したお酒・写真・感想などの記録は残ります。Xに投稿済みの内容は削除されません。'**
+  String get fixedYourSavedSakePhotosAndNotesWillRemainPosts;
+
+  /// No description provided for @fixedRemovedFromTheTimeline.
+  ///
+  /// In ja, this message translates to:
+  /// **'タイムラインから削除しました。'**
+  String get fixedRemovedFromTheTimeline;
+
+  /// No description provided for @fixedCouldNotDeletePleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'削除できませんでした。もう一度お試しください。'**
+  String get fixedCouldNotDeletePleaseTryAgain;
+
+  /// No description provided for @fixedBlockThisUser.
+  ///
+  /// In ja, this message translates to:
+  /// **'このユーザーをブロックしますか？'**
+  String get fixedBlockThisUser;
+
+  /// No description provided for @fixedYouWonTSeeThisUserSPostsYou.
+  ///
+  /// In ja, this message translates to:
+  /// **'このユーザーの投稿が表示されなくなります。マイページの設定から解除できます。'**
+  String get fixedYouWonTSeeThisUserSPostsYou;
+
+  /// No description provided for @fixedBlock.
+  ///
+  /// In ja, this message translates to:
+  /// **'ブロックする'**
+  String get fixedBlock;
+
+  /// No description provided for @fixedUserBlocked.
+  ///
+  /// In ja, this message translates to:
+  /// **'ブロックしました。'**
+  String get fixedUserBlocked;
+
+  /// No description provided for @fixedCouldNotBlockThisUserPleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'ブロックできませんでした。もう一度お試しください。'**
+  String get fixedCouldNotBlockThisUserPleaseTryAgain;
+
+  /// No description provided for @fixedRemoveFromTimeline.
+  ///
+  /// In ja, this message translates to:
+  /// **'タイムラインから削除'**
+  String get fixedRemoveFromTimeline;
+
+  /// No description provided for @fixedReportPost.
+  ///
+  /// In ja, this message translates to:
+  /// **'投稿を通報する'**
+  String get fixedReportPost;
+
+  /// No description provided for @fixedBlockUser.
+  ///
+  /// In ja, this message translates to:
+  /// **'ユーザーをブロックする'**
+  String get fixedBlockUser;
+
+  /// No description provided for @fixedUnderMaintenance.
+  ///
+  /// In ja, this message translates to:
+  /// **'現在メンテナンス中です'**
+  String get fixedUnderMaintenance;
+
+  /// No description provided for @fixedNoPlacesOrNotesRecordedYet.
+  ///
+  /// In ja, this message translates to:
+  /// **'場所や感想はまだ記録されていません。'**
+  String get fixedNoPlacesOrNotesRecordedYet;
+
+  /// No description provided for @fixedYouVeRefreshedThisMonthSRecommendationsTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'今月の再選定は済んでいます。次回は来月お試しください。'**
+  String get fixedYouVeRefreshedThisMonthSRecommendationsTryAgain;
+
+  /// No description provided for @fixedSetYourTastePreferencesFirst.
+  ///
+  /// In ja, this message translates to:
+  /// **'先に「好きなお酒の傾向」を登録してください。'**
+  String get fixedSetYourTastePreferencesFirst;
+
+  /// No description provided for @fixedCouldNotRefreshRecommendations.
+  ///
+  /// In ja, this message translates to:
+  /// **'おすすめの再選定に失敗しました。'**
+  String get fixedCouldNotRefreshRecommendations;
+
+  /// No description provided for @fixedSakeYouMightLike.
+  ///
+  /// In ja, this message translates to:
+  /// **'あなたが好きそうな日本酒'**
+  String get fixedSakeYouMightLike;
+
+  /// No description provided for @fixedHelp.
+  ///
+  /// In ja, this message translates to:
+  /// **'ヘルプ'**
+  String get fixedHelp;
+
+  /// No description provided for @fixedReplayTutorial.
+  ///
+  /// In ja, this message translates to:
+  /// **'もう一度チュートリアルを見る'**
+  String get fixedReplayTutorial;
+
+  /// No description provided for @fixedCouldNotSavePreferencesPleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みを保存できませんでした。もう一度お試しください。'**
+  String get fixedCouldNotSavePreferencesPleaseTryAgain;
+
+  /// No description provided for @fixedCouldNotRemoveSavedSakePleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存解除できませんでした。もう一度お試しください。'**
+  String get fixedCouldNotRemoveSavedSakePleaseTryAgain;
+
+  /// No description provided for @fixedSortSavedSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存酒の並び替え'**
+  String get fixedSortSavedSake;
+
+  /// No description provided for @fixedNewestFirst.
+  ///
+  /// In ja, this message translates to:
+  /// **'新しい順'**
+  String get fixedNewestFirst;
+
+  /// No description provided for @fixedSetYourTastePreferencesToSeeRecommendationsYouCan.
+  ///
+  /// In ja, this message translates to:
+  /// **'「好きなお酒の傾向」を登録すると表示されます。おすすめは月1回入れ替えられます。'**
+  String get fixedSetYourTastePreferencesToSeeRecommendationsYouCan;
+
+  /// No description provided for @fixedAnalyzingYourTasteFromYourPicks.
+  ///
+  /// In ja, this message translates to:
+  /// **'推しのお酒から好みを解析しています…'**
+  String get fixedAnalyzingYourTasteFromYourPicks;
+
+  /// No description provided for @fixedSaveAsMyPreferences.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みに登録する'**
+  String get fixedSaveAsMyPreferences;
+
+  /// No description provided for @fixedSaving.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録中…'**
+  String get fixedSaving;
+
+  /// No description provided for @fixedNoRecordsYet.
+  ///
+  /// In ja, this message translates to:
+  /// **'まだ記録がありません'**
+  String get fixedNoRecordsYet;
+
+  /// No description provided for @fixedAddNotesPlacesOrTasteDetailsToRevisitThem.
+  ///
+  /// In ja, this message translates to:
+  /// **'感想や場所、味わいを記録すると、ここで振り返れます。'**
+  String get fixedAddNotesPlacesOrTasteDetailsToRevisitThem;
+
+  /// No description provided for @fixedFavoritePlacesLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'お気に入りのお店'**
+  String get fixedFavoritePlacesLabel;
+
+  /// No description provided for @fixedNoFavoritePlacesYet.
+  ///
+  /// In ja, this message translates to:
+  /// **'お気に入りのお店はまだありません。'**
+  String get fixedNoFavoritePlacesYet;
+
+  /// No description provided for @fixedSelectAPlaceOnTheMapAndTapThe.
+  ///
+  /// In ja, this message translates to:
+  /// **'地図でお店を選び、星を押すとここに保存できます。'**
+  String get fixedSelectAPlaceOnTheMapAndTapThe;
+
+  /// No description provided for @fixedAddAPlaceToASakeRecordToSee.
+  ///
+  /// In ja, this message translates to:
+  /// **'お酒に場所を登録すると\nここにピンが表示されます。'**
+  String get fixedAddAPlaceToASakeRecordToSee;
+
+  /// No description provided for @fixedSevenPicksFromPeopleWithSimilarTastes.
+  ///
+  /// In ja, this message translates to:
+  /// **'この人と好みが近い人の推し7本'**
+  String get fixedSevenPicksFromPeopleWithSimilarTastes;
+
+  /// No description provided for @fixedClosestTaste.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みが近い順'**
+  String get fixedClosestTaste;
+
+  /// No description provided for @fixedSignatureThree.
+  ///
+  /// In ja, this message translates to:
+  /// **'不動の3本'**
+  String get fixedSignatureThree;
+
+  /// No description provided for @fixedFourFavorites.
+  ///
+  /// In ja, this message translates to:
+  /// **'推し4本'**
+  String get fixedFourFavorites;
+
+  /// No description provided for @fixedFromFourFavorites.
+  ///
+  /// In ja, this message translates to:
+  /// **'推し4本から'**
+  String get fixedFromFourFavorites;
+
+  /// No description provided for @fixedPublish.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開する'**
+  String get fixedPublish;
+
+  /// No description provided for @fixedMakePrivate.
+  ///
+  /// In ja, this message translates to:
+  /// **'非公開にする'**
+  String get fixedMakePrivate;
+
+  /// No description provided for @fixedEditComment.
+  ///
+  /// In ja, this message translates to:
+  /// **'ひとことを編集'**
+  String get fixedEditComment;
+
+  /// No description provided for @fixedReorderOrSwapSlots.
+  ///
+  /// In ja, this message translates to:
+  /// **'順番・枠を入れ替える'**
+  String get fixedReorderOrSwapSlots;
+
+  /// No description provided for @fixedChooseAnotherSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'別のお酒を選ぶ'**
+  String get fixedChooseAnotherSake;
+
+  /// No description provided for @fixedRemoveFromThisSlot.
+  ///
+  /// In ja, this message translates to:
+  /// **'この枠から外す'**
+  String get fixedRemoveFromThisSlot;
+
+  /// No description provided for @fixedChooseASlotToSwap.
+  ///
+  /// In ja, this message translates to:
+  /// **'入れ替え先を選ぶ'**
+  String get fixedChooseASlotToSwap;
+
+  /// No description provided for @fixedChooseYourFavoriteSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'推しのお酒を選ぶ'**
+  String get fixedChooseYourFavoriteSake;
+
+  /// No description provided for @fixedNoPublicPicksYet.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開されている推しはまだありません。'**
+  String get fixedNoPublicPicksYet;
+
+  /// No description provided for @fixedNoPicksAvailableForTasteComparisonYet.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みを比較できる推しはまだありません。'**
+  String get fixedNoPicksAvailableForTasteComparisonYet;
+
+  /// No description provided for @fixedUnnamedSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'名称未登録'**
+  String get fixedUnnamedSake;
+
+  /// No description provided for @fixedNoSavedSakeYet.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存酒はまだありません。'**
+  String get fixedNoSavedSakeYet;
+
+  /// No description provided for @fixedNoMatchingSavedSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'一致する保存酒がありません。'**
+  String get fixedNoMatchingSavedSake;
+
+  /// No description provided for @fixedYourSelectedSakeCommentAndTastePreferencesYourMy.
+  ///
+  /// In ja, this message translates to:
+  /// **'選んだお酒とひとこと、あなたの好みの傾向（マイページのチャート）が公開されます。'**
+  String get fixedYourSelectedSakeCommentAndTastePreferencesYourMy;
+
+  /// No description provided for @fixedAddYourPicksLabelLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'推しを登録してね'**
+  String get fixedAddYourPicksLabelLabel;
+
+  /// No description provided for @fixedSAKEPEDIAIsNowSAKEMIKKEAllYourRecordsAre.
+  ///
+  /// In ja, this message translates to:
+  /// **'SAKEPEDIAは、SAKE MIKKEに名前が変わりました。これまでの記録はそのまま使えます。これからもよろしくお願いします。'**
+  String get fixedSAKEPEDIAIsNowSAKEMIKKEAllYourRecordsAre;
+
+  /// No description provided for @fixedNoOtherProductsFromThisBrandYet.
+  ///
+  /// In ja, this message translates to:
+  /// **'同じ銘柄の他の商品はまだありません'**
+  String get fixedNoOtherProductsFromThisBrandYet;
+
+  /// No description provided for @fixedPleaseSignInAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'ログインし直してください。'**
+  String get fixedPleaseSignInAgain;
+
+  /// No description provided for @fixedCouldNotLoadYourRecordsPleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'記録を読み込めませんでした。もう一度お試しください。'**
+  String get fixedCouldNotLoadYourRecordsPleaseTryAgain;
+
+  /// No description provided for @fixedCouldNotSavePleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存できませんでした。もう一度お試しください。'**
+  String get fixedCouldNotSavePleaseTryAgain;
+
+  /// No description provided for @fixedChooseAPlaceThatCanBeShownOnThe.
+  ///
+  /// In ja, this message translates to:
+  /// **'地図に表示できるお店を選んでください。'**
+  String get fixedChooseAPlaceThatCanBeShownOnThe;
+
+  /// No description provided for @fixedSavedOnThisDeviceYouCanRetrySyncingFrom.
+  ///
+  /// In ja, this message translates to:
+  /// **'端末に保存しました。同期は記録画面から再試行できます。'**
+  String get fixedSavedOnThisDeviceYouCanRetrySyncingFrom;
+
+  /// No description provided for @fixedNoRecordsAvailableToAddAPlaceTo.
+  ///
+  /// In ja, this message translates to:
+  /// **'場所を登録できる記録はありません'**
+  String get fixedNoRecordsAvailableToAddAPlaceTo;
+
+  /// No description provided for @fixedCouldNotLoadThePhoto.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真を読み込めませんでした'**
+  String get fixedCouldNotLoadThePhoto;
+
+  /// No description provided for @fixedAllPlaces.
+  ///
+  /// In ja, this message translates to:
+  /// **'すべての店舗'**
+  String get fixedAllPlaces;
+
+  /// No description provided for @fixedMyPlaces.
+  ///
+  /// In ja, this message translates to:
+  /// **'自分の登録'**
+  String get fixedMyPlaces;
+
+  /// No description provided for @fixedCouldNotOpenTheMapPleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'地図を開けませんでした。もう一度お試しください。'**
+  String get fixedCouldNotOpenTheMapPleaseTryAgain;
+
+  /// No description provided for @fixedCouldNotLoadTheImage.
+  ///
+  /// In ja, this message translates to:
+  /// **'画像を読み込めませんでした。'**
+  String get fixedCouldNotLoadTheImage;
+
+  /// No description provided for @fixedMenu.
+  ///
+  /// In ja, this message translates to:
+  /// **'メニュー'**
+  String get fixedMenu;
+
+  /// No description provided for @fixedLoadingTasteProfile.
+  ///
+  /// In ja, this message translates to:
+  /// **'味わいプロフィールを取得中'**
+  String get fixedLoadingTasteProfile;
+
+  /// No description provided for @fixedCouldNotLoadSakeDetailsPleaseTryAgainLater.
+  ///
+  /// In ja, this message translates to:
+  /// **'お酒の詳細を確認できませんでした。時間をおいて、もう一度お試しください。'**
+  String get fixedCouldNotLoadSakeDetailsPleaseTryAgainLater;
+
+  /// No description provided for @fixedCouldNotRemoveThisItemPleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'解除できませんでした。もう一度お試しください。'**
+  String get fixedCouldNotRemoveThisItemPleaseTryAgain;
+
+  /// No description provided for @fixedYourMap.
+  ///
+  /// In ja, this message translates to:
+  /// **'あなたの地図'**
+  String get fixedYourMap;
+
+  /// No description provided for @fixedWhichSakeWouldYouLikeToAdd.
+  ///
+  /// In ja, this message translates to:
+  /// **'どのお酒を追加する？'**
+  String get fixedWhichSakeWouldYouLikeToAdd;
+
+  /// No description provided for @fixedWhichSakeIsItLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'どのお酒ですか？'**
+  String get fixedWhichSakeIsItLabel;
+
+  /// No description provided for @fixedChooseYourSakeDemo.
+  ///
+  /// In ja, this message translates to:
+  /// **'お酒えらび・デモ'**
+  String get fixedChooseYourSakeDemo;
+
+  /// No description provided for @fixedScanShelfCardsOrMenusOneAtATime.
+  ///
+  /// In ja, this message translates to:
+  /// **'説明カードやメニューを1件ずつ撮影'**
+  String get fixedScanShelfCardsOrMenusOneAtATime;
+
+  /// No description provided for @fixedCollectAndCompareSakeYouLike.
+  ///
+  /// In ja, this message translates to:
+  /// **'気になるお酒を集めて比較'**
+  String get fixedCollectAndCompareSakeYouLike;
+
+  /// No description provided for @fixedChooseYourMoodAndQuantityForRecommendations.
+  ///
+  /// In ja, this message translates to:
+  /// **'気分と本数を選んで、おすすめを確認'**
+  String get fixedChooseYourMoodAndQuantityForRecommendations;
+
+  /// No description provided for @fixedScansCountTowardYourMenuAnalysisAllowanceTheCart.
+  ///
+  /// In ja, this message translates to:
+  /// **'読み取りはメニュー解析の利用回数に含まれます。カートは20本まで。写真はカートに保存しません。'**
+  String get fixedScansCountTowardYourMenuAnalysisAllowanceTheCart;
+
+  /// No description provided for @fixedAIDescriptionsTasteProfilesAndMatchScoresAreEstimates.
+  ///
+  /// In ja, this message translates to:
+  /// **'AI推定の説明・味わい・マッチ度は参考情報です。限定品は説明の記載を参考にし、希少性を保証するものではありません。サンプルは架空の商品です。'**
+  String get fixedAIDescriptionsTasteProfilesAndMatchScoresAreEstimates;
+
+  /// No description provided for @fixedYourAccountHasChangedPleaseReopenThisScreen.
+  ///
+  /// In ja, this message translates to:
+  /// **'アカウントが変わりました。画面を開き直してください。'**
+  String get fixedYourAccountHasChangedPleaseReopenThisScreen;
+
+  /// No description provided for @fixedSakeToTry.
+  ///
+  /// In ja, this message translates to:
+  /// **'気になるお酒'**
+  String get fixedSakeToTry;
+
+  /// No description provided for @fixedRecommendationsForNow.
+  ///
+  /// In ja, this message translates to:
+  /// **'今のおすすめ'**
+  String get fixedRecommendationsForNow;
+
+  /// No description provided for @fixedHowManyWouldYouLike.
+  ///
+  /// In ja, this message translates to:
+  /// **'何本選ぶ？'**
+  String get fixedHowManyWouldYouLike;
+
+  /// No description provided for @fixedChooseTheMoodYouReIn.
+  ///
+  /// In ja, this message translates to:
+  /// **'飲みたい気分をひとつ選んでね'**
+  String get fixedChooseTheMoodYouReIn;
+
+  /// No description provided for @fixedRecentlyViewedSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'最近見た日本酒'**
+  String get fixedRecentlyViewedSake;
+
+  /// No description provided for @fixedSakeSuggestions.
+  ///
+  /// In ja, this message translates to:
+  /// **'候補の日本酒'**
+  String get fixedSakeSuggestions;
+
+  /// No description provided for @fixedCanTFindItTryAIAnalysisInThe.
+  ///
+  /// In ja, this message translates to:
+  /// **'候補になければ右上のAI解析！'**
+  String get fixedCanTFindItTryAIAnalysisInThe;
+
+  /// No description provided for @fixedCouldNotSaveToPhotosAllowPhotoAdditionsIn.
+  ///
+  /// In ja, this message translates to:
+  /// **'写真ライブラリに保存できませんでした。端末の設定で写真への追加を許可してください。解析は続けます。'**
+  String get fixedCouldNotSaveToPhotosAllowPhotoAdditionsIn;
+
+  /// No description provided for @fixedNoProductImage.
+  ///
+  /// In ja, this message translates to:
+  /// **'商品画像なし'**
+  String get fixedNoProductImage;
+
+  /// No description provided for @fixedNoImage.
+  ///
+  /// In ja, this message translates to:
+  /// **'画像なし'**
+  String get fixedNoImage;
+
+  /// No description provided for @fixedYouCanNoteThePlaceWhileYouWait.
+  ///
+  /// In ja, this message translates to:
+  /// **'場所だけ、先にメモできます。'**
+  String get fixedYouCanNoteThePlaceWhileYouWait;
+
+  /// No description provided for @fixedCouldNotLoadThePhotoUsageTerms.
+  ///
+  /// In ja, this message translates to:
+  /// **'撮影画像の利用条件を確認できませんでした。'**
+  String get fixedCouldNotLoadThePhotoUsageTerms;
+
+  /// No description provided for @fixedCouldNotSaveYourConsentPleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'同意を保存できませんでした。もう一度お試しください。'**
+  String get fixedCouldNotSaveYourConsentPleaseTryAgain;
+
+  /// No description provided for @fixedYourAccountHasChangedPleaseReopenTheScanner.
+  ///
+  /// In ja, this message translates to:
+  /// **'アカウントが変わりました。もう一度スキャンを開いてください。'**
+  String get fixedYourAccountHasChangedPleaseReopenTheScanner;
+
+  /// No description provided for @fixedCheckingYourSavedSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存件数を確認しています…'**
+  String get fixedCheckingYourSavedSake;
+
+  /// No description provided for @fixedNoScannedSakeYet.
+  ///
+  /// In ja, this message translates to:
+  /// **'調べたお酒はまだありません'**
+  String get fixedNoScannedSakeYet;
+
+  /// No description provided for @fixedYourRecord.
+  ///
+  /// In ja, this message translates to:
+  /// **'記録した内容'**
+  String get fixedYourRecord;
+
+  /// No description provided for @fixedUnpublish.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開を取り下げる'**
+  String get fixedUnpublish;
+
+  /// No description provided for @fixedEmptySlot.
+  ///
+  /// In ja, this message translates to:
+  /// **'空き枠'**
+  String get fixedEmptySlot;
+
+  /// No description provided for @fixedCurrentlyPrivate.
+  ///
+  /// In ja, this message translates to:
+  /// **'現在は非公開'**
+  String get fixedCurrentlyPrivate;
+
+  /// No description provided for @fixedYouVeAlreadySelectedThisSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'このお酒はすでに選んでいます。'**
+  String get fixedYouVeAlreadySelectedThisSake;
+
+  /// No description provided for @fixedYourPicksAreNowPrivate.
+  ///
+  /// In ja, this message translates to:
+  /// **'公開を取り下げました。'**
+  String get fixedYourPicksAreNowPrivate;
+
+  /// No description provided for @fixedYourPicksHaveBeenSaved.
+  ///
+  /// In ja, this message translates to:
+  /// **'推しを保存しました。'**
+  String get fixedYourPicksHaveBeenSaved;
+
+  /// No description provided for @fixedYourTastePreferencesHaveBeenSaved.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みに登録しました。'**
+  String get fixedYourTastePreferencesHaveBeenSaved;
+
+  /// No description provided for @fixedCouldNotSavePleaseTryAgainLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録できませんでした。もう一度お試しください。'**
+  String get fixedCouldNotSavePleaseTryAgainLabel;
+
+  /// No description provided for @fixedCouldNotAnalyzeYourTastePleaseTryAgainLater.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みを解析できませんでした。時間をおいてお試しください。'**
+  String get fixedCouldNotAnalyzeYourTastePleaseTryAgainLater;
+
+  /// No description provided for @fixedRefreshing.
+  ///
+  /// In ja, this message translates to:
+  /// **'更新中…'**
+  String get fixedRefreshing;
+
+  /// No description provided for @fixedRefreshPicks.
+  ///
+  /// In ja, this message translates to:
+  /// **'再選定'**
+  String get fixedRefreshPicks;
+
+  /// No description provided for @fixedSeeMore.
+  ///
+  /// In ja, this message translates to:
+  /// **'もっとみる'**
+  String get fixedSeeMore;
+
+  /// No description provided for @fixedSorryForTheInterruptionPleaseTryAgainLater.
+  ///
+  /// In ja, this message translates to:
+  /// **'ご不便をおかけしています。しばらくしてからもう一度お試しください。'**
+  String get fixedSorryForTheInterruptionPleaseTryAgainLater;
+
+  /// No description provided for @fixedStartWithAnalyze.
+  ///
+  /// In ja, this message translates to:
+  /// **'まずは「解析」から'**
+  String get fixedStartWithAnalyze;
+
+  /// No description provided for @fixedSearchByNameOrFilters.
+  ///
+  /// In ja, this message translates to:
+  /// **'名前や条件で探す'**
+  String get fixedSearchByNameOrFilters;
+
+  /// No description provided for @fixedCollectStampsForSakeYouDiscover.
+  ///
+  /// In ja, this message translates to:
+  /// **'出会った銘柄を酒印に'**
+  String get fixedCollectStampsForSakeYouDiscover;
+
+  /// No description provided for @fixedTheCommunityMap.
+  ///
+  /// In ja, this message translates to:
+  /// **'みんなのマップ'**
+  String get fixedTheCommunityMap;
+
+  /// No description provided for @fixedFindSakeToSuitYourTaste.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みに合う一本を見つける'**
+  String get fixedFindSakeToSuitYourTaste;
+
+  /// No description provided for @fixedAJourneyThroughSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'日本酒を旅する'**
+  String get fixedAJourneyThroughSake;
+
+  /// No description provided for @fixedUseScanALabelForBottlesOrScanA.
+  ///
+  /// In ja, this message translates to:
+  /// **'「ラベルを撮る」はボトル、「メニューを撮る」はお店のメニューへ。保存済みの写真は「写真から選ぶ」を使います。今は案内用の表示です。'**
+  String get fixedUseScanALabelForBottlesOrScanA;
+
+  /// No description provided for @fixedUseTheHomeSearchBarToFindSakeBy.
+  ///
+  /// In ja, this message translates to:
+  /// **'ホームの検索欄から、お酒の名前や条件で探せます。気になる一本の詳細を見てみましょう。'**
+  String get fixedUseTheHomeSearchBarToFindSakeBy;
+
+  /// No description provided for @fixedCollectStampsFromSakeYouScanOrRecordBrowse.
+  ///
+  /// In ja, this message translates to:
+  /// **'自分で解析したお酒の詳細や、飲んだ記録から酒印を集められます。全国・県別で見返せます。'**
+  String get fixedCollectStampsFromSakeYouScanOrRecordBrowse;
+
+  /// No description provided for @fixedFindPlacesWithRecordedSakeOnTheMapSwitch.
+  ///
+  /// In ja, this message translates to:
+  /// **'お酒が登録されたお店を地図で探せます。「すべての店舗」と「自分の登録」を切り替え、お酒の名前でも絞り込めます。'**
+  String get fixedFindPlacesWithRecordedSakeOnTheMapSwitch;
+
+  /// No description provided for @fixedViewSavedSakeFavoritesAndMenuHistoryTogetherAdd.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存したお酒・お気に入り・メニュー解析履歴をまとめて確認。飲んだ感想や場所を残したり、好みの設定を変更したりできます。'**
+  String get fixedViewSavedSakeFavoritesAndMenuHistoryTogetherAdd;
+
+  /// No description provided for @fixedSetYourTastePreferencesInMyPageToPersonalize.
+  ///
+  /// In ja, this message translates to:
+  /// **'マイページで好きなお酒の傾向を設定すると、おすすめや好みマッチ度の参考になります。新しい一本を探すきっかけに。'**
+  String get fixedSetYourTastePreferencesInMyPageToPersonalize;
+
+  /// No description provided for @fixedExploreTheSakeOthersHaveDiscoveredTapAPost.
+  ///
+  /// In ja, this message translates to:
+  /// **'みんなのお酒との出会いを見てみましょう。気になる投稿はタップして詳細へ。「もっと見る」で一覧を開けます。'**
+  String get fixedExploreTheSakeOthersHaveDiscoveredTapAPost;
+
+  /// No description provided for @fixedPinchToZoomThenTapAPrefectureToBrowse.
+  ///
+  /// In ja, this message translates to:
+  /// **'地図をピンチで拡大して県をタップ。銘柄・商品や県別の記録一覧を見られます。記録した商品数で県の色が変わり、10商品以上でオレンジになります。'**
+  String get fixedPinchToZoomThenTapAPrefectureToBrowse;
+
+  /// No description provided for @fixedMakeEverySakeAMemory.
+  ///
+  /// In ja, this message translates to:
+  /// **'一杯の出会いを、日々の思い出に'**
+  String get fixedMakeEverySakeAMemory;
+
+  /// No description provided for @fixedScanExploreAndRememberDiscoverYourNextFavoriteNLet.
+  ///
+  /// In ja, this message translates to:
+  /// **'撮って調べる。記録する。次の一本に出会う。\nSAKE MIKKEの使い方を、画面に沿ってご案内します。'**
+  String get fixedScanExploreAndRememberDiscoverYourNextFavoriteNLet;
+
+  /// No description provided for @fixedGetStarted.
+  ///
+  /// In ja, this message translates to:
+  /// **'はじめる'**
+  String get fixedGetStarted;
+
+  /// No description provided for @fixedTakeATour.
+  ///
+  /// In ja, this message translates to:
+  /// **'使い方を見る'**
+  String get fixedTakeATour;
+
+  /// No description provided for @fixedYourSavedSakeFavoriteFlavorsAndMemoriesAllIn.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存した一本も、好きな味も。\nあなたのお酒の記録を、ここにまとめます。'**
+  String get fixedYourSavedSakeFavoriteFlavorsAndMemoriesAllIn;
+
+  /// No description provided for @fixedProfileAndPoints.
+  ///
+  /// In ja, this message translates to:
+  /// **'プロフィール・ポイント'**
+  String get fixedProfileAndPoints;
+
+  /// No description provided for @fixedSavedSake.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存したお酒'**
+  String get fixedSavedSake;
+
+  /// No description provided for @fixedMenuHistory.
+  ///
+  /// In ja, this message translates to:
+  /// **'メニュー解析履歴'**
+  String get fixedMenuHistory;
+
+  /// No description provided for @fixedManageYourProfileOrSignInHereTapYour.
+  ///
+  /// In ja, this message translates to:
+  /// **'プロフィールの設定やログインはこちらから。うらやま・マップ貢献ポイントやバッジは、タップすると詳しく確認できます。'**
+  String get fixedManageYourProfileOrSignInHereTapYour;
+
+  /// No description provided for @fixedRevisitSakeYouVeScannedAndSavedTapA.
+  ///
+  /// In ja, this message translates to:
+  /// **'スキャンして保存したお酒を振り返れます。お酒をタップして、写真や飲んだ場所などの記録を確認しましょう。'**
+  String get fixedRevisitSakeYouVeScannedAndSavedTapA;
+
+  /// No description provided for @fixedRevisitMenusYouVeScannedOpenAHistoryEntry.
+  ///
+  /// In ja, this message translates to:
+  /// **'撮影・解析したメニューを見返せます。履歴を開くと、お酒の詳細や好みマッチ度を確認できます。'**
+  String get fixedRevisitMenusYouVeScannedOpenAHistoryEntry;
+
+  /// No description provided for @fixedSeeSakeWithRecordedPlacesOnYourOwnMap.
+  ///
+  /// In ja, this message translates to:
+  /// **'場所を登録したお酒を、自分の地図で振り返れます。地図をタップすると「自分の登録」に絞った大きなマップが開きます。'**
+  String get fixedSeeSakeWithRecordedPlacesOnYourOwnMap;
+
+  /// No description provided for @fixedTapTheHeartOnSakeYouLikeToKeep.
+  ///
+  /// In ja, this message translates to:
+  /// **'気になるお酒はハートでお気に入りに。好きな一本をまとめて見返せます。'**
+  String get fixedTapTheHeartOnSakeYouLikeToKeep;
+
+  /// No description provided for @fixedAddAtLeastTwoFavoritesToAnalyzeYourTaste.
+  ///
+  /// In ja, this message translates to:
+  /// **'お気に入りを２つ以上登録すると「お気に入りからお酒診断」を使えます。好きな味を自分で入力することもでき、マッチ度やおすすめに反映されます。'**
+  String get fixedAddAtLeastTwoFavoritesToAnalyzeYourTaste;
+
+  /// No description provided for @fixedUpdatingCart.
+  ///
+  /// In ja, this message translates to:
+  /// **'カートを更新中…'**
+  String get fixedUpdatingCart;
+
+  /// No description provided for @fixedFilter.
+  ///
+  /// In ja, this message translates to:
+  /// **'絞り込む'**
+  String get fixedFilter;
+
+  /// No description provided for @fixedRefineYourChoices.
+  ///
+  /// In ja, this message translates to:
+  /// **'こだわりで絞り込む'**
+  String get fixedRefineYourChoices;
+
+  /// No description provided for @fixedSurpriseMe.
+  ///
+  /// In ja, this message translates to:
+  /// **'おまかせ'**
+  String get fixedSurpriseMe;
+
+  /// No description provided for @fixedCrispAndDry.
+  ///
+  /// In ja, this message translates to:
+  /// **'すっきり辛口'**
+  String get fixedCrispAndDry;
+
+  /// No description provided for @fixedRichAndSavory.
+  ///
+  /// In ja, this message translates to:
+  /// **'しっかり旨み'**
+  String get fixedRichAndSavory;
+
+  /// No description provided for @fixedGentleSweetness.
+  ///
+  /// In ja, this message translates to:
+  /// **'やさしい甘み'**
+  String get fixedGentleSweetness;
+
+  /// No description provided for @fixedFreshAcidity.
+  ///
+  /// In ja, this message translates to:
+  /// **'爽やかな酸味'**
+  String get fixedFreshAcidity;
+
+  /// No description provided for @fixedCouldNotLoad.
+  ///
+  /// In ja, this message translates to:
+  /// **'取得できませんでした'**
+  String get fixedCouldNotLoad;
+
+  /// No description provided for @fixedReloadLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'もう一度読み込む'**
+  String get fixedReloadLabel;
+
+  /// No description provided for @fixedYouVeReachedYourSavedSakeLimit.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存酒の上限に達しました'**
+  String get fixedYouVeReachedYourSavedSakeLimit;
+
+  /// No description provided for @fixedScanSakeYouDLikeToTry.
+  ///
+  /// In ja, this message translates to:
+  /// **'気になるお酒を撮ろう'**
+  String get fixedScanSakeYouDLikeToTry;
+
+  /// No description provided for @fixedShelfCardsOrMenusBothWork.
+  ///
+  /// In ja, this message translates to:
+  /// **'説明カードも、メニューも。'**
+  String get fixedShelfCardsOrMenusBothWork;
+
+  /// No description provided for @fixedScan.
+  ///
+  /// In ja, this message translates to:
+  /// **'撮る'**
+  String get fixedScan;
+
+  /// No description provided for @fixedCollect.
+  ///
+  /// In ja, this message translates to:
+  /// **'集める'**
+  String get fixedCollect;
+
+  /// No description provided for @fixedChoose.
+  ///
+  /// In ja, this message translates to:
+  /// **'選ぶ'**
+  String get fixedChoose;
+
+  /// No description provided for @fixedTryASample.
+  ///
+  /// In ja, this message translates to:
+  /// **'サンプルで試す'**
+  String get fixedTryASample;
+
+  /// No description provided for @fixedSignInToScanMenus.
+  ///
+  /// In ja, this message translates to:
+  /// **'メニュー解析にはログインが必要です'**
+  String get fixedSignInToScanMenus;
+
+  /// No description provided for @fixedPleaseSignInToSaveAnalysisResultsAndTrack.
+  ///
+  /// In ja, this message translates to:
+  /// **'解析結果の保存と利用回数の管理のため、ログインしてください。'**
+  String get fixedPleaseSignInToSaveAnalysisResultsAndTrack;
+
+  /// No description provided for @fixedLocationServicesAreOffTurnThemOnInSettings.
+  ///
+  /// In ja, this message translates to:
+  /// **'端末の位置情報がオフになっています。設定からオンにすると、近くのお店を探せます。'**
+  String get fixedLocationServicesAreOffTurnThemOnInSettings;
+
+  /// No description provided for @fixedAllowLocationAccessToFindPlacesNearby.
+  ///
+  /// In ja, this message translates to:
+  /// **'位置情報を許可すると、現在地の近くのお店を探せます。'**
+  String get fixedAllowLocationAccessToFindPlacesNearby;
+
+  /// No description provided for @fixedCouldNotGetYourLocationCheckYourConnectionAnd.
+  ///
+  /// In ja, this message translates to:
+  /// **'現在地を取得できませんでした。通信状況や位置情報の設定をご確認ください。'**
+  String get fixedCouldNotGetYourLocationCheckYourConnectionAnd;
+
+  /// No description provided for @fixedAllowLocationAccess.
+  ///
+  /// In ja, this message translates to:
+  /// **'位置情報を許可する'**
+  String get fixedAllowLocationAccess;
+
+  /// No description provided for @fixedTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'もう一度試す'**
+  String get fixedTryAgain;
+
+  /// No description provided for @fixedTasteMatch.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みマッチ度'**
+  String get fixedTasteMatch;
+
+  /// No description provided for @fixedTodaySMoodMatch.
+  ///
+  /// In ja, this message translates to:
+  /// **'今日の気分マッチ度'**
+  String get fixedTodaySMoodMatch;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import '../../domain/repository/sake_scan_repository.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:async';
@@ -393,16 +394,18 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
         final login = await showDialog<bool>(
           context: context,
           builder: (dialogContext) => AlertDialog(
-            title: const Text('メニュー解析にはログインが必要です'),
-            content: const Text('解析結果の保存と利用回数の管理のため、ログインしてください。'),
+            title: Text(dialogContext.uiText('メニュー解析にはログインが必要です')),
+            content: Text(
+              dialogContext.uiText('解析結果の保存と利用回数の管理のため、ログインしてください。'),
+            ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext, false),
-                child: const Text('キャンセル'),
+                child: Text(dialogContext.uiText('キャンセル')),
               ),
               FilledButton(
                 onPressed: () => Navigator.pop(dialogContext, true),
-                child: const Text('ログイン'),
+                child: Text(dialogContext.uiText('ログイン')),
               ),
             ],
           ),

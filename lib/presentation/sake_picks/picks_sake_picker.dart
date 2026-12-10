@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -30,7 +31,9 @@ class _PicksSakePickerState extends State<PicksSakePicker> {
   @override
   Widget build(BuildContext context) {
     if (context.watch<AuthState>().user?.uid != widget.ownerUid) {
-      return const SafeArea(child: ListTile(title: Text('ログインし直してください。')));
+      return SafeArea(
+        child: ListTile(title: Text(context.uiText('ログインし直してください。'))),
+      );
     }
     if (catalogQuery != null) {
       return MenuSakeSearchSheet(
@@ -64,14 +67,17 @@ class _PicksSakePickerState extends State<PicksSakePicker> {
           child: Column(
             children: [
               ListTile(
-                title: const Text(
-                  '保存酒から選ぶ',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                title: Text(
+                  context.uiText('保存酒から選ぶ'),
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 trailing: IconButton(
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close),
-                  tooltip: '閉じる',
+                  tooltip: context.uiText('閉じる'),
                 ),
               ),
               if (saved.isNotEmpty)
@@ -80,9 +86,9 @@ class _PicksSakePickerState extends State<PicksSakePicker> {
                   child: TextFormField(
                     initialValue: filter,
                     onChanged: (value) => setState(() => filter = value),
-                    decoration: const InputDecoration(
-                      prefixIcon: Icon(Icons.search),
-                      hintText: '保存酒を絞り込む',
+                    decoration: InputDecoration(
+                      prefixIcon: const Icon(Icons.search),
+                      hintText: context.uiText('保存酒を絞り込む'),
                     ),
                   ),
                 ),
@@ -90,7 +96,9 @@ class _PicksSakePickerState extends State<PicksSakePicker> {
                 child: rows.isEmpty
                     ? Center(
                         child: Text(
-                          saved.isEmpty ? '保存酒はまだありません。' : '一致する保存酒がありません。',
+                          saved.isEmpty
+                              ? context.uiText('保存酒はまだありません。')
+                              : context.uiText('一致する保存酒がありません。'),
                         ),
                       )
                     : ListView.separated(
@@ -109,14 +117,18 @@ class _PicksSakePickerState extends State<PicksSakePicker> {
                               .join('・');
                           return ListTile(
                             leading: _SavedThumbnail(sake: sake),
-                            title: Text(name.isEmpty ? '名称未登録' : name),
+                            title: Text(
+                              name.isEmpty ? context.uiText('名称未登録') : name,
+                            ),
                             subtitle: !linked
-                                ? const Text('商品を検索して選択')
+                                ? Text(context.uiText('商品を検索して選択'))
                                 : subtitle.isEmpty
                                 ? null
                                 : Text(subtitle),
                             enabled: !used,
-                            trailing: used ? const Text('選択済み') : null,
+                            trailing: used
+                                ? Text(context.uiText('選択済み'))
+                                : null,
                             onTap: used
                                 ? null
                                 : () {
@@ -146,7 +158,7 @@ class _PicksSakePickerState extends State<PicksSakePicker> {
               TextButton.icon(
                 onPressed: () => setState(() => catalogQuery = filter.trim()),
                 icon: const Icon(Icons.search),
-                label: const Text('すべてのお酒から探す'),
+                label: Text(context.uiText('すべてのお酒から探す')),
               ),
             ],
           ),

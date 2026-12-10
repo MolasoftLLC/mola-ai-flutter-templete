@@ -2181,7 +2181,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sakeDetailAsAnAmazonAssociateSAKEPEDIAEarnsFrom =>
-      'As an Amazon Associate, SAKEPEDIA earns from qualifying purchases.';
+      'As an Amazon Associate, SAKE MIKKE earns from qualifying purchases.';
 
   @override
   String get sakeDetailFindNearbyPlacesServingThisSake =>
@@ -2681,4 +2681,913 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sakeDetailBalanced => 'Balanced';
+
+  @override
+  String get fixedUseTheSelectedSakeForThisMenuItem =>
+      'Use the selected sake for this menu item.';
+
+  @override
+  String get fixedSearchByBrandOrProductName =>
+      'Search by brand or product name';
+
+  @override
+  String get fixedSearchFailedPleaseTryAgain =>
+      'Search failed. Please try again.';
+
+  @override
+  String get fixedSelect => 'Select';
+
+  @override
+  String get fixedOtherOptionsFromThisBrand => 'Other options from this brand';
+
+  @override
+  String get fixedCouldNotLoadRetry => 'Could not load. Retry';
+
+  @override
+  String get fixedDiscoverSakeByRegionAndFlavor =>
+      'Discover sake by region and flavor.';
+
+  @override
+  String get fixedNoSakeMatchedYourFiltersTryBroadeningYourSearch =>
+      'No sake matched your filters. Try broadening your search.';
+
+  @override
+  String get fixedYourTasteBasedOnYourPicks =>
+      'Your taste, based on your picks';
+
+  @override
+  String get fixedYourSignInStatusHasChanged =>
+      'Your sign-in status has changed.';
+
+  @override
+  String get fixedDiscardYourChanges => 'Discard your changes?';
+
+  @override
+  String get fixedKeepEditing => 'Keep editing';
+
+  @override
+  String get fixedDiscard => 'Discard';
+
+  @override
+  String get fixedEditPicks => 'Edit picks';
+
+  @override
+  String get fixedMySevenPicks => 'My seven picks';
+
+  @override
+  String get fixedReloadPicks => 'Reload picks';
+
+  @override
+  String get fixedAnalyzeTasteFromPicks => 'Analyze taste from picks';
+
+  @override
+  String get fixedYourPublicComment => 'Your public comment';
+
+  @override
+  String get fixedConfirm => 'Confirm';
+
+  @override
+  String get fixedChooseFromSavedSake => 'Choose from saved sake';
+
+  @override
+  String get fixedFilterSavedSake => 'Filter saved sake';
+
+  @override
+  String get fixedSearchAndChooseAProduct => 'Search and choose a product';
+
+  @override
+  String get fixedSelected => 'Selected';
+
+  @override
+  String get fixedSearchAllSake => 'Search all sake';
+
+  @override
+  String get fixedReload => 'Reload';
+
+  @override
+  String get fixedEveryoneSSevenPicks => 'Everyone\'s seven picks';
+
+  @override
+  String get fixedAddYourPicks => 'Add your picks';
+
+  @override
+  String get fixedLoadMore => 'Load more';
+
+  @override
+  String get fixedCommunityPicks => 'Community picks';
+
+  @override
+  String get fixedSevenFavorites => 'Seven favorites';
+
+  @override
+  String get fixedTastePreferences => 'Taste preferences';
+
+  @override
+  String get fixedThisSakeIsCurrentlyPrivate =>
+      'This sake is currently private';
+
+  @override
+  String get fixedFavoritePlaces => 'Favorite places';
+
+  @override
+  String get fixedSuggestionDismissedYourRecordIsStillSaved =>
+      'Suggestion dismissed. Your record is still saved.';
+
+  @override
+  String get fixedAddAPlace => 'Add a place';
+
+  @override
+  String get fixedPinTheSakeYouEnjoyedOrMenusYouFound =>
+      'Pin the sake you enjoyed or menus you found to your map.';
+
+  @override
+  String get fixedEnlargePhoto => 'Enlarge photo';
+
+  @override
+  String get fixedAddAPlaceLabel => 'Add a place';
+
+  @override
+  String get fixedIDonTRemember => 'I don\'t remember';
+
+  @override
+  String get fixedViewMapWithoutLocationAccess =>
+      'View map without location access';
+
+  @override
+  String get fixedSakeMap => 'Sake map';
+
+  @override
+  String get fixedFilterPlacesBySakeName => 'Filter places by sake name';
+
+  @override
+  String get fixedGoToMyLocation => 'Go to my location';
+
+  @override
+  String get fixedOpenInMaps => 'Open in Maps';
+
+  @override
+  String get fixedViewOnTheSakeMap => 'View on the sake map';
+
+  @override
+  String get fixedGoogleMaps => 'Google Maps';
+
+  @override
+  String get fixedSkip => 'Skip';
+
+  @override
+  String get fixedRemovePlace => 'Remove place';
+
+  @override
+  String get fixedWhichSakeIsIt => 'Which sake is it?';
+
+  @override
+  String get fixedNoneOfThese => 'None of these';
+
+  @override
+  String get fixedViewSakeDetails => 'View sake details';
+
+  @override
+  String get fixedPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get fixedContactUs => 'Contact us';
+
+  @override
+  String get fixedDeleteThisRecord => 'Delete this record?';
+
+  @override
+  String get fixedThisDeletesTheSavedSakeAndItsPhotosPlaces =>
+      'This deletes the saved sake and its photos, places, and notes. This cannot be undone.';
+
+  @override
+  String get fixedReloadPhoto => 'Reload photo';
+
+  @override
+  String get fixedTo => 'to';
+
+  @override
+  String get fixedMySevenPicksLabel => 'My seven picks';
+
+  @override
+  String get fixedShareYourSevenFavoriteSakeWithEveryone =>
+      'Share your seven favorite sake with everyone!';
+
+  @override
+  String get fixedAddYourPicksLabel => 'Add your picks';
+
+  @override
+  String get fixedBlockedUsers => 'Blocked users';
+
+  @override
+  String get fixedYouHavenTBlockedAnyone => 'You haven\'t blocked anyone.';
+
+  @override
+  String get fixedCouldNotLoadTheMapRetry => 'Could not load the map. Retry';
+
+  @override
+  String get fixedOpenYourFullMap => 'Open your full map';
+
+  @override
+  String get fixedOpenFullMap => 'Open full map';
+
+  @override
+  String get fixedYourPreferencesArenTSetYet =>
+      'Your preferences aren\'t set yet';
+
+  @override
+  String get fixedChooseSweetDryOrOtherTastesToSeeYour =>
+      'Choose sweet, dry, or other tastes to see your match scores.';
+
+  @override
+  String get fixedSetPreferences => 'Set preferences';
+
+  @override
+  String get fixedCouldNotLoadMatchScoresPleaseTryAgain =>
+      'Could not load match scores. Please try again.';
+
+  @override
+  String get fixedContactAndReporting => 'Contact and reporting';
+
+  @override
+  String get fixedNoneOfTheseAddAsRead => 'None of these — add as read';
+
+  @override
+  String get fixedChooseYourSake => 'Choose your sake';
+
+  @override
+  String get fixedHowItWorks => 'How it works';
+
+  @override
+  String get fixedComparisonCart => 'Comparison cart';
+
+  @override
+  String get fixedTapForDetails => 'Tap for details';
+
+  @override
+  String get fixedRemove => 'Remove';
+
+  @override
+  String get fixedSakeActions => 'Sake actions';
+
+  @override
+  String get fixedRemoveFromCart => 'Remove from cart';
+
+  @override
+  String get fixedTasteProfileUnavailable => 'Taste profile unavailable';
+
+  @override
+  String get fixedChooseAMoodToSeeMatchScores =>
+      'Choose a mood to see match scores';
+
+  @override
+  String get fixedScanToAdd => 'Scan to add';
+
+  @override
+  String get fixedAddFromPhotos => 'Add from photos';
+
+  @override
+  String get fixedWhatKindOfSakeAreYouLookingFor =>
+      'What kind of sake are you looking for?';
+
+  @override
+  String get fixedChooseOneFewer => 'Choose one fewer';
+
+  @override
+  String get fixedChooseOneMore => 'Choose one more';
+
+  @override
+  String get fixedIncludeLimitedEditions => 'Include limited editions';
+
+  @override
+  String get fixedSeeRecommendations => 'See recommendations';
+
+  @override
+  String get fixedForMoreResultsUseAIAnalysisInTheTop =>
+      'For more results, use AI analysis in the top right.';
+
+  @override
+  String get fixedThatSNotSake => 'That\'s not sake!';
+
+  @override
+  String get fixedPleasePhotographASakeLabel =>
+      'Please photograph a sake label.';
+
+  @override
+  String get fixedAFaceWasDetected => 'A face was detected';
+
+  @override
+  String get fixedPleaseRetakeThePhotoWithoutAnyFaces =>
+      'Please retake the photo without any faces.';
+
+  @override
+  String get fixedSearchAgainWithThisPhoto => 'Search again with this photo';
+
+  @override
+  String get fixedSearchByName => 'Search by name';
+
+  @override
+  String get fixedYouCanAddOrEditPlacesNotesAndTaste =>
+      'You can add or edit places, notes, and taste details later.';
+
+  @override
+  String get fixedNotes => 'Notes';
+
+  @override
+  String get fixedSignInToScanLabels => 'Sign in to scan labels';
+
+  @override
+  String get fixedPleaseSignInToConsentToImageUseAnd =>
+      'Please sign in to consent to image use and manage photos and reviews.';
+
+  @override
+  String get fixedHowYourPhotosAreUsed => 'How your photos are used';
+
+  @override
+  String get fixedLabelPhotosCapturedWithThisFeatureWillBeUsed =>
+      'Label photos captured with this feature will be used for:';
+
+  @override
+  String get fixedDisplayToOtherUsersOnThisSakeSDetail =>
+      '• Display to other users on this sake\'s detail page';
+
+  @override
+  String get fixedTrainingAndImprovingAILabelMatching =>
+      '• Training and improving AI label matching';
+
+  @override
+  String get fixedPhotographOnlyTheBottleLabelAvoidFacesNamesAddresses =>
+      'Photograph only the bottle label. Avoid faces, names, addresses, receipts, and other personal information. You can delete your images from the sake detail page after posting. However, results already used for AI training or improvements cannot be reversed.';
+
+  @override
+  String get fixedAgreeAndScanALabel => 'Agree and scan a label';
+
+  @override
+  String get fixedAgreeAndContinue => 'Agree and continue';
+
+  @override
+  String get fixedOurAppHasANewName => 'Our app has a new name!';
+
+  @override
+  String get fixedRemoveFromTheTimeline => 'Remove from the timeline?';
+
+  @override
+  String get fixedYourSavedSakePhotosAndNotesWillRemainPosts =>
+      'Your saved sake, photos, and notes will remain. Posts already shared to X will not be deleted.';
+
+  @override
+  String get fixedRemovedFromTheTimeline => 'Removed from the timeline.';
+
+  @override
+  String get fixedCouldNotDeletePleaseTryAgain =>
+      'Could not delete. Please try again.';
+
+  @override
+  String get fixedBlockThisUser => 'Block this user?';
+
+  @override
+  String get fixedYouWonTSeeThisUserSPostsYou =>
+      'You won\'t see this user\'s posts. You can unblock them in My Page settings.';
+
+  @override
+  String get fixedBlock => 'Block';
+
+  @override
+  String get fixedUserBlocked => 'User blocked.';
+
+  @override
+  String get fixedCouldNotBlockThisUserPleaseTryAgain =>
+      'Could not block this user. Please try again.';
+
+  @override
+  String get fixedRemoveFromTimeline => 'Remove from timeline';
+
+  @override
+  String get fixedReportPost => 'Report post';
+
+  @override
+  String get fixedBlockUser => 'Block user';
+
+  @override
+  String get fixedUnderMaintenance => 'Under maintenance';
+
+  @override
+  String get fixedNoPlacesOrNotesRecordedYet =>
+      'No places or notes recorded yet.';
+
+  @override
+  String get fixedYouVeRefreshedThisMonthSRecommendationsTryAgain =>
+      'You\'ve refreshed this month\'s recommendations. Try again next month.';
+
+  @override
+  String get fixedSetYourTastePreferencesFirst =>
+      'Set your taste preferences first.';
+
+  @override
+  String get fixedCouldNotRefreshRecommendations =>
+      'Could not refresh recommendations.';
+
+  @override
+  String get fixedSakeYouMightLike => 'Sake you might like';
+
+  @override
+  String get fixedHelp => 'Help';
+
+  @override
+  String get fixedReplayTutorial => 'Replay tutorial';
+
+  @override
+  String get fixedCouldNotSavePreferencesPleaseTryAgain =>
+      'Could not save preferences. Please try again.';
+
+  @override
+  String get fixedCouldNotRemoveSavedSakePleaseTryAgain =>
+      'Could not remove saved sake. Please try again.';
+
+  @override
+  String get fixedSortSavedSake => 'Sort saved sake';
+
+  @override
+  String get fixedNewestFirst => 'Newest first';
+
+  @override
+  String get fixedSetYourTastePreferencesToSeeRecommendationsYouCan =>
+      'Set your taste preferences to see recommendations. You can refresh them once a month.';
+
+  @override
+  String get fixedAnalyzingYourTasteFromYourPicks =>
+      'Analyzing your taste from your picks…';
+
+  @override
+  String get fixedSaveAsMyPreferences => 'Save as my preferences';
+
+  @override
+  String get fixedSaving => 'Saving…';
+
+  @override
+  String get fixedNoRecordsYet => 'No records yet';
+
+  @override
+  String get fixedAddNotesPlacesOrTasteDetailsToRevisitThem =>
+      'Add notes, places, or taste details to revisit them here.';
+
+  @override
+  String get fixedFavoritePlacesLabel => 'Favorite places';
+
+  @override
+  String get fixedNoFavoritePlacesYet => 'No favorite places yet.';
+
+  @override
+  String get fixedSelectAPlaceOnTheMapAndTapThe =>
+      'Select a place on the map and tap the star to save it here.';
+
+  @override
+  String get fixedAddAPlaceToASakeRecordToSee =>
+      'Add a place to a sake record to see pins here.';
+
+  @override
+  String get fixedSevenPicksFromPeopleWithSimilarTastes =>
+      'Seven picks from people with similar tastes';
+
+  @override
+  String get fixedClosestTaste => 'Closest taste';
+
+  @override
+  String get fixedSignatureThree => 'Signature three';
+
+  @override
+  String get fixedFourFavorites => 'Four favorites';
+
+  @override
+  String get fixedFromFourFavorites => 'From four favorites';
+
+  @override
+  String get fixedPublish => 'Publish';
+
+  @override
+  String get fixedMakePrivate => 'Make private';
+
+  @override
+  String get fixedEditComment => 'Edit comment';
+
+  @override
+  String get fixedReorderOrSwapSlots => 'Reorder or swap slots';
+
+  @override
+  String get fixedChooseAnotherSake => 'Choose another sake';
+
+  @override
+  String get fixedRemoveFromThisSlot => 'Remove from this slot';
+
+  @override
+  String get fixedChooseASlotToSwap => 'Choose a slot to swap';
+
+  @override
+  String get fixedChooseYourFavoriteSake => 'Choose your favorite sake';
+
+  @override
+  String get fixedNoPublicPicksYet => 'No public picks yet.';
+
+  @override
+  String get fixedNoPicksAvailableForTasteComparisonYet =>
+      'No picks available for taste comparison yet.';
+
+  @override
+  String get fixedUnnamedSake => 'Unnamed sake';
+
+  @override
+  String get fixedNoSavedSakeYet => 'No saved sake yet.';
+
+  @override
+  String get fixedNoMatchingSavedSake => 'No matching saved sake.';
+
+  @override
+  String get fixedYourSelectedSakeCommentAndTastePreferencesYourMy =>
+      'Your selected sake, comment, and taste preferences (your My Page chart) will be public.';
+
+  @override
+  String get fixedAddYourPicksLabelLabel => 'Add your picks';
+
+  @override
+  String get fixedSAKEPEDIAIsNowSAKEMIKKEAllYourRecordsAre =>
+      'SAKEPEDIA is now SAKE MIKKE. All your records are still here. Thank you for being part of our journey.';
+
+  @override
+  String get fixedNoOtherProductsFromThisBrandYet =>
+      'No other products from this brand yet.';
+
+  @override
+  String get fixedPleaseSignInAgain => 'Please sign in again.';
+
+  @override
+  String get fixedCouldNotLoadYourRecordsPleaseTryAgain =>
+      'Could not load your records. Please try again.';
+
+  @override
+  String get fixedCouldNotSavePleaseTryAgain =>
+      'Could not save. Please try again.';
+
+  @override
+  String get fixedChooseAPlaceThatCanBeShownOnThe =>
+      'Choose a place that can be shown on the map.';
+
+  @override
+  String get fixedSavedOnThisDeviceYouCanRetrySyncingFrom =>
+      'Saved on this device. You can retry syncing from your records.';
+
+  @override
+  String get fixedNoRecordsAvailableToAddAPlaceTo =>
+      'No records available to add a place to.';
+
+  @override
+  String get fixedCouldNotLoadThePhoto => 'Could not load the photo';
+
+  @override
+  String get fixedAllPlaces => 'All places';
+
+  @override
+  String get fixedMyPlaces => 'My places';
+
+  @override
+  String get fixedCouldNotOpenTheMapPleaseTryAgain =>
+      'Could not open the map. Please try again.';
+
+  @override
+  String get fixedCouldNotLoadTheImage => 'Could not load the image.';
+
+  @override
+  String get fixedMenu => 'Menu';
+
+  @override
+  String get fixedLoadingTasteProfile => 'Loading taste profile';
+
+  @override
+  String get fixedCouldNotLoadSakeDetailsPleaseTryAgainLater =>
+      'Could not load sake details. Please try again later.';
+
+  @override
+  String get fixedCouldNotRemoveThisItemPleaseTryAgain =>
+      'Could not remove this item. Please try again.';
+
+  @override
+  String get fixedYourMap => 'Your map';
+
+  @override
+  String get fixedWhichSakeWouldYouLikeToAdd =>
+      'Which sake would you like to add?';
+
+  @override
+  String get fixedWhichSakeIsItLabel => 'Which sake is it?';
+
+  @override
+  String get fixedChooseYourSakeDemo => 'Choose your sake · Demo';
+
+  @override
+  String get fixedScanShelfCardsOrMenusOneAtATime =>
+      'Scan shelf cards or menus one at a time';
+
+  @override
+  String get fixedCollectAndCompareSakeYouLike =>
+      'Collect and compare sake you like';
+
+  @override
+  String get fixedChooseYourMoodAndQuantityForRecommendations =>
+      'Choose your mood and quantity for recommendations';
+
+  @override
+  String get fixedScansCountTowardYourMenuAnalysisAllowanceTheCart =>
+      'Scans count toward your menu analysis allowance. The cart holds up to 20 sake. Photos are not saved in the cart.';
+
+  @override
+  String get fixedAIDescriptionsTasteProfilesAndMatchScoresAreEstimates =>
+      'AI descriptions, taste profiles, and match scores are estimates for reference. Limited-edition status is based on descriptions and does not guarantee rarity. Sample products are fictional.';
+
+  @override
+  String get fixedYourAccountHasChangedPleaseReopenThisScreen =>
+      'Your account has changed. Please reopen this screen.';
+
+  @override
+  String get fixedSakeToTry => 'Sake to try';
+
+  @override
+  String get fixedRecommendationsForNow => 'Recommendations for now';
+
+  @override
+  String get fixedHowManyWouldYouLike => 'How many would you like?';
+
+  @override
+  String get fixedChooseTheMoodYouReIn => 'Choose the mood you\'re in';
+
+  @override
+  String get fixedRecentlyViewedSake => 'Recently viewed sake';
+
+  @override
+  String get fixedSakeSuggestions => 'Sake suggestions';
+
+  @override
+  String get fixedCanTFindItTryAIAnalysisInThe =>
+      'Can\'t find it? Try AI analysis in the top right!';
+
+  @override
+  String get fixedCouldNotSaveToPhotosAllowPhotoAdditionsIn =>
+      'Could not save to Photos. Allow photo additions in device settings. Analysis will continue.';
+
+  @override
+  String get fixedNoProductImage => 'No product image';
+
+  @override
+  String get fixedNoImage => 'No image';
+
+  @override
+  String get fixedYouCanNoteThePlaceWhileYouWait =>
+      'You can note the place while you wait.';
+
+  @override
+  String get fixedCouldNotLoadThePhotoUsageTerms =>
+      'Could not load the photo usage terms.';
+
+  @override
+  String get fixedCouldNotSaveYourConsentPleaseTryAgain =>
+      'Could not save your consent. Please try again.';
+
+  @override
+  String get fixedYourAccountHasChangedPleaseReopenTheScanner =>
+      'Your account has changed. Please reopen the scanner.';
+
+  @override
+  String get fixedCheckingYourSavedSake => 'Checking your saved sake…';
+
+  @override
+  String get fixedNoScannedSakeYet => 'No scanned sake yet';
+
+  @override
+  String get fixedYourRecord => 'Your record';
+
+  @override
+  String get fixedUnpublish => 'Unpublish';
+
+  @override
+  String get fixedEmptySlot => 'Empty slot';
+
+  @override
+  String get fixedCurrentlyPrivate => 'Currently private';
+
+  @override
+  String get fixedYouVeAlreadySelectedThisSake =>
+      'You\'ve already selected this sake.';
+
+  @override
+  String get fixedYourPicksAreNowPrivate => 'Your picks are now private.';
+
+  @override
+  String get fixedYourPicksHaveBeenSaved => 'Your picks have been saved.';
+
+  @override
+  String get fixedYourTastePreferencesHaveBeenSaved =>
+      'Your taste preferences have been saved.';
+
+  @override
+  String get fixedCouldNotSavePleaseTryAgainLabel =>
+      'Could not save. Please try again.';
+
+  @override
+  String get fixedCouldNotAnalyzeYourTastePleaseTryAgainLater =>
+      'Could not analyze your taste. Please try again later.';
+
+  @override
+  String get fixedRefreshing => 'Refreshing…';
+
+  @override
+  String get fixedRefreshPicks => 'Refresh picks';
+
+  @override
+  String get fixedSeeMore => 'See more';
+
+  @override
+  String get fixedSorryForTheInterruptionPleaseTryAgainLater =>
+      'Sorry for the interruption. Please try again later.';
+
+  @override
+  String get fixedStartWithAnalyze => 'Start with Analyze';
+
+  @override
+  String get fixedSearchByNameOrFilters => 'Search by name or filters';
+
+  @override
+  String get fixedCollectStampsForSakeYouDiscover =>
+      'Collect stamps for sake you discover';
+
+  @override
+  String get fixedTheCommunityMap => 'The community map';
+
+  @override
+  String get fixedFindSakeToSuitYourTaste => 'Find sake to suit your taste';
+
+  @override
+  String get fixedAJourneyThroughSake => 'A journey through sake';
+
+  @override
+  String get fixedUseScanALabelForBottlesOrScanA =>
+      'Use Scan a label for bottles or Scan a menu for a restaurant menu. Choose photo lets you use saved pictures. This is a tutorial preview.';
+
+  @override
+  String get fixedUseTheHomeSearchBarToFindSakeBy =>
+      'Use the home search bar to find sake by name or filters, then explore its details.';
+
+  @override
+  String get fixedCollectStampsFromSakeYouScanOrRecordBrowse =>
+      'Collect stamps from sake you scan or record. Browse them nationwide or by prefecture.';
+
+  @override
+  String get fixedFindPlacesWithRecordedSakeOnTheMapSwitch =>
+      'Find places with recorded sake on the map. Switch between All places and My places, or filter by sake name.';
+
+  @override
+  String get fixedViewSavedSakeFavoritesAndMenuHistoryTogetherAdd =>
+      'View saved sake, favorites, and menu history together. Add tasting notes and places, or update your preferences.';
+
+  @override
+  String get fixedSetYourTastePreferencesInMyPageToPersonalize =>
+      'Set your taste preferences in My Page to personalize recommendations and match scores.';
+
+  @override
+  String get fixedExploreTheSakeOthersHaveDiscoveredTapAPost =>
+      'Explore the sake others have discovered. Tap a post for details or See more for the full timeline.';
+
+  @override
+  String get fixedPinchToZoomThenTapAPrefectureToBrowse =>
+      'Pinch to zoom, then tap a prefecture to browse brands, products, and your records. Prefectures change color with your recorded product count, turning orange at 10 or more.';
+
+  @override
+  String get fixedMakeEverySakeAMemory => 'Make every sake a memory';
+
+  @override
+  String get fixedScanExploreAndRememberDiscoverYourNextFavoriteNLet =>
+      'Scan, explore, and remember. Discover your next favorite.\\nLet\'s take a tour of SAKE MIKKE.';
+
+  @override
+  String get fixedGetStarted => 'Get started';
+
+  @override
+  String get fixedTakeATour => 'Take a tour';
+
+  @override
+  String get fixedYourSavedSakeFavoriteFlavorsAndMemoriesAllIn =>
+      'Your saved sake, favorite flavors, and memories, all in one place.';
+
+  @override
+  String get fixedProfileAndPoints => 'Profile and points';
+
+  @override
+  String get fixedSavedSake => 'Saved sake';
+
+  @override
+  String get fixedMenuHistory => 'Menu history';
+
+  @override
+  String get fixedManageYourProfileOrSignInHereTapYour =>
+      'Manage your profile or sign in here. Tap your points or badges for details about reactions and map contributions.';
+
+  @override
+  String get fixedRevisitSakeYouVeScannedAndSavedTapA =>
+      'Revisit sake you\'ve scanned and saved. Tap a sake to see photos, places, and other records.';
+
+  @override
+  String get fixedRevisitMenusYouVeScannedOpenAHistoryEntry =>
+      'Revisit menus you\'ve scanned. Open a history entry to see sake details and match scores.';
+
+  @override
+  String get fixedSeeSakeWithRecordedPlacesOnYourOwnMap =>
+      'See sake with recorded places on your own map. Tap to open a full map filtered to My places.';
+
+  @override
+  String get fixedTapTheHeartOnSakeYouLikeToKeep =>
+      'Tap the heart on sake you like to keep your favorites together.';
+
+  @override
+  String get fixedAddAtLeastTwoFavoritesToAnalyzeYourTaste =>
+      'Add at least two favorites to analyze your taste. You can also set preferences yourself to personalize match scores and recommendations.';
+
+  @override
+  String get fixedUpdatingCart => 'Updating cart…';
+
+  @override
+  String get fixedFilter => 'Filter';
+
+  @override
+  String get fixedRefineYourChoices => 'Refine your choices';
+
+  @override
+  String get fixedSurpriseMe => 'Surprise me';
+
+  @override
+  String get fixedCrispAndDry => 'Crisp and dry';
+
+  @override
+  String get fixedRichAndSavory => 'Rich and savory';
+
+  @override
+  String get fixedGentleSweetness => 'Gentle sweetness';
+
+  @override
+  String get fixedFreshAcidity => 'Fresh acidity';
+
+  @override
+  String get fixedCouldNotLoad => 'Could not load';
+
+  @override
+  String get fixedReloadLabel => 'Reload';
+
+  @override
+  String get fixedYouVeReachedYourSavedSakeLimit =>
+      'You\'ve reached your saved sake limit';
+
+  @override
+  String get fixedScanSakeYouDLikeToTry => 'Scan sake you\'d like to try';
+
+  @override
+  String get fixedShelfCardsOrMenusBothWork =>
+      'Shelf cards or menus — both work.';
+
+  @override
+  String get fixedScan => 'Scan';
+
+  @override
+  String get fixedCollect => 'Collect';
+
+  @override
+  String get fixedChoose => 'Choose';
+
+  @override
+  String get fixedTryASample => 'Try a sample';
+
+  @override
+  String get fixedSignInToScanMenus => 'Sign in to scan menus';
+
+  @override
+  String get fixedPleaseSignInToSaveAnalysisResultsAndTrack =>
+      'Please sign in to save analysis results and track your usage.';
+
+  @override
+  String get fixedLocationServicesAreOffTurnThemOnInSettings =>
+      'Location services are off. Turn them on in Settings to find nearby places.';
+
+  @override
+  String get fixedAllowLocationAccessToFindPlacesNearby =>
+      'Allow location access to find places nearby.';
+
+  @override
+  String get fixedCouldNotGetYourLocationCheckYourConnectionAnd =>
+      'Could not get your location. Check your connection and location settings.';
+
+  @override
+  String get fixedAllowLocationAccess => 'Allow location access';
+
+  @override
+  String get fixedTryAgain => 'Try again';
+
+  @override
+  String get fixedTasteMatch => 'Taste match';
+
+  @override
+  String get fixedTodaySMoodMatch => 'Today\'s mood match';
 }

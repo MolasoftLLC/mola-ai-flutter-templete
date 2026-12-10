@@ -1,3 +1,4 @@
+import '../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:io';
 import 'dart:async';
@@ -250,15 +251,18 @@ Widget maintenancePage(
                 color: Color(0xFF17344E),
               ),
               const SizedBox(height: 20),
-              const Text(
-                '現在メンテナンス中です',
+              Text(
+                context.uiText('現在メンテナンス中です'),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               const SizedBox(height: 12),
               Text(
                 release.maintenanceMessage ??
-                    'ご不便をおかけしています。しばらくしてからもう一度お試しください。',
+                    context.uiText('ご不便をおかけしています。しばらくしてからもう一度お試しください。'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 14, height: 1.7),
               ),
@@ -266,7 +270,7 @@ Widget maintenancePage(
                 const SizedBox(height: 16),
                 TextButton(
                   onPressed: () => notifier.launchURL(release.maintenanceUrl!),
-                  child: const Text('詳しく見る'),
+                  child: Text(context.uiText('詳しく見る')),
                 ),
               ],
             ],
@@ -302,7 +306,7 @@ Widget requireUpdate(
               if (release.messageUrl != null)
                 TextButton(
                   onPressed: () => notifier.launchURL(release.messageUrl!),
-                  child: const Text('詳しく見る'),
+                  child: Text(context.uiText('詳しく見る')),
                 ),
             ],
             const SizedBox(height: 12),

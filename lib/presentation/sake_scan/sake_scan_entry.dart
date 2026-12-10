@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:async';
 
@@ -34,16 +35,16 @@ Future<Object?> _openSakeLabelScanner(
     final login = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('ラベル撮影にはログインが必要です'),
-        content: const Text('撮影画像の利用同意と、画像・評価の管理のためログインしてください。'),
+        title: Text(context.uiText('ラベル撮影にはログインが必要です')),
+        content: Text(context.uiText('撮影画像の利用同意と、画像・評価の管理のためログインしてください。')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('キャンセル'),
+            child: Text(context.uiText('キャンセル')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('ログイン'),
+            child: Text(context.uiText('ログイン')),
           ),
         ],
       ),
@@ -68,9 +69,9 @@ Future<Object?> _openSakeLabelScanner(
     agreed = await repository.hasAcceptedLabelConsent();
   } catch (_) {
     if (context.mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('撮影画像の利用条件を確認できませんでした。')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.uiText('撮影画像の利用条件を確認できませんでした。'))),
+      );
     }
     return null;
   }
@@ -82,22 +83,24 @@ Future<Object?> _openSakeLabelScanner(
       barrierDismissible: false,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('撮影画像の利用について'),
+          title: Text(context.uiText('撮影画像の利用について')),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'この機能で撮影した酒瓶のラベル画像は、次の用途で必ず利用されます。',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                Text(
+                  context.uiText('この機能で撮影した酒瓶のラベル画像は、次の用途で必ず利用されます。'),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 12),
-                const Text('・このお酒の詳細画面で、他のユーザーにも表示'),
-                const Text('・AIラベル照合機能の学習・精度向上'),
+                Text(context.uiText('・このお酒の詳細画面で、他のユーザーにも表示')),
+                Text(context.uiText('・AIラベル照合機能の学習・精度向上')),
                 const SizedBox(height: 12),
-                const Text(
-                  '人物の顔、氏名、住所、伝票などの個人情報が写らないよう、酒瓶のラベルだけを撮影してください。投稿後は、お酒の詳細画面から自分の画像を削除できます。ただし、削除前にAIの学習・精度向上に利用された結果を取り消すことはできません。',
+                Text(
+                  context.uiText(
+                    '人物の顔、氏名、住所、伝票などの個人情報が写らないよう、酒瓶のラベルだけを撮影してください。投稿後は、お酒の詳細画面から自分の画像を削除できます。ただし、削除前にAIの学習・精度向上に利用された結果を取り消すことはできません。',
+                  ),
                 ),
                 const SizedBox(height: 8),
                 CheckboxListTile(
@@ -105,7 +108,7 @@ Future<Object?> _openSakeLabelScanner(
                   value: checked,
                   onChanged: (value) =>
                       setDialogState(() => checked = value == true),
-                  title: const Text('上記に同意してラベルを撮影する'),
+                  title: Text(context.uiText('上記に同意してラベルを撮影する')),
                   controlAffinity: ListTileControlAffinity.leading,
                 ),
               ],
@@ -114,13 +117,13 @@ Future<Object?> _openSakeLabelScanner(
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('キャンセル'),
+              child: Text(context.uiText('キャンセル')),
             ),
             FilledButton(
               onPressed: checked
                   ? () => Navigator.pop(dialogContext, true)
                   : null,
-              child: const Text('同意して進む'),
+              child: Text(context.uiText('同意して進む')),
             ),
           ],
         ),
@@ -137,7 +140,7 @@ Future<Object?> _openSakeLabelScanner(
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('同意を保存できませんでした。もう一度お試しください。')),
+          SnackBar(content: Text(context.uiText('同意を保存できませんでした。もう一度お試しください。'))),
         );
       }
       return null;
@@ -147,7 +150,7 @@ Future<Object?> _openSakeLabelScanner(
   if (!context.mounted) return null;
   if (authRepository.currentUser?.uid != checkedUserId) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('アカウントが変わりました。もう一度スキャンを開いてください。')),
+      SnackBar(content: Text(context.uiText('アカウントが変わりました。もう一度スキャンを開いてください。'))),
     );
     return null;
   }
@@ -178,14 +181,17 @@ Future<bool> _checkScanCapacity(BuildContext context, String userId) async {
   final loadingRoute = DialogRoute<void>(
     context: context,
     barrierDismissible: false,
-    builder: (_) => const PopScope(
+    builder: (_) => PopScope(
       canPop: false,
       child: AlertDialog(
         content: Row(
           children: [
-            SizedBox.square(dimension: 24, child: CircularProgressIndicator()),
-            SizedBox(width: 16),
-            Expanded(child: Text('保存件数を確認しています…')),
+            const SizedBox.square(
+              dimension: 24,
+              child: CircularProgressIndicator(),
+            ),
+            const SizedBox(width: 16),
+            Expanded(child: Text(context.uiText('保存件数を確認しています…'))),
           ],
         ),
       ),
@@ -220,7 +226,7 @@ Future<bool> _checkScanCapacity(BuildContext context, String userId) async {
       actions: [
         FilledButton(
           onPressed: () => Navigator.pop(dialogContext),
-          child: const Text('閉じる'),
+          child: Text(context.uiText('閉じる')),
         ),
       ],
     ),

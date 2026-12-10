@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 
 class HomeSectionTitle extends StatelessWidget {
@@ -87,7 +88,7 @@ class HomeSectionTitle extends StatelessWidget {
                     const SizedBox(width: 4),
                   ],
                   Text(
-                    actionLabel,
+                    context.uiText(actionLabel),
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,

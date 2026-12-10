@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -204,7 +205,9 @@ class _SakeStampAcquisitionDemoState extends State<SakeStampAcquisitionDemo>
                                         Text(
                                           english
                                               ? 'A sake encounter, an everyday memory'
-                                              : '一杯の出会いを、日々の思い出に',
+                                              : context.uiText(
+                                                  '一杯の出会いを、日々の思い出に',
+                                                ),
                                           style: const TextStyle(
                                             color: Color(0xFF83765F),
                                             fontSize: 11,
@@ -361,7 +364,9 @@ class _SakeStampAcquisitionDemoState extends State<SakeStampAcquisitionDemo>
                               foregroundColor: _navy,
                               minimumSize: const Size(0, 48),
                             ),
-                            child: Text(english ? 'Close' : '閉じる'),
+                            child: Text(
+                              english ? 'Close' : context.uiText('閉じる'),
+                            ),
                           ),
                         ),
                       ],

@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -176,11 +177,11 @@ class _SakeComparisonPageState extends State<SakeComparisonPage>
               height: MediaQuery.sizeOf(sheetContext).height * .65,
               child: Column(
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.all(20),
+                  Padding(
+                    padding: const EdgeInsets.all(20),
                     child: Text(
-                      'どのお酒を追加する？',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      context.uiText('どのお酒を追加する？'),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
                   Expanded(
@@ -234,11 +235,11 @@ class _SakeComparisonPageState extends State<SakeComparisonPage>
               height: MediaQuery.sizeOf(sheetContext).height * .65,
               child: Column(
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.all(20),
+                  Padding(
+                    padding: const EdgeInsets.all(20),
                     child: Text(
-                      'どのお酒ですか？',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      context.uiText('どのお酒ですか？'),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
                   Expanded(
@@ -258,7 +259,7 @@ class _SakeComparisonPageState extends State<SakeComparisonPage>
                       sheetContext,
                       MenuSakeCandidate(sake: reviewed),
                     ),
-                    child: const Text('この中にない・そのまま追加'),
+                    child: Text(context.uiText('この中にない・そのまま追加')),
                   ),
                 ],
               ),
@@ -547,46 +548,50 @@ class _SakeComparisonPageState extends State<SakeComparisonPage>
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => const SafeArea(
+      builder: (_) => SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'お酒えらび・デモ',
-                style: TextStyle(
+                context.uiText('お酒えらび・デモ'),
+                style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: _navy,
                 ),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.document_scanner_outlined),
-                title: Text('説明カードやメニューを1件ずつ撮影'),
+                leading: const Icon(Icons.document_scanner_outlined),
+                title: Text(context.uiText('説明カードやメニューを1件ずつ撮影')),
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.shopping_basket_outlined),
-                title: Text('気になるお酒を集めて比較'),
+                leading: const Icon(Icons.shopping_basket_outlined),
+                title: Text(context.uiText('気になるお酒を集めて比較')),
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.auto_awesome),
-                title: Text('気分と本数を選んで、おすすめを確認'),
+                leading: const Icon(Icons.auto_awesome),
+                title: Text(context.uiText('気分と本数を選んで、おすすめを確認')),
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               Text(
-                '読み取りはメニュー解析の利用回数に含まれます。カートは20本まで。写真はカートに保存しません。',
-                style: TextStyle(fontSize: 12, color: Colors.blueGrey),
+                context.uiText(
+                  '読み取りはメニュー解析の利用回数に含まれます。カートは20本まで。写真はカートに保存しません。',
+                ),
+                style: const TextStyle(fontSize: 12, color: Colors.blueGrey),
               ),
-              SizedBox(height: 12),
+              const SizedBox(height: 12),
               Text(
-                'AI推定の説明・味わい・マッチ度は参考情報です。限定品は説明の記載を参考にし、希少性を保証するものではありません。サンプルは架空の商品です。',
-                style: TextStyle(fontSize: 12, color: Colors.blueGrey),
+                context.uiText(
+                  'AI推定の説明・味わい・マッチ度は参考情報です。限定品は説明の記載を参考にし、希少性を保証するものではありません。サンプルは架空の商品です。',
+                ),
+                style: const TextStyle(fontSize: 12, color: Colors.blueGrey),
               ),
             ],
           ),
@@ -600,9 +605,9 @@ class _SakeComparisonPageState extends State<SakeComparisonPage>
     final preference = context.watch<MyPageState>().tasteProfile;
     final owner = context.watch<AuthRepository>().currentUser?.uid ?? 'guest';
     if (owner != _owner) {
-      return const Scaffold(
-        appBar: PrimaryAppBar(title: 'お酒えらび'),
-        body: Center(child: Text('アカウントが変わりました。画面を開き直してください。')),
+      return Scaffold(
+        appBar: PrimaryAppBar(title: context.uiText('お酒えらび')),
+        body: Center(child: Text(context.uiText('アカウントが変わりました。画面を開き直してください。'))),
       );
     }
     final sorted = [..._items]

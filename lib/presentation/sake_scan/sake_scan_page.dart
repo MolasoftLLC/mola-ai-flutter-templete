@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:async';
 import 'dart:io';
@@ -528,8 +529,10 @@ class _SakeScanPageState extends State<SakeScanPage>
     }
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('写真ライブラリに保存できませんでした。端末の設定で写真への追加を許可してください。解析は続けます。'),
+      SnackBar(
+        content: Text(
+          context.uiText('写真ライブラリに保存できませんでした。端末の設定で写真への追加を許可してください。解析は続けます。'),
+        ),
       ),
     );
   }
@@ -998,12 +1001,12 @@ class _SakeScanPageState extends State<SakeScanPage>
           context: context,
           barrierDismissible: false,
           builder: (dialogContext) => AlertDialog(
-            title: const Text('日本酒じゃないじゃーん！'),
-            content: const Text('日本酒のラベルを撮影してね。'),
+            title: Text(context.uiText('日本酒じゃないじゃーん！')),
+            content: Text(context.uiText('日本酒のラベルを撮影してね。')),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(dialogContext).pop(),
-                child: const Text('閉じる'),
+                child: Text(context.uiText('閉じる')),
               ),
             ],
           ),
@@ -1036,7 +1039,7 @@ class _SakeScanPageState extends State<SakeScanPage>
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(dialogContext).pop(),
-                child: const Text('閉じる'),
+                child: Text(context.uiText('閉じる')),
               ),
             ],
           ),
@@ -1056,12 +1059,12 @@ class _SakeScanPageState extends State<SakeScanPage>
           context: context,
           barrierDismissible: false,
           builder: (dialogContext) => AlertDialog(
-            title: const Text('人の顔が検出されました'),
-            content: const Text('顔が写らないように撮影してください。'),
+            title: Text(context.uiText('人の顔が検出されました')),
+            content: Text(context.uiText('顔が写らないように撮影してください。')),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(dialogContext).pop(),
-                child: const Text('閉じる'),
+                child: Text(context.uiText('閉じる')),
               ),
             ],
           ),
@@ -1239,7 +1242,7 @@ class _SakeScanPageState extends State<SakeScanPage>
               const SizedBox(height: 8),
               OutlinedButton(
                 onPressed: () => Navigator.of(dialogContext).pop('retry'),
-                child: const Text('この写真でもう一度探す'),
+                child: Text(context.uiText('この写真でもう一度探す')),
               ),
               const SizedBox(height: 8),
               TextButton(
@@ -1624,11 +1627,13 @@ class _SakeScanPageState extends State<SakeScanPage>
                                         ),
                                       ],
                                       if (!hasImage)
-                                        const Padding(
-                                          padding: EdgeInsets.only(top: 3),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            top: 3,
+                                          ),
                                           child: Text(
-                                            '商品画像なし',
-                                            style: TextStyle(
+                                            context.uiText('商品画像なし'),
+                                            style: const TextStyle(
                                               color: Color(0xFFB45309),
                                               fontSize: 10.5,
                                               fontWeight: FontWeight.w600,
@@ -1736,7 +1741,7 @@ class _SakeScanPageState extends State<SakeScanPage>
                       context,
                     ).pop<String>(candidate.canonicalProductName),
               icon: const Icon(Icons.search),
-              label: const Text('名前から検索する'),
+              label: Text(context.uiText('名前から検索する')),
               style: TextButton.styleFrom(
                 foregroundColor: const Color(0xFF1D3567),
               ),
@@ -1799,9 +1804,9 @@ class _SakeScanPageState extends State<SakeScanPage>
               ),
             ),
             const SizedBox(height: 4),
-            const Text(
-              '場所や感想、味わいは後からでも追加・変更できます。',
-              style: TextStyle(color: Color(0xFF697386), fontSize: 12),
+            Text(
+              context.uiText('場所や感想、味わいは後からでも追加・変更できます。'),
+              style: const TextStyle(color: Color(0xFF697386), fontSize: 12),
             ),
             const SizedBox(height: 14),
             Expanded(
@@ -1821,9 +1826,9 @@ class _SakeScanPageState extends State<SakeScanPage>
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const Text(
-                              '飲んだ場所・買った場所',
-                              style: TextStyle(
+                            Text(
+                              context.uiText('飲んだ場所・買った場所'),
+                              style: const TextStyle(
                                 color: Color(0xFF1D3567),
                                 fontWeight: FontWeight.w700,
                               ),
@@ -1873,9 +1878,9 @@ class _SakeScanPageState extends State<SakeScanPage>
                               ),
                             ),
                             const SizedBox(height: 18),
-                            const Text(
-                              'タグ',
-                              style: TextStyle(
+                            Text(
+                              context.uiText('タグ'),
+                              style: const TextStyle(
                                 color: Color(0xFF1D3567),
                                 fontWeight: FontWeight.w700,
                               ),
@@ -1914,9 +1919,9 @@ class _SakeScanPageState extends State<SakeScanPage>
                               }).toList(),
                             ),
                             const SizedBox(height: 18),
-                            const Text(
-                              'ひとこと・感想',
-                              style: TextStyle(
+                            Text(
+                              context.uiText('ひとこと・感想'),
+                              style: const TextStyle(
                                 color: Color(0xFF1D3567),
                                 fontWeight: FontWeight.w700,
                               ),
@@ -1931,7 +1936,7 @@ class _SakeScanPageState extends State<SakeScanPage>
                               onChanged: (_) => _markRecordDirty(),
                               style: const TextStyle(color: Color(0xFF1D3567)),
                               decoration: InputDecoration(
-                                hintText: '香りや味、食事との相性を残す',
+                                hintText: context.uiText('香りや味、食事との相性を残す'),
                                 hintStyle: const TextStyle(
                                   color: Color(0xFF8B96A6),
                                 ),
@@ -2107,7 +2112,7 @@ class _SakeScanPageState extends State<SakeScanPage>
             if (atSavedLimit)
               FilledButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text('閉じる'),
+                child: Text(context.uiText('閉じる')),
               )
             else if (canContinueWithBackLabel) ...[
               FilledButton.icon(
@@ -2128,7 +2133,9 @@ class _SakeScanPageState extends State<SakeScanPage>
                 icon: Icon(
                   faceDetected ? Icons.camera_alt_outlined : Icons.refresh,
                 ),
-                label: Text(faceDetected ? '表ラベルを撮り直す' : 'この写真でもう一度探す'),
+                label: Text(
+                  faceDetected ? '表ラベルを撮り直す' : context.uiText('この写真でもう一度探す'),
+                ),
               ),
               if (!faceDetected)
                 TextButton.icon(
@@ -2386,18 +2393,18 @@ class _NoCandidateImage extends StatelessWidget {
   const _NoCandidateImage();
 
   @override
-  Widget build(BuildContext context) => const Column(
+  Widget build(BuildContext context) => Column(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      Icon(
+      const Icon(
         Icons.image_not_supported_outlined,
         size: 20,
         color: Color(0xFF697386),
       ),
-      SizedBox(height: 2),
+      const SizedBox(height: 2),
       Text(
-        '画像なし',
-        style: TextStyle(
+        context.uiText('画像なし'),
+        style: const TextStyle(
           color: Color(0xFF697386),
           fontSize: 8.5,
           fontWeight: FontWeight.w600,

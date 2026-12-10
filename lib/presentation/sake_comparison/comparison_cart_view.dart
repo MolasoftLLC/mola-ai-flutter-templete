@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../domain/eintities/preferences/taste_preference_profile.dart';
@@ -56,16 +57,16 @@ class ComparisonCartView extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: const Color(0xFFF3F5F9),
     appBar: PrimaryAppBar(
-      title: 'お酒えらび',
+      title: context.uiText('お酒えらび'),
       actions: [
         IconButton(
-          tooltip: '使い方',
+          tooltip: context.uiText('使い方'),
           onPressed: onHelp,
           icon: const Icon(Icons.help_outline),
         ),
         IconButton(
           key: cartKey,
-          tooltip: '比較カート',
+          tooltip: context.uiText('比較カート'),
           onPressed: () {
             if (scrollController.hasClients) {
               scrollController.animateTo(
@@ -94,7 +95,7 @@ class ComparisonCartView extends StatelessWidget {
                   controller: scrollController,
                   padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
                   children: [
-                    if (items.isEmpty) _emptyState(),
+                    if (items.isEmpty) _emptyState(context),
                     if (items.isNotEmpty) ...[
                       Row(
                         children: [
@@ -103,10 +104,10 @@ class ComparisonCartView extends StatelessWidget {
                             color: _navy,
                           ),
                           const SizedBox(width: 8),
-                          const Expanded(
+                          Expanded(
                             child: Text(
-                              '気になるお酒',
-                              style: TextStyle(
+                              context.uiText('気になるお酒'),
+                              style: const TextStyle(
                                 fontSize: 21,
                                 fontWeight: FontWeight.w800,
                                 color: _navy,
@@ -120,9 +121,12 @@ class ComparisonCartView extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 6),
-                      const Text(
-                        'タップで詳しく',
-                        style: TextStyle(fontSize: 12, color: Colors.blueGrey),
+                      Text(
+                        context.uiText('タップで詳しく'),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.blueGrey,
+                        ),
                       ),
                       const SizedBox(height: 18),
                     ],
@@ -149,7 +153,7 @@ class ComparisonCartView extends StatelessWidget {
                             ),
                             TextButton(
                               onPressed: onReset,
-                              child: const Text('解除'),
+                              child: Text(context.uiText('解除')),
                             ),
                           ],
                         ),
@@ -177,7 +181,7 @@ class ComparisonCartView extends StatelessWidget {
           ),
   );
 
-  Widget _emptyState() => Padding(
+  Widget _emptyState(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 28),
     child: Column(
       children: [
@@ -214,14 +218,18 @@ class ComparisonCartView extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: const Column(
+                    child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.article_outlined, size: 48, color: _navy),
-                        SizedBox(height: 8),
+                        const Icon(
+                          Icons.article_outlined,
+                          size: 48,
+                          color: _navy,
+                        ),
+                        const SizedBox(height: 8),
                         Text(
-                          'メニュー',
-                          style: TextStyle(color: _navy, fontSize: 12),
+                          context.uiText('メニュー'),
+                          style: const TextStyle(color: _navy, fontSize: 12),
                         ),
                       ],
                     ),
@@ -258,41 +266,44 @@ class ComparisonCartView extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 22),
-        const Text(
-          '気になるお酒を撮ろう',
+        Text(
+          context.uiText('気になるお酒を撮ろう'),
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 25,
             fontWeight: FontWeight.w800,
             color: _navy,
           ),
         ),
         const SizedBox(height: 8),
-        const Text(
-          '説明カードも、メニューも。',
-          style: TextStyle(color: Colors.blueGrey, fontSize: 15),
+        Text(
+          context.uiText('説明カードも、メニューも。'),
+          style: const TextStyle(color: Colors.blueGrey, fontSize: 15),
         ),
         const SizedBox(height: 28),
-        const Row(
+        Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _Step(icon: Icons.document_scanner_outlined, label: '撮る'),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Icon(Icons.chevron_right, color: Colors.blueGrey),
+            _Step(
+              icon: Icons.document_scanner_outlined,
+              label: context.uiText('撮る'),
             ),
-            _Step(icon: Icons.add_shopping_cart, label: '集める'),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Icon(Icons.chevron_right, color: Colors.blueGrey),
+            const Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: const Icon(Icons.chevron_right, color: Colors.blueGrey),
             ),
-            _Step(icon: Icons.auto_awesome, label: '選ぶ'),
+            _Step(icon: Icons.add_shopping_cart, label: context.uiText('集める')),
+            const Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: const Icon(Icons.chevron_right, color: Colors.blueGrey),
+            ),
+            _Step(icon: Icons.auto_awesome, label: context.uiText('選ぶ')),
           ],
         ),
         const SizedBox(height: 26),
         TextButton(
           onPressed: busy ? null : onSamples,
-          child: const Text('サンプルで試す'),
+          child: Text(context.uiText('サンプルで試す')),
         ),
       ],
     ),
@@ -304,7 +315,7 @@ class ComparisonCartView extends StatelessWidget {
     final profile = item.profile;
     final tags = <String>[
       if (item.sake.type?.isNotEmpty == true) item.sake.type!,
-      if (profile != null && profile.fruity >= .65) 'フルーティ',
+      if (profile != null && profile.fruity >= .65) context.uiText('フルーティ'),
       if (profile != null && profile.dryness >= .65) '辛口',
       if (profile != null && profile.sweetness >= .65) '甘み',
       if (profile != null && profile.umami >= .65) '旨み',
@@ -328,13 +339,13 @@ class ComparisonCartView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (selected) ...[
-                const Row(
+                Row(
                   children: [
-                    Icon(Icons.auto_awesome, size: 16, color: _navy),
-                    SizedBox(width: 6),
+                    const Icon(Icons.auto_awesome, size: 16, color: _navy),
+                    const SizedBox(width: 6),
                     Text(
-                      '今のおすすめ',
-                      style: TextStyle(
+                      context.uiText('今のおすすめ'),
+                      style: const TextStyle(
                         color: _navy,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -364,14 +375,14 @@ class ComparisonCartView extends StatelessWidget {
                     width: 44,
                     height: 44,
                     child: PopupMenuButton<String>(
-                      tooltip: 'お酒の操作',
+                      tooltip: context.uiText('お酒の操作'),
                       padding: EdgeInsets.zero,
                       onSelected: (_) => onRemove(item),
                       itemBuilder: (_) => [
                         PopupMenuItem(
                           value: 'remove',
                           enabled: !busy,
-                          child: const Text('カートから外す'),
+                          child: Text(context.uiText('カートから外す')),
                         ),
                       ],
                       icon: const Icon(
@@ -392,7 +403,9 @@ class ComparisonCartView extends StatelessWidget {
               ],
               const SizedBox(height: 12),
               SakeTasteMatchPreview(
-                label: preference != null ? '好みマッチ度' : '今日の気分マッチ度',
+                label: context.uiText(
+                  preference != null ? '好みマッチ度' : '今日の気分マッチ度',
+                ),
                 percent: item.match(target),
                 profile: profile,
                 preference: target,
@@ -405,14 +418,20 @@ class ComparisonCartView extends StatelessWidget {
                   if (item.sample) const _Tag('サンプル'),
                   if (!item.sample && item.estimated) const _Tag('AI推定'),
                   if (item.profile == null)
-                    const Text(
-                      '味わい未取得',
-                      style: TextStyle(fontSize: 11, color: Colors.blueGrey),
+                    Text(
+                      context.uiText('味わい未取得'),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Colors.blueGrey,
+                      ),
                     )
                   else if (target == null)
-                    const Text(
-                      '気分を選ぶとマッチ度を表示',
-                      style: TextStyle(fontSize: 11, color: Colors.blueGrey),
+                    Text(
+                      context.uiText('気分を選ぶとマッチ度を表示'),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Colors.blueGrey,
+                      ),
                     ),
                   const Spacer(),
                   const Icon(Icons.arrow_forward, color: _navy, size: 18),
@@ -445,7 +464,7 @@ class ComparisonCartView extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                progress.isEmpty ? 'カートを更新中…' : progress,
+                progress.isEmpty ? context.uiText('カートを更新中…') : progress,
                 style: const TextStyle(fontSize: 12, color: _navy),
                 textAlign: TextAlign.center,
               ),
@@ -468,7 +487,7 @@ class ComparisonCartView extends StatelessWidget {
                         ),
                       ),
                       icon: const Icon(Icons.document_scanner_outlined),
-                      label: const Text('撮影して追加'),
+                      label: Text(context.uiText('撮影して追加')),
                     ),
                   )
                 else ...[
@@ -480,7 +499,7 @@ class ComparisonCartView extends StatelessWidget {
                       minimumSize: const Size(0, 54),
                     ),
                     icon: const Icon(Icons.add_a_photo_outlined, size: 20),
-                    label: const Text('追加'),
+                    label: Text(context.uiText('追加')),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -495,15 +514,15 @@ class ComparisonCartView extends StatelessWidget {
                       icon: const Icon(Icons.tune, size: 19),
                       label: Text(
                         MediaQuery.sizeOf(context).width < 360
-                            ? '絞り込む'
-                            : 'こだわりで絞り込む',
+                            ? context.uiText('絞り込む')
+                            : context.uiText('こだわりで絞り込む'),
                       ),
                     ),
                   ),
                 ],
                 const SizedBox(width: 6),
                 IconButton(
-                  tooltip: '写真から追加',
+                  tooltip: context.uiText('写真から追加'),
                   onPressed: busy ? null : onGallery,
                   icon: const Icon(Icons.photo_library_outlined, color: _navy),
                 ),
@@ -591,9 +610,9 @@ class _ComparisonPreferenceSheetState extends State<ComparisonPreferenceSheet> {
             ),
           ),
           const SizedBox(height: 24),
-          const Text(
-            'どんなお酒を選びたい？',
-            style: TextStyle(
+          Text(
+            context.uiText('どんなお酒を選びたい？'),
+            style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w800,
               color: _navy,
@@ -615,12 +634,12 @@ class _ComparisonPreferenceSheetState extends State<ComparisonPreferenceSheet> {
                     ComparisonMood.fresh => Icons.water_drop_outlined,
                   }, size: 18),
                   label: Text(switch (option) {
-                    ComparisonMood.any => 'おまかせ',
-                    ComparisonMood.fruity => 'フルーティ',
-                    ComparisonMood.crisp => 'すっきり辛口',
-                    ComparisonMood.rich => 'しっかり旨み',
-                    ComparisonMood.sweet => 'やさしい甘み',
-                    ComparisonMood.fresh => '爽やかな酸味',
+                    ComparisonMood.any => context.uiText('おまかせ'),
+                    ComparisonMood.fruity => context.uiText('フルーティ'),
+                    ComparisonMood.crisp => context.uiText('すっきり辛口'),
+                    ComparisonMood.rich => context.uiText('しっかり旨み'),
+                    ComparisonMood.sweet => context.uiText('やさしい甘み'),
+                    ComparisonMood.fresh => context.uiText('爽やかな酸味'),
                   }),
                   selected: mood == option,
                   showCheckmark: false,
@@ -632,10 +651,10 @@ class _ComparisonPreferenceSheetState extends State<ComparisonPreferenceSheet> {
           const SizedBox(height: 22),
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  '何本選ぶ？',
-                  style: TextStyle(
+                  context.uiText('何本選ぶ？'),
+                  style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     color: _navy,
@@ -643,12 +662,14 @@ class _ComparisonPreferenceSheetState extends State<ComparisonPreferenceSheet> {
                 ),
               ),
               IconButton(
-                tooltip: '1本減らす',
+                tooltip: context.uiText('1本減らす'),
                 onPressed: bottles > 1 ? () => setState(() => bottles--) : null,
                 icon: const Icon(Icons.remove_circle_outline),
               ),
               Text(
-                '$bottles本',
+                Localizations.localeOf(context).languageCode == 'en'
+                    ? '$bottles bottles'
+                    : '$bottles本',
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -656,7 +677,7 @@ class _ComparisonPreferenceSheetState extends State<ComparisonPreferenceSheet> {
                 ),
               ),
               IconButton(
-                tooltip: '1本増やす',
+                tooltip: context.uiText('1本増やす'),
                 onPressed: bottles < widget.maxBottles
                     ? () => setState(() => bottles++)
                     : null,
@@ -667,7 +688,7 @@ class _ComparisonPreferenceSheetState extends State<ComparisonPreferenceSheet> {
           const SizedBox(height: 12),
           FilterChip(
             avatar: const Icon(Icons.diamond_outlined, size: 18),
-            label: const Text('限定ものも気になる'),
+            label: Text(context.uiText('限定ものも気になる')),
             selected: limited,
             selectedColor: _paleBlue,
             checkmarkColor: _navy,
@@ -675,11 +696,11 @@ class _ComparisonPreferenceSheetState extends State<ComparisonPreferenceSheet> {
           ),
           const SizedBox(height: 24),
           if (!widget.hasPreference && mood == ComparisonMood.any && !limited)
-            const Padding(
-              padding: EdgeInsets.only(bottom: 10),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
               child: Text(
-                '飲みたい気分をひとつ選んでね',
-                style: TextStyle(fontSize: 12, color: Colors.blueGrey),
+                context.uiText('飲みたい気分をひとつ選んでね'),
+                style: const TextStyle(fontSize: 12, color: Colors.blueGrey),
               ),
             ),
           SizedBox(
@@ -705,7 +726,7 @@ class _ComparisonPreferenceSheetState extends State<ComparisonPreferenceSheet> {
                 ),
               ),
               icon: const Icon(Icons.auto_awesome),
-              label: const Text('この条件でおすすめを見る'),
+              label: Text(context.uiText('この条件でおすすめを見る')),
             ),
           ),
         ],

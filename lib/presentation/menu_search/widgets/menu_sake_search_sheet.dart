@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../domain/repository/place_map_repository.dart';
@@ -98,20 +99,24 @@ class _MenuSakeSearchSheetState extends State<MenuSakeSearchSheet> {
             Row(
               children: [
                 if (widget.onBack != null) BackButton(onPressed: widget.onBack),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    '名前で探して選ぶ',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    context.uiText('名前で探して選ぶ'),
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
                 IconButton(
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close),
-                  tooltip: '閉じる',
+                  tooltip: context.uiText('閉じる'),
                 ),
               ],
             ),
-            if (widget.onBack == null) const Text('選んだお酒を、このメニューの結果に反映します。'),
+            if (widget.onBack == null)
+              Text(context.uiText('選んだお酒を、このメニューの結果に反映します。')),
             const SizedBox(height: 16),
             TextField(
               controller: _controller,
@@ -119,7 +124,7 @@ class _MenuSakeSearchSheetState extends State<MenuSakeSearchSheet> {
               onSubmitted: (_) => _search(),
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: '銘柄・商品名で検索',
+                hintText: context.uiText('銘柄・商品名で検索'),
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -129,8 +134,11 @@ class _MenuSakeSearchSheetState extends State<MenuSakeSearchSheet> {
             const SizedBox(height: 12),
             if (_loading) const LinearProgressIndicator(),
             if (_error) ...[
-              const Text('検索できませんでした。もう一度お試しください。'),
-              TextButton(onPressed: _search, child: const Text('再試行')),
+              Text(context.uiText('検索できませんでした。もう一度お試しください。')),
+              TextButton(
+                onPressed: _search,
+                child: Text(context.uiText('再試行')),
+              ),
             ],
             if (!_loading && !_error && _results.isEmpty)
               Text(
@@ -163,9 +171,9 @@ class _MenuSakeSearchSheetState extends State<MenuSakeSearchSheet> {
                     subtitle: Text(
                       [sake.brewery, sake.type].whereType<String>().join('・'),
                     ),
-                    trailing: const Text(
-                      '選択',
-                      style: TextStyle(
+                    trailing: Text(
+                      context.uiText('選択'),
+                      style: const TextStyle(
                         color: Color(0xFF143861),
                         fontWeight: FontWeight.bold,
                       ),

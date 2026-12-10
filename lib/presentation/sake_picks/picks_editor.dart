@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../domain/notifier/auth/auth_notifier.dart';
@@ -65,10 +66,11 @@ class _PicksEditorState extends State<PicksEditor> {
             .toSet(),
       ),
     );
-    if (!sameOwner || selected == null || selected.sakeId == null) return;
+    if (!mounted || !sameOwner || selected == null || selected.sakeId == null)
+      return;
     if (slots[index]?.sake.sakeId == selected.sakeId) return;
     if (slots.nonNulls.any((p) => p.sake.sakeId == selected.sakeId)) {
-      message('このお酒はすでに選んでいます。');
+      message(context.uiText('このお酒はすでに選んでいます。'));
       return;
     }
     change(() => slots[index] = SakePick(selected));
@@ -99,16 +101,16 @@ class _PicksEditorState extends State<PicksEditor> {
       builder: (_) => ListView(
         shrinkWrap: true,
         children: [
-          const ListTile(
+          ListTile(
             title: Text(
-              '入れ替え先を選ぶ',
-              style: TextStyle(fontWeight: FontWeight.bold),
+              context.uiText('入れ替え先を選ぶ'),
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
           for (var i = 0; i < 7; i++)
             if (i != index)
               ListTile(
-                title: Text(slots[i]?.sake.name ?? '空き枠'),
+                title: Text(slots[i]?.sake.name ?? context.uiText('空き枠')),
                 subtitle: Text(_position(i)),
                 onTap: () => Navigator.pop(context, i),
               ),
@@ -124,7 +126,11 @@ class _PicksEditorState extends State<PicksEditor> {
   }
 
   String _position(int index) =>
-      index < 3 ? '不動の3本 · ${index + 1}本目' : '推し4本 · ${index - 2}本目';
+      Localizations.localeOf(context).languageCode == 'en'
+      ? '${context.uiText(index < 3 ? '不動の3本' : '推し4本')} · #${index < 3 ? index + 1 : index - 2}'
+      : index < 3
+      ? '不動の3本 · ${index + 1}本目'
+      : '推し4本 · ${index - 2}本目';
 
   Future<void> save() async {
     if (!sameOwner || busy) return;
@@ -135,17 +141,25 @@ class _PicksEditorState extends State<PicksEditor> {
         revision,
         slots,
       );
-      if (!sameOwner) return;
+      if (!mounted || !sameOwner) return;
       setState(() {
         revision = list.revision;
         slots = List.of(list.slots);
         dirty = false;
         needsConsent = list.slots.nonNulls.isNotEmpty && !list.sharesTaste;
       });
-      message(slots.nonNulls.isEmpty ? '公開を取り下げました。' : '推しを保存しました。');
+      message(
+        slots.nonNulls.isEmpty
+            ? context.uiText('公開を取り下げました。')
+            : context.uiText('推しを保存しました。'),
+      );
     } catch (e) {
       if (mounted) {
-        message(e is PicksException ? e.message : '保存できませんでした。もう一度お試しください。');
+        message(
+          e is PicksException
+              ? e.message
+              : context.uiText('保存できませんでした。もう一度お試しください。'),
+        );
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -177,7 +191,8 @@ class _PicksEditorState extends State<PicksEditor> {
           },
         ),
       );
-      if (sameOwner && saved == true) message('好みに登録しました。');
+      if (mounted && sameOwner && saved == true)
+        message(context.uiText('好みに登録しました。'));
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -189,15 +204,15 @@ class _PicksEditorState extends State<PicksEditor> {
     return await showDialog<bool>(
           context: context,
           builder: (c) => AlertDialog(
-            title: const Text('編集内容を破棄しますか？'),
+            title: Text(context.uiText('編集内容を破棄しますか？')),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(c, false),
-                child: const Text('編集を続ける'),
+                child: Text(context.uiText('編集を続ける')),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(c, true),
-                child: const Text('破棄する'),
+                child: Text(context.uiText('破棄する')),
               ),
             ],
           ),
@@ -208,8 +223,10 @@ class _PicksEditorState extends State<PicksEditor> {
   Widget slotCard(int i, {required bool featured}) {
     final pick = slots[i];
     final position = i < 3 ? i + 1 : i - 2;
-    final group = featured ? '不動の3本' : '推し4本';
-    final label = '$group・$position本目を選ぶ';
+    final group = context.uiText(featured ? '不動の3本' : '推し4本');
+    final label = Localizations.localeOf(context).languageCode == 'en'
+        ? '$group · Choose #$position'
+        : '$group・$position本目を選ぶ';
     final border = featured ? const Color(0xFFAA926A) : const Color(0xFF566884);
     return Material(
       color: const Color(0xFF1B2E49),
@@ -297,7 +314,9 @@ class _PicksEditorState extends State<PicksEditor> {
                             ),
                             if (!pick.available || pick.note.isNotEmpty)
                               Text(
-                                pick.available ? pick.note : '現在は非公開',
+                                pick.available
+                                    ? pick.note
+                                    : context.uiText('現在は非公開'),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
@@ -316,7 +335,7 @@ class _PicksEditorState extends State<PicksEditor> {
                   right: 0,
                   child: PopupMenuButton<String>(
                     enabled: !busy,
-                    tooltip: '推しを編集',
+                    tooltip: context.uiText('推しを編集'),
                     style: IconButton.styleFrom(
                       backgroundColor: picksIndigo,
                       foregroundColor: Colors.white,
@@ -336,11 +355,23 @@ class _PicksEditorState extends State<PicksEditor> {
                           change(() => slots[i] = null);
                       }
                     },
-                    itemBuilder: (_) => const [
-                      PopupMenuItem(value: 'note', child: Text('ひとことを編集')),
-                      PopupMenuItem(value: 'swap', child: Text('順番・枠を入れ替える')),
-                      PopupMenuItem(value: 'change', child: Text('別のお酒を選ぶ')),
-                      PopupMenuItem(value: 'remove', child: Text('この枠から外す')),
+                    itemBuilder: (_) => [
+                      PopupMenuItem(
+                        value: 'note',
+                        child: Text(context.uiText('ひとことを編集')),
+                      ),
+                      PopupMenuItem(
+                        value: 'swap',
+                        child: Text(context.uiText('順番・枠を入れ替える')),
+                      ),
+                      PopupMenuItem(
+                        value: 'change',
+                        child: Text(context.uiText('別のお酒を選ぶ')),
+                      ),
+                      PopupMenuItem(
+                        value: 'remove',
+                        child: Text(context.uiText('この枠から外す')),
+                      ),
                     ],
                   ),
                 ),
@@ -382,7 +413,7 @@ class _PicksEditorState extends State<PicksEditor> {
       },
       child: Scaffold(
         backgroundColor: picksIndigo,
-        appBar: const PrimaryAppBar(title: 'わたしの推し7本'),
+        appBar: PrimaryAppBar(title: context.uiText('わたしの推し7本')),
         bottomNavigationBar: owner && (dirty || needsConsent)
             ? SafeArea(
                 top: false,
@@ -395,11 +426,13 @@ class _PicksEditorState extends State<PicksEditor> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         if (slots.nonNulls.isNotEmpty)
-                          const Padding(
-                            padding: EdgeInsets.only(bottom: 6),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
                             child: Text(
-                              '選んだお酒とひとこと、あなたの好みの傾向（マイページのチャート）が公開されます。',
-                              style: TextStyle(
+                              context.uiText(
+                                '選んだお酒とひとこと、あなたの好みの傾向（マイページのチャート）が公開されます。',
+                              ),
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 13,
                               ),
@@ -413,8 +446,8 @@ class _PicksEditorState extends State<PicksEditor> {
                           onPressed: busy ? null : save,
                           child: Text(
                             slots.nonNulls.isEmpty && revision > 0
-                                ? '公開を取り下げる'
-                                : '公開して保存',
+                                ? context.uiText('公開を取り下げる')
+                                : context.uiText('公開して保存'),
                           ),
                         ),
                       ],
@@ -424,10 +457,10 @@ class _PicksEditorState extends State<PicksEditor> {
               )
             : null,
         body: !owner
-            ? const Center(
+            ? Center(
                 child: Text(
-                  'ログインし直してください。',
-                  style: TextStyle(color: Colors.white),
+                  context.uiText('ログインし直してください。'),
+                  style: const TextStyle(color: Colors.white),
                 ),
               )
             : FutureBuilder<SakePickList>(
@@ -447,7 +480,7 @@ class _PicksEditorState extends State<PicksEditor> {
                           foregroundColor: Colors.white,
                         ),
                         onPressed: () => setState(() => loading = _load()),
-                        child: const Text('推しを読み込み直す'),
+                        child: Text(context.uiText('推しを読み込み直す')),
                       ),
                     );
                   }
@@ -465,7 +498,7 @@ class _PicksEditorState extends State<PicksEditor> {
                       slotRow(5, 2),
                       const SizedBox(height: 18),
                       TasteAnalysisButton(
-                        label: '推しから好みを解析',
+                        label: context.uiText('推しから好みを解析'),
                         onPressed: dirty || busy || slots.nonNulls.isEmpty
                             ? null
                             : analyze,
@@ -503,16 +536,16 @@ class _NoteDialogState extends State<_NoteDialog> {
       autofocus: true,
       maxLength: 200,
       maxLines: 4,
-      decoration: const InputDecoration(labelText: '公開するひとこと'),
+      decoration: InputDecoration(labelText: context.uiText('公開するひとこと')),
     ),
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('キャンセル'),
+        child: Text(context.uiText('キャンセル')),
       ),
       TextButton(
         onPressed: () => Navigator.pop(context, controller.text.trim()),
-        child: const Text('決定'),
+        child: Text(context.uiText('決定')),
       ),
     ],
   );

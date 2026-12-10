@@ -1,3 +1,5 @@
+import '../common/widgets/sake_brand_logo.dart';
+import '../../common/localization/fixed_ui_localizations.dart';
 import '../common/widgets/taste_analysis_button.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:io';
@@ -85,6 +87,7 @@ class _MyPageState extends State<MyPage> {
       }
     });
   }
+
   bool _reviewDialogOpen = false;
   bool _tasteProfileDialogOpen = false;
   bool _preferenceAnalysisOpen = false;
@@ -356,10 +359,10 @@ class _MyPageState extends State<MyPage> {
                     _guide.showIfNeeded(context, force: true);
                   }
                 },
-                itemBuilder: (_) => const [
+                itemBuilder: (_) => [
                   PopupMenuItem(
                     value: 'tutorial',
-                    child: Text('もう一度チュートリアルを見る'),
+                    child: Text(context.uiText('もう一度チュートリアルを見る')),
                   ),
                 ],
               ),
@@ -499,7 +502,7 @@ class _MyPageState extends State<MyPage> {
                                   const SizedBox(width: 12),
                                   Text(
                                     context.l10n.savedSake,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
@@ -650,9 +653,11 @@ class _MyPageState extends State<MyPage> {
                                             ScaffoldMessenger.of(
                                               context,
                                             ).showSnackBar(
-                                              const SnackBar(
+                                              SnackBar(
                                                 content: Text(
-                                                  '保存解除できませんでした。もう一度お試しください。',
+                                                  context.uiText(
+                                                    '保存解除できませんでした。もう一度お試しください。',
+                                                  ),
                                                 ),
                                               ),
                                             );
@@ -694,9 +699,11 @@ class _MyPageState extends State<MyPage> {
                                             ScaffoldMessenger.of(
                                               context,
                                             ).showSnackBar(
-                                              const SnackBar(
+                                              SnackBar(
                                                 content: Text(
-                                                  '保存解除できませんでした。もう一度お試しください。',
+                                                  context.uiText(
+                                                    '保存解除できませんでした。もう一度お試しください。',
+                                                  ),
                                                 ),
                                               ),
                                             );
@@ -767,7 +774,7 @@ class _MyPageState extends State<MyPage> {
                                   const SizedBox(width: 12),
                                   Text(
                                     context.l10n.favoriteSake,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
@@ -785,7 +792,7 @@ class _MyPageState extends State<MyPage> {
                                   child: Text(
                                     context.l10n.favoriteEmpty,
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       color: Colors.white70,
                                       fontSize: 14,
                                     ),
@@ -867,7 +874,7 @@ class _MyPageState extends State<MyPage> {
                                   },
                                 ),
                               ),
-                            SizedBox(height: 24),
+                            const SizedBox(height: 24),
                           ],
                         ),
                       ),
@@ -895,7 +902,7 @@ class _MyPageState extends State<MyPage> {
                                 const SizedBox(width: 12),
                                 Text(
                                   context.l10n.tastePreferences,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
@@ -906,7 +913,7 @@ class _MyPageState extends State<MyPage> {
                             const SizedBox(height: 16),
                             Text(
                               context.l10n.tastePreferencesDescription,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 14,
                               ),
@@ -1129,17 +1136,20 @@ class _MyPageState extends State<MyPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('好みはまだ設定されていません', style: TextStyle(color: Colors.white)),
+            Text(
+              context.uiText('好みはまだ設定されていません'),
+              style: const TextStyle(color: Colors.white),
+            ),
             const SizedBox(height: 8),
-            const Text(
-              '甘口・辛口などを選ぶと、あなたの好みマッチ度を表示できます。',
-              style: TextStyle(color: Colors.white70),
+            Text(
+              context.uiText('甘口・辛口などを選ぶと、あなたの好みマッチ度を表示できます。'),
+              style: const TextStyle(color: Colors.white70),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
               icon: const Icon(Icons.tune),
-              label: const Text('好みを選ぶ'),
+              label: Text(context.uiText('好みを選ぶ')),
               onPressed: () => showSakePreferencesSelectionDialog(
                 context: context,
                 myPageNotifier: context.read<MyPageNotifier>(),
@@ -1150,7 +1160,6 @@ class _MyPageState extends State<MyPage> {
       );
     }
     final effectiveProfile = profile;
-
 
     return Container(
       width: double.infinity,
@@ -1290,15 +1299,15 @@ class _MyPageState extends State<MyPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ListTile(
+            ListTile(
               title: Text(
-                '保存酒の並び替え',
-                style: TextStyle(fontWeight: FontWeight.bold),
+                context.uiText('保存酒の並び替え'),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
             for (final order in _SavedSakeOrder.values)
               ListTile(
-                title: Text(order.label),
+                title: Text(context.uiText(order.label)),
                 trailing: _savedOrder == order
                     ? const Icon(Icons.check, color: Color(0xFF1D3567))
                     : null,
@@ -1355,7 +1364,7 @@ class _MyPageState extends State<MyPage> {
       if (context.mounted) {
         _showToast(
           context,
-          message: 'マッチ度を取得できませんでした。もう一度お試しください。',
+          message: context.uiText('マッチ度を取得できませんでした。もう一度お試しください。'),
           icon: Icons.error_outline,
         );
       }
@@ -1415,7 +1424,10 @@ class _MyPageState extends State<MyPage> {
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         child: Text(
                           context.l10n.noAvailableTags,
-                          style: TextStyle(color: Colors.white70, fontSize: 14),
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 14,
+                          ),
                         ),
                       )
                     else
@@ -1531,7 +1543,7 @@ class _MyPageState extends State<MyPage> {
               children: [
                 Text(
                   context.l10n.settings,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF1D3567),
@@ -1564,7 +1576,7 @@ class _MyPageState extends State<MyPage> {
                     Icons.privacy_tip_outlined,
                     color: Color(0xFF1D3567),
                   ),
-                  title: const Text('プライバシーポリシー'),
+                  title: Text(context.uiText('プライバシーポリシー')),
                   onTap: () => launchUrl(
                     Uri.parse(
                       'https://molasoft-ai-central.com/assets/sakepedia-privacy.html',
@@ -1577,7 +1589,7 @@ class _MyPageState extends State<MyPage> {
                     Icons.mail_outline,
                     color: Color(0xFF1D3567),
                   ),
-                  title: const Text('お問い合わせ・通報について'),
+                  title: Text(context.uiText('お問い合わせ・通報について')),
                   onTap: () => launchUrl(
                     Uri.parse('https://molasoft.jp/contact/'),
                     mode: LaunchMode.externalApplication,
@@ -1585,7 +1597,7 @@ class _MyPageState extends State<MyPage> {
                 ),
                 ListTile(
                   leading: const Icon(Icons.block, color: Color(0xFF1D3567)),
-                  title: const Text('ブロックしたユーザー'),
+                  title: Text(context.uiText('ブロックしたユーザー')),
                   onTap: () async {
                     Navigator.pop(context);
                     await showDialog<void>(
@@ -1620,7 +1632,7 @@ class _MyPageState extends State<MyPage> {
                   },
                   child: Text(
                     context.l10n.cancel,
-                    style: TextStyle(color: Colors.grey, fontSize: 16),
+                    style: const TextStyle(color: Colors.grey, fontSize: 16),
                   ),
                 ),
               ],
@@ -1638,14 +1650,9 @@ class _MyPageState extends State<MyPage> {
       context: context,
       applicationName: context.l10n.appTitle,
       applicationVersion: packageInfo.version,
-      applicationIcon: Padding(
+      applicationIcon: const Padding(
         padding: const EdgeInsets.only(top: 8),
-        child: Image.asset(
-          'assets/images/sake_logo.png',
-          width: 72,
-          height: 72,
-          fit: BoxFit.contain,
-        ),
+        child: const SakeBrandLogo(size: 72),
       ),
     );
   }
@@ -2239,8 +2246,8 @@ class _MedalShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     final highlightOpacity = tier == _MedalTier.none ? 0.18 : 0.45;
     final gradient = LinearGradient(
-      begin: Alignment(-1.0, -0.35),
-      end: Alignment(1.0, 0.35),
+      begin: const Alignment(-1.0, -0.35),
+      end: const Alignment(1.0, 0.35),
       colors: [
         Colors.white.withOpacity(0.0),
         Colors.white.withOpacity(highlightOpacity),
@@ -2665,7 +2672,7 @@ class _SavedSakeList extends StatelessWidget {
                     ),
                     child: Text(
                       context.l10n.notSynced,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -2782,7 +2789,7 @@ class _SavedSakeFilterEmptyView extends StatelessWidget {
           Text(
             context.l10n.noMatchingTags,
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 14),
+            style: const TextStyle(color: Colors.white70, fontSize: 14),
           ),
           const SizedBox(height: 16),
           OutlinedButton(
@@ -2962,7 +2969,7 @@ class _SavedSakeGrid extends StatelessWidget {
                           ),
                           child: Text(
                             context.l10n.notSynced,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
@@ -3109,9 +3116,9 @@ class _MyRecordsEntryTile extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         contentPadding: const EdgeInsets.all(16),
         leading: const Icon(Icons.edit_note, color: Colors.amber, size: 26),
-        title: const Text(
-          'あなたの記録',
-          style: TextStyle(
+        title: Text(
+          context.uiText('あなたの記録'),
+          style: const TextStyle(
             color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.bold,

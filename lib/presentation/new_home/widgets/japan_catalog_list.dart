@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import '../../../domain/eintities/sake_catalog_browse.dart';
 import 'japan_sake_map.dart';
@@ -131,7 +132,7 @@ class _JapanCatalogListState<T> extends State<JapanCatalogList<T>> {
           OutlinedButton(
             onPressed: _load,
             style: OutlinedButton.styleFrom(foregroundColor: japanMapNavy),
-            child: Text(english ? 'Load more' : 'もっと見る'),
+            child: Text(english ? 'Load more' : context.uiText('もっと見る')),
           ),
       ],
     );

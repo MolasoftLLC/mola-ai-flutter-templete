@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -67,16 +68,30 @@ class _InvitationDialog extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(
-            'assets/images/picks_invitation_heading.webp',
-            semanticLabel: '私の推し7本',
-            fit: BoxFit.contain,
-            height: 88,
-          ),
+          if (Localizations.localeOf(context).languageCode == 'en')
+            Text(
+              context.uiText('私の推し7本'),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
+              ),
+            )
+          else
+            Image.asset(
+              'assets/images/picks_invitation_heading.webp',
+              semanticLabel: context.uiText('私の推し7本'),
+              fit: BoxFit.contain,
+              height: 88,
+            ),
           const SizedBox(height: 8),
-          const Text(
-            'あなたの好きな日本酒top7をみんなに教えてあげよう！',
-            style: TextStyle(color: Colors.white, fontSize: 15, height: 1.6),
+          Text(
+            context.uiText('あなたの好きな日本酒top7をみんなに教えてあげよう！'),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 15,
+              height: 1.6,
+            ),
           ),
           const SizedBox(height: 20),
           SizedBox(
@@ -87,13 +102,13 @@ class _InvitationDialog extends StatelessWidget {
                 foregroundColor: picksIndigo,
               ),
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('推しを登録する'),
+              child: Text(context.uiText('推しを登録する')),
             ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             style: TextButton.styleFrom(foregroundColor: Colors.white70),
-            child: const Text('閉じる'),
+            child: Text(context.uiText('閉じる')),
           ),
         ],
       ),

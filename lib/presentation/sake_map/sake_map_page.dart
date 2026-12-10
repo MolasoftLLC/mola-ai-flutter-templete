@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:async';
 import 'dart:collection';
@@ -241,7 +242,7 @@ class _SakeMapPageState extends State<SakeMapPage> with WidgetsBindingObserver {
               size: 30,
             ),
             const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
+            Text(context.uiText(message), textAlign: TextAlign.center),
             const SizedBox(height: 12),
             FilledButton(
               onPressed: _isLocating
@@ -259,14 +260,14 @@ class _SakeMapPageState extends State<SakeMapPage> with WidgetsBindingObserver {
                 backgroundColor: const Color(0xFF143861),
               ),
               child: Text(switch (issue) {
-                _LocationIssue.denied => '位置情報を許可する',
-                _LocationIssue.unavailable => 'もう一度試す',
-                _ => '設定を開く',
+                _LocationIssue.denied => context.uiText('位置情報を許可する'),
+                _LocationIssue.unavailable => context.uiText('もう一度試す'),
+                _ => context.uiText('設定を開く'),
               }),
             ),
             TextButton(
               onPressed: () => setState(() => _locationNoticeDismissed = true),
-              child: const Text('現在地を使わずに地図を見る'),
+              child: Text(context.uiText('現在地を使わずに地図を見る')),
             ),
           ],
         ),
@@ -306,7 +307,7 @@ class _SakeMapPageState extends State<SakeMapPage> with WidgetsBindingObserver {
 
     return Scaffold(
       appBar: PrimaryAppBar(
-        title: '日本酒マップ',
+        title: context.uiText('日本酒マップ'),
         titleFontSize: 21,
         leading: widget.showBackButton
             ? const BackButton()
@@ -372,7 +373,7 @@ class _SakeMapPageState extends State<SakeMapPage> with WidgetsBindingObserver {
                       controller: _searchController,
                       onChanged: notifier.searchSakes,
                       decoration: InputDecoration(
-                        hintText: '日本酒名で店舗を絞り込む',
+                        hintText: context.uiText('日本酒名で店舗を絞り込む'),
                         prefixIcon: const Icon(Icons.search),
                         suffixIcon: state.isSearching
                             ? const Padding(
@@ -405,16 +406,16 @@ class _SakeMapPageState extends State<SakeMapPage> with WidgetsBindingObserver {
                   Align(
                     alignment: Alignment.center,
                     child: SegmentedButton<bool>(
-                      segments: const [
+                      segments: [
                         ButtonSegment(
                           value: false,
-                          icon: Icon(Icons.public),
-                          label: Text('すべての店舗'),
+                          icon: const Icon(Icons.public),
+                          label: Text(context.uiText('すべての店舗')),
                         ),
                         ButtonSegment(
                           value: true,
-                          icon: Icon(Icons.account_circle_outlined),
-                          label: Text('自分の登録'),
+                          icon: const Icon(Icons.account_circle_outlined),
+                          label: Text(context.uiText('自分の登録')),
                         ),
                       ],
                       selected: {state.ownOnly},
@@ -547,7 +548,7 @@ class _SakeMapPageState extends State<SakeMapPage> with WidgetsBindingObserver {
                 elevation: 5,
                 shape: const CircleBorder(),
                 child: IconButton(
-                  tooltip: '現在地へ移動',
+                  tooltip: context.uiText('現在地へ移動'),
                   onPressed: _isLocating ? null : _moveToCurrentLocation,
                   icon: _isLocating
                       ? const SizedBox.square(
@@ -725,9 +726,9 @@ class _SakeMapPageState extends State<SakeMapPage> with WidgetsBindingObserver {
       logger.warning('店舗の地図を開けませんでした: $error');
     }
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('地図を開けませんでした。もう一度お試しください。')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.uiText('地図を開けませんでした。もう一度お試しください。'))),
+    );
   }
 
   Future<void> _openFavorites() async {
@@ -946,7 +947,7 @@ class _SakeMapPageState extends State<SakeMapPage> with WidgetsBindingObserver {
                                 ),
                               ),
                               IconButton(
-                                tooltip: '閉じる',
+                                tooltip: context.uiText('閉じる'),
                                 onPressed: () =>
                                     Navigator.of(sheetContext).pop(),
                                 icon: const Icon(

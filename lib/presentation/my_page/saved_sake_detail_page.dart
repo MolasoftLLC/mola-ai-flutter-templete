@@ -1,3 +1,4 @@
+import '../../common/localization/fixed_ui_localizations.dart';
 import '../../common/review/review_request_coordinator.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:async';
@@ -539,8 +540,8 @@ class _SavedSakeDetailPageState extends State<SavedSakeDetailPage> {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.redAccent.withOpacity(0.6)),
       ),
-      child: Row(
-        children: const [
+      child: const Row(
+        children: [
           Icon(Icons.error_outline, color: Colors.white, size: 18),
           SizedBox(width: 8),
           Expanded(
@@ -791,7 +792,7 @@ class _SavedSakeDetailPageState extends State<SavedSakeDetailPage> {
               child: TextButton.icon(
                 onPressed: _isSyncing ? null : _deleteDrinkingPlace,
                 icon: const Icon(Icons.delete_outline),
-                label: const Text('店舗登録を削除'),
+                label: Text(context.uiText('店舗登録を削除')),
                 style: TextButton.styleFrom(foregroundColor: Colors.white70),
               ),
             ),
@@ -2149,7 +2150,7 @@ class _TagCheckbox extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               label,
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.white,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
