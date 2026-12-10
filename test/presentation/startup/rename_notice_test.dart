@@ -76,4 +76,38 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('savedSakeList'), ['record']);
   });
+
+  for (final marker in [
+    'usage_installation_v1',
+    'sakeList',
+    'menuAnalysisHistory',
+    'favorites',
+    'recent_viewed_sakes_v1',
+  ]) {
+    testWidgets('旧版の利用履歴 $marker だけでも一度案内する', (tester) async {
+      SharedPreferences.setMockInitialValues({marker: 'existing'});
+      await launch(tester);
+      expect(find.text(title), findsOneWidget);
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      await launch(tester);
+      expect(find.text(title), findsNothing);
+    });
+  }
+
+  testWidgets('案内は小さい画面と大きな文字でも操作できる', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    SharedPreferences.setMockInitialValues({'onboarding_completed': true});
+    await launch(tester);
+    expect(find.text(title), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.text(title), findsNothing);
+  });
 }
