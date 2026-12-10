@@ -43,3 +43,7 @@ The stamp cleanup line was introduced in commit96069005 (2026-10-30). It remains
 - `diagnostics/account_deletion_scope_repro_test.dart`, explicit reproduction test passed1case. This is an investigation asserting the current defect, intentionally outside the default test directory. Replace with a success regression test when fixing; it is not an expected application invariant.
 - Local sanitized outputs: /tmp/sake-withdrawal-readonly.log and /tmp/sake-withdrawal-scope-repro.log. Read-only diagnostic scripts ran as separate server processes. No rollback-delete simulation or mutating maintenance script was run.
 - Runtime source files are unchanged. This report and isolated reproduction are the only workspace additions.
+
+## Follow-up implementation
+
+The above describes the pre-fix investigation snapshot. The provider reproduction has now been replaced by regression tests under `test/`. See [repair and validation](ACCOUNT_WITHDRAWAL_FIX_20261210.md) for the implemented, locally tested changes. No runtime deployment or actual customer deletion has occurred.

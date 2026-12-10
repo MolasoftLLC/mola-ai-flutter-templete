@@ -9,6 +9,7 @@ import '../common/widgets/primary_app_bar.dart';
 import '../../domain/notifier/auth/auth_notifier.dart'
     show AuthNotifier, AuthState;
 import '../../domain/notifier/my_page/my_page_notifier.dart';
+import '../../domain/notifier/sake_stamp_store.dart';
 import '../../common/utils/custom_image_picker.dart';
 import '../../common/localization/localization_extensions.dart';
 
@@ -150,7 +151,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
     });
 
     final password = await _promptDeleteConfirmation();
-    if (password == null) {
+    if (!mounted || password == null) {
       return;
     }
 
@@ -161,29 +162,38 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
       _activeAction = _AccountSettingsAction.delete;
     });
 
-    final authNotifier = context.read<AuthNotifier>();
-    final result = await authNotifier.deleteAccount(password);
-
-    if (!mounted) {
-      return;
-    }
-
-    if (result.isSuccess) {
-      setState(() {
-        _isProcessing = false;
-        _activeAction = null;
-      });
-      if (mounted) {
+    try {
+      final authNotifier = context.read<AuthNotifier>();
+      final stamps = Provider.of<SakeStampStore?>(context, listen: false);
+      final result = await authNotifier.deleteAccount(
+        password,
+        clearLocalAccount: (uid) async {
+          await stamps?.clearDeletedAccount(uid);
+        },
+      );
+      if (!mounted) return;
+      if (result.isSuccess) {
         Navigator.of(context).pop(AccountSettingsResult.accountDeleted);
+      } else {
+        setState(
+          () => _deleteErrorMessage = localizeLegacyMessage(
+            context.l10n,
+            result.message,
+          ),
+        );
       }
-      return;
+    } catch (_) {
+      if (mounted) {
+        setState(() => _deleteErrorMessage = context.l10n.errorAccountDeletion);
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isProcessing = false;
+          _activeAction = null;
+        });
+      }
     }
-
-    setState(() {
-      _isProcessing = false;
-      _activeAction = null;
-      _deleteErrorMessage = result.message;
-    });
   }
 
   Future<String?> _promptDeleteConfirmation() async {
@@ -277,7 +287,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                 ),
                 TextButton(
                   onPressed: () {
-                    final password = _deletePasswordController.text.trim();
+                    final password = _deletePasswordController.text;
                     if (password.isEmpty) {
                       setState(() {
                         validationMessage = context.l10n.errorEnterPassword;

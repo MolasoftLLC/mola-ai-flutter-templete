@@ -266,12 +266,16 @@ class AuthNotifier extends StateNotifier<AuthState> with LocatorMixin {
     );
   }
 
-  Future<DeleteAccountResult> deleteAccount(String password) async {
-    final trimmedPassword = password.trim();
-    if (trimmedPassword.isEmpty) {
+  bool _deletingAccount = false;
+  Future<DeleteAccountResult> deleteAccount(
+    String password, {
+    Future<void> Function(String uid)? clearLocalAccount,
+  }) async {
+    if (_deletingAccount) return DeleteAccountResult.failure('アカウント削除を処理中です。');
+    if (password.isEmpty) {
       return DeleteAccountResult.validationError('パスワードを入力してください。');
     }
-    if (trimmedPassword.length < 6) {
+    if (password.length < 6) {
       return DeleteAccountResult.validationError('パスワードは6文字以上で入力してください。');
     }
 
@@ -280,53 +284,78 @@ class AuthNotifier extends StateNotifier<AuthState> with LocatorMixin {
       return DeleteAccountResult.failure('ログイン状態を確認できませんでした。再度ログインしてお試しください。');
     }
 
+    _deletingAccount = true;
     try {
-      await _repository.reauthenticateWithPassword(trimmedPassword);
-    } on FirebaseAuthException catch (error, stackTrace) {
-      dev.log(
-        'Failed to reauthenticate before deletion: ${error.code}',
-        name: 'AuthNotifier',
-      );
-      dev.log(stackTrace.toString(), name: 'AuthNotifier');
-      return DeleteAccountResult.failure(_translateFirebaseError(error));
-    } catch (error, stackTrace) {
-      dev.log(
-        'Failed to reauthenticate before deletion: $error',
-        name: 'AuthNotifier',
-      );
-      dev.log(stackTrace.toString(), name: 'AuthNotifier');
-      return DeleteAccountResult.failure('認証に失敗しました。通信環境をご確認のうえ再度お試しください。');
-    }
+      try {
+        await _repository.reauthenticateWithPassword(password);
+      } on FirebaseAuthException catch (error, stackTrace) {
+        dev.log(
+          'Failed to reauthenticate before deletion: ${error.code}',
+          name: 'AuthNotifier',
+        );
+        dev.log(stackTrace.toString(), name: 'AuthNotifier');
+        return DeleteAccountResult.failure(_translateFirebaseError(error));
+      } catch (error, stackTrace) {
+        dev.log(
+          'Failed to reauthenticate before deletion: $error',
+          name: 'AuthNotifier',
+        );
+        dev.log(stackTrace.toString(), name: 'AuthNotifier');
+        return DeleteAccountResult.failure('認証に失敗しました。通信環境をご確認のうえ再度お試しください。');
+      }
 
-    final remoteDeleted = await _userRepository.deleteAccount(user.uid);
-    if (!remoteDeleted) {
-      return DeleteAccountResult.failure(
-        'サーバー上のアカウント削除に失敗しました。時間をおいて再度お試しください。',
-      );
-    }
+      final remoteDeleted = await _userRepository.deleteAccount(user.uid);
+      if (!remoteDeleted) {
+        return DeleteAccountResult.failure(
+          'サーバー上のアカウント削除に失敗しました。時間をおいて再度お試しください。',
+        );
+      }
 
-    await read<SakeStampStore>().clearDeletedAccount(user.uid);
-    try {
-      await _repository.deleteCurrentUser();
-      await _handleUserSignedOut();
-      state = state.copyWith(
-        user: null,
-        infoMessage: 'アカウントを削除しました。',
-        errorMessage: null,
-        verificationEmailSent: false,
-      );
-      return DeleteAccountResult.success('アカウントを削除しました。');
-    } on FirebaseAuthException catch (error, stackTrace) {
-      dev.log(
-        'Failed to delete firebase user: ${error.code}',
-        name: 'AuthNotifier',
-      );
-      dev.log(stackTrace.toString(), name: 'AuthNotifier');
-      return DeleteAccountResult.failure(_translateFirebaseError(error));
-    } catch (error, stackTrace) {
-      dev.log('Failed to delete firebase user: $error', name: 'AuthNotifier');
-      dev.log(stackTrace.toString(), name: 'AuthNotifier');
+      // This notifier cannot resolve the descendant stamp provider. The screen
+      // supplies its live store; a standalone cache purge is always available.
+      // Local cache failures must never strand the remote authentication account.
+      try {
+        await clearLocalAccount?.call(user.uid);
+      } catch (_) {
+        dev.log(
+          'Local account store cleanup failed; continuing authentication deletion',
+          name: 'AuthNotifier',
+        );
+      }
+      try {
+        await SakeStampStore.removeStoredAccount(user.uid);
+      } catch (_) {
+        dev.log(
+          'Local stamp cache cleanup failed; continuing authentication deletion',
+          name: 'AuthNotifier',
+        );
+      }
+      try {
+        await _repository.deleteCurrentUser();
+        await _handleUserSignedOut();
+        state = state.copyWith(
+          user: null,
+          infoMessage: 'アカウントを削除しました。',
+          errorMessage: null,
+          verificationEmailSent: false,
+        );
+        return DeleteAccountResult.success('アカウントを削除しました。');
+      } on FirebaseAuthException catch (error, stackTrace) {
+        dev.log(
+          'Failed to delete firebase user: ${error.code}',
+          name: 'AuthNotifier',
+        );
+        dev.log(stackTrace.toString(), name: 'AuthNotifier');
+        return DeleteAccountResult.failure(_translateFirebaseError(error));
+      } catch (error, stackTrace) {
+        dev.log('Failed to delete firebase user: $error', name: 'AuthNotifier');
+        dev.log(stackTrace.toString(), name: 'AuthNotifier');
+        return DeleteAccountResult.failure('アカウント削除に失敗しました。時間をおいて再度お試しください。');
+      }
+    } catch (_) {
       return DeleteAccountResult.failure('アカウント削除に失敗しました。時間をおいて再度お試しください。');
+    } finally {
+      _deletingAccount = false;
     }
   }
 

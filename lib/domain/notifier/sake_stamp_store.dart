@@ -63,6 +63,14 @@ class SakeStampStore extends ChangeNotifier with WidgetsBindingObserver {
   bool _canWrite = true;
   bool loaded = false;
   bool presenting = false;
+  static String accountStorageKey(String uid) =>
+      'sake_encounter_stamps_v1:${base64Url.encode(utf8.encode('account:$uid'))}';
+  static Future<void> removeStoredAccount(String uid) async {
+    await (await SharedPreferences.getInstance()).remove(
+      accountStorageKey(uid),
+    );
+  }
+
   String get storageKey =>
       'sake_encounter_stamps_v1:${base64Url.encode(utf8.encode(accountId == null ? 'guest' : 'account:$accountId'))}';
   Map<int, Set<int>> get brandIdsByPrefecture {
