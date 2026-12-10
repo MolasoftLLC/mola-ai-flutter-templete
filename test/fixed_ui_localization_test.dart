@@ -156,11 +156,11 @@ void main() {
       expect(images, hasLength(1));
       expect(
         (images.single.image as AssetImage).assetName,
-        'assets/images/sake_mikke_logo.png',
+        'assets/images/sake_mikke_logo_white.png',
       );
       await t.runAsync(
         () => precacheImage(
-          const AssetImage('assets/images/sake_mikke_logo.png'),
+          const AssetImage('assets/images/sake_mikke_logo_white.png'),
           t.element(find.byType(SakeBrandLogo)),
         ),
       );

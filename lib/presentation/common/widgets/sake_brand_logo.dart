@@ -7,7 +7,7 @@ class SakeBrandLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Image.asset(
-    'assets/images/sake_mikke_logo.png',
+    'assets/images/sake_mikke_logo_white.png',
     width: size,
     height: size,
     fit: BoxFit.contain,
