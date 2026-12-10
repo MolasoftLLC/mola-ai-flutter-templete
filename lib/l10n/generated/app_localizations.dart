@@ -6535,6 +6535,48 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'今日の気分マッチ度'**
   String get fixedTodaySMoodMatch;
+
+  /// No description provided for @fixedYouVeAlreadyAnalyzedYourTasteThisMonthPlease.
+  ///
+  /// In ja, this message translates to:
+  /// **'今月の好み再解析は済んでいます。次回は来月お試しください。'**
+  String get fixedYouVeAlreadyAnalyzedYourTasteThisMonthPlease;
+
+  /// No description provided for @fixedCouldNotAnalyzeYourTastePleaseTryAgainLaterLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みの解析に失敗しました。時間をおいてもう一度お試しください。'**
+  String get fixedCouldNotAnalyzeYourTastePleaseTryAgainLaterLabel;
+
+  /// No description provided for @fixedYouVeAlreadyUsedThisMonthSTasteAnalysis.
+  ///
+  /// In ja, this message translates to:
+  /// **'今月のAI好み解析は利用済みです。次回は来月お試しください。'**
+  String get fixedYouVeAlreadyUsedThisMonthSTasteAnalysis;
+
+  /// No description provided for @fixedCouldNotAnalyzeYourTastePleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みの解析に失敗しました。もう一度お試しください。'**
+  String get fixedCouldNotAnalyzeYourTastePleaseTryAgain;
+
+  /// No description provided for @fixedCouldNotTranslateYourTasteSummaryPleaseTryAgain.
+  ///
+  /// In ja, this message translates to:
+  /// **'好みの翻訳に失敗しました。もう一度お試しください。'**
+  String get fixedCouldNotTranslateYourTasteSummaryPleaseTryAgain;
+
+  /// No description provided for @fixedPleaseReopenTheLatestAnalysisResult.
+  ///
+  /// In ja, this message translates to:
+  /// **'最新の解析結果を開き直してください。'**
+  String get fixedPleaseReopenTheLatestAnalysisResult;
+
+  /// No description provided for @fixedYourPicksDonTHaveEnoughTasteDataFor.
+  ///
+  /// In ja, this message translates to:
+  /// **'推しのお酒に、解析に使える味わいデータがまだありません。'**
+  String get fixedYourPicksDonTHaveEnoughTasteDataFor;
 }
 
 class _AppLocalizationsDelegate

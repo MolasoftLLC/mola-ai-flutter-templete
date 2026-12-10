@@ -1,3 +1,4 @@
+import '../../common/localization/app_locale_resolver.dart';
 import 'package:chopper/chopper.dart' as chopper;
 import 'package:flutter/foundation.dart';
 import '../../infrastructure/api_client/api_client.dart';
@@ -174,7 +175,11 @@ class SakePicksRepository extends ChangeNotifier {
           'POST',
           '/me/analysis',
           timeout: const Duration(seconds: 65),
-          body: {'ownerUid': uid, 'revision': revision},
+          body: {
+            'ownerUid': uid,
+            'revision': revision,
+            'locale': await resolveAppLocaleLanguageCode(),
+          },
         ),
       );
 
@@ -186,7 +191,12 @@ class SakePicksRepository extends ChangeNotifier {
     await _request(
       'PUT',
       '/me/analysis',
-      body: {'ownerUid': uid, 'revision': revision, 'token': result.token},
+      body: {
+        'ownerUid': uid,
+        'revision': revision,
+        'token': result.token,
+        'locale': await resolveAppLocaleLanguageCode(),
+      },
     );
     refresh();
   }

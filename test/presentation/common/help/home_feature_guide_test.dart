@@ -28,7 +28,11 @@ void main() {
     }
   });
 
-  Future<void> open(WidgetTester tester, HomeFeatureGuide guide) async {
+  Future<void> open(
+    WidgetTester tester,
+    HomeFeatureGuide guide, {
+    Locale locale = const Locale('ja'),
+  }) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -42,7 +46,7 @@ void main() {
         key: const ValueKey('guide-preview'),
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          locale: const Locale('ja'),
+          locale: locale,
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           theme: ThemeData(
@@ -89,6 +93,7 @@ void main() {
                         ),
                         const SizedBox(height: 500),
                         JapanSakeSection(key: guide.japanSakeKey),
+                        const SizedBox(height: 240),
                       ],
                     ),
                   ),
@@ -274,8 +279,47 @@ void main() {
     await tester.ensureVisible(find.text('戻る'));
     await tester.tap(find.text('戻る'));
     await tester.pumpAndSettle();
-    expect(find.text('SAKEPEDIA GUIDE'), findsOneWidget);
+    expect(find.text('SAKE MIKKE GUIDE'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
   });
+  testWidgets(
+    'English home tutorial translates every title, body and expanded capture action',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final guide = HomeFeatureGuide();
+      await open(tester, guide, locale: const Locale('en'));
+      await tester.tap(find.text('案内'));
+      await tester.pumpAndSettle();
+      void check() {
+        expect(find.byType(FeatureGuideOverlay), findsOneWidget);
+        for (final text in tester.widgetList<Text>(
+          find.descendant(
+            of: find.byType(FeatureGuideOverlay),
+            matching: find.byType(Text),
+          ),
+        )) {
+          expect(
+            RegExp(r'[ぁ-んァ-ヶ一-龠]').hasMatch(text.data ?? ''),
+            isFalse,
+            reason: text.data,
+          );
+        }
+      }
+
+      check();
+      for (var i = 0; i < 8; i++) {
+        await tester.tap(find.text(i == 0 ? 'Take a tour' : 'Next'));
+        await tester.pumpAndSettle();
+        check();
+        if (i == 0) {
+          expect(find.text('Scan a label'), findsOneWidget);
+          expect(find.text('Scan a menu'), findsOneWidget);
+        }
+      }
+      await tester.tap(find.text('Get started'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

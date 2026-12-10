@@ -3421,4 +3421,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get fixedTodaySMoodMatch => '今日の気分マッチ度';
+
+  @override
+  String get fixedYouVeAlreadyAnalyzedYourTasteThisMonthPlease =>
+      '今月の好み再解析は済んでいます。次回は来月お試しください。';
+
+  @override
+  String get fixedCouldNotAnalyzeYourTastePleaseTryAgainLaterLabel =>
+      '好みの解析に失敗しました。時間をおいてもう一度お試しください。';
+
+  @override
+  String get fixedYouVeAlreadyUsedThisMonthSTasteAnalysis =>
+      '今月のAI好み解析は利用済みです。次回は来月お試しください。';
+
+  @override
+  String get fixedCouldNotAnalyzeYourTastePleaseTryAgain =>
+      '好みの解析に失敗しました。もう一度お試しください。';
+
+  @override
+  String get fixedCouldNotTranslateYourTasteSummaryPleaseTryAgain =>
+      '好みの翻訳に失敗しました。もう一度お試しください。';
+
+  @override
+  String get fixedPleaseReopenTheLatestAnalysisResult => '最新の解析結果を開き直してください。';
+
+  @override
+  String get fixedYourPicksDonTHaveEnoughTasteDataFor =>
+      '推しのお酒に、解析に使える味わいデータがまだありません。';
 }

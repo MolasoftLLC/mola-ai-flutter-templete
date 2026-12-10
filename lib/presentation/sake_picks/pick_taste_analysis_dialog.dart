@@ -103,7 +103,7 @@ class _PickTasteAnalysisDialogState extends State<PickTasteAnalysisDialog> {
                           Padding(
                             padding: const EdgeInsets.only(top: 8),
                             child: Text(
-                              saveError!,
+                              context.uiText(saveError!),
                               style: TextStyle(
                                 color: Theme.of(context).colorScheme.error,
                               ),
@@ -114,7 +114,7 @@ class _PickTasteAnalysisDialogState extends State<PickTasteAnalysisDialog> {
                   : snap.hasError
                   ? Text(
                       error is PicksException
-                          ? error.message
+                          ? context.uiText(error.message)
                           : context.uiText('好みを解析できませんでした。時間をおいてお試しください。'),
                     )
                   : Column(

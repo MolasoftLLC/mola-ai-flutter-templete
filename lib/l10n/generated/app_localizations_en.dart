@@ -3590,4 +3590,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fixedTodaySMoodMatch => 'Today\'s mood match';
+
+  @override
+  String get fixedYouVeAlreadyAnalyzedYourTasteThisMonthPlease =>
+      'You\'ve already analyzed your taste this month. Please try again next month.';
+
+  @override
+  String get fixedCouldNotAnalyzeYourTastePleaseTryAgainLaterLabel =>
+      'Could not analyze your taste. Please try again later.';
+
+  @override
+  String get fixedYouVeAlreadyUsedThisMonthSTasteAnalysis =>
+      'You\'ve already used this month\'s taste analysis. Please try again next month.';
+
+  @override
+  String get fixedCouldNotAnalyzeYourTastePleaseTryAgain =>
+      'Could not analyze your taste. Please try again.';
+
+  @override
+  String get fixedCouldNotTranslateYourTasteSummaryPleaseTryAgain =>
+      'Could not translate your taste summary. Please try again.';
+
+  @override
+  String get fixedPleaseReopenTheLatestAnalysisResult =>
+      'Please reopen the latest analysis result.';
+
+  @override
+  String get fixedYourPicksDonTHaveEnoughTasteDataFor =>
+      'Your picks don\'t have enough taste data for analysis yet.';
 }

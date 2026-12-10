@@ -1295,5 +1295,12 @@
   "fixedAllowLocationAccess": "位置情報を許可する",
   "fixedTryAgain": "もう一度試す",
   "fixedTasteMatch": "好みマッチ度",
-  "fixedTodaySMoodMatch": "今日の気分マッチ度"
+  "fixedTodaySMoodMatch": "今日の気分マッチ度",
+  "fixedYouVeAlreadyAnalyzedYourTasteThisMonthPlease": "今月の好み再解析は済んでいます。次回は来月お試しください。",
+  "fixedCouldNotAnalyzeYourTastePleaseTryAgainLaterLabel": "好みの解析に失敗しました。時間をおいてもう一度お試しください。",
+  "fixedYouVeAlreadyUsedThisMonthSTasteAnalysis": "今月のAI好み解析は利用済みです。次回は来月お試しください。",
+  "fixedCouldNotAnalyzeYourTastePleaseTryAgain": "好みの解析に失敗しました。もう一度お試しください。",
+  "fixedCouldNotTranslateYourTasteSummaryPleaseTryAgain": "好みの翻訳に失敗しました。もう一度お試しください。",
+  "fixedPleaseReopenTheLatestAnalysisResult": "最新の解析結果を開き直してください。",
+  "fixedYourPicksDonTHaveEnoughTasteDataFor": "推しのお酒に、解析に使える味わいデータがまだありません。"
 }

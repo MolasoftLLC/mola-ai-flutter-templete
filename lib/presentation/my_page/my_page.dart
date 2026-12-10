@@ -1733,7 +1733,7 @@ class _MyPageState extends State<MyPage> {
                       ? const Center(child: CircularProgressIndicator())
                       : analysisError != null
                       ? Text(
-                          analysisError,
+                          context.uiText(analysisError),
                           style: const TextStyle(
                             fontSize: 16,
                             color: Colors.black87,

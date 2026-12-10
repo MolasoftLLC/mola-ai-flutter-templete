@@ -584,7 +584,10 @@ class SakeMenuRecognitionRepository {
         .map((sake) => {'sakeName': sake.name, 'type': sake.type ?? ''})
         .toList();
 
-    final body = {'sakes': sakesData};
+    final body = {
+      'sakes': sakesData,
+      'locale': await resolveAppLocaleLanguageCode(),
+    };
 
     final response = await _apiClient.analyzeSakePreference(body);
     if (response.isSuccessful) {

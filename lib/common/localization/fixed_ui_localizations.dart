@@ -103,6 +103,8 @@ extension FixedUiLocalization on BuildContext {
       "場所を登録" => l10n.fixedAddAPlaceLabel,
       "覚えていない" => l10n.fixedIDonTRemember,
       "写真を読み込めませんでした" => l10n.fixedCouldNotLoadThePhoto,
+      "位置情報を許可する" => l10n.fixedAllowLocationAccess,
+      "もう一度試す" => l10n.fixedTryAgain,
       "設定を開く" => l10n.openSettings,
       "現在地を使わずに地図を見る" => l10n.fixedViewMapWithoutLocationAccess,
       "日本酒マップ" => l10n.fixedSakeMap,
@@ -372,10 +374,21 @@ extension FixedUiLocalization on BuildContext {
         l10n.fixedAllowLocationAccessToFindPlacesNearby,
       "現在地を取得できませんでした。通信状況や位置情報の設定をご確認ください。" =>
         l10n.fixedCouldNotGetYourLocationCheckYourConnectionAnd,
-      "位置情報を許可する" => l10n.fixedAllowLocationAccess,
-      "もう一度試す" => l10n.fixedTryAgain,
       "好みマッチ度" => l10n.fixedTasteMatch,
       "今日の気分マッチ度" => l10n.fixedTodaySMoodMatch,
+      "今月の好み再解析は済んでいます。次回は来月お試しください。" =>
+        l10n.fixedYouVeAlreadyAnalyzedYourTasteThisMonthPlease,
+      "好みの解析に失敗しました。時間をおいてもう一度お試しください。" =>
+        l10n.fixedCouldNotAnalyzeYourTastePleaseTryAgainLaterLabel,
+      "今月のAI好み解析は利用済みです。次回は来月お試しください。" =>
+        l10n.fixedYouVeAlreadyUsedThisMonthSTasteAnalysis,
+      "好みの解析に失敗しました。もう一度お試しください。" =>
+        l10n.fixedCouldNotAnalyzeYourTastePleaseTryAgain,
+      "好みの翻訳に失敗しました。もう一度お試しください。" =>
+        l10n.fixedCouldNotTranslateYourTasteSummaryPleaseTryAgain,
+      "最新の解析結果を開き直してください。" => l10n.fixedPleaseReopenTheLatestAnalysisResult,
+      "推しのお酒に、解析に使える味わいデータがまだありません。" =>
+        l10n.fixedYourPicksDonTHaveEnoughTasteDataFor,
       _ => value,
     };
   }

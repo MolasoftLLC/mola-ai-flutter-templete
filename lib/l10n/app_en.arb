@@ -1295,5 +1295,12 @@
   "fixedAllowLocationAccess": "Allow location access",
   "fixedTryAgain": "Try again",
   "fixedTasteMatch": "Taste match",
-  "fixedTodaySMoodMatch": "Today's mood match"
+  "fixedTodaySMoodMatch": "Today's mood match",
+  "fixedYouVeAlreadyAnalyzedYourTasteThisMonthPlease": "You've already analyzed your taste this month. Please try again next month.",
+  "fixedCouldNotAnalyzeYourTastePleaseTryAgainLaterLabel": "Could not analyze your taste. Please try again later.",
+  "fixedYouVeAlreadyUsedThisMonthSTasteAnalysis": "You've already used this month's taste analysis. Please try again next month.",
+  "fixedCouldNotAnalyzeYourTastePleaseTryAgain": "Could not analyze your taste. Please try again.",
+  "fixedCouldNotTranslateYourTasteSummaryPleaseTryAgain": "Could not translate your taste summary. Please try again.",
+  "fixedPleaseReopenTheLatestAnalysisResult": "Please reopen the latest analysis result.",
+  "fixedYourPicksDonTHaveEnoughTasteDataFor": "Your picks don't have enough taste data for analysis yet."
 }
