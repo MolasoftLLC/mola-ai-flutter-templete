@@ -24,6 +24,7 @@ String analyticsId() {
 class UsageIdentity {
   const UsageIdentity.guest() : type = 'guest', accountContext = null;
   const UsageIdentity.unresolved() : type = 'unresolved', accountContext = null;
+  const UsageIdentity._capturedAccount(this.accountContext) : type = 'account';
   UsageIdentity.account(String uid)
     : type = 'account',
       accountContext = sha256
@@ -78,6 +79,7 @@ class AppAnalytics with WidgetsBindingObserver {
   PackageInfo? _info;
   Uri? _endpoint;
   final List<Map<String, dynamic>> _queue = [];
+  final Map<String, AnalysisTrace> _analyses = {};
   Future<void> _writes = Future.value();
   bool _sending = false;
   DateTime? _retryAfter;
@@ -91,7 +93,9 @@ class AppAnalytics with WidgetsBindingObserver {
   final Set<String> _impressions = {};
 
   Future<void> initialize(String apiBase) async {
-    if (!_enabled || _initialized) return;
+    if (!_enabled || _initialized) {
+      return;
+    }
     _initialized = true;
     try {
       _prefs = await SharedPreferences.getInstance();
@@ -121,9 +125,15 @@ class AppAnalytics with WidgetsBindingObserver {
           }
         } catch (_) {}
       }
+      _recoverAnalyses();
       WidgetsBinding.instance.addObserver(this);
       _timer = Timer.periodic(const Duration(seconds: 30), (_) {
-        if (_foreground) unawaited(flush());
+        if (_foreground) {
+          for (final trace in _analyses.values.toList()) {
+            trace._heartbeat();
+          }
+          unawaited(flush());
+        }
       });
       view('app');
       unawaited(flush());
@@ -139,16 +149,31 @@ class AppAnalytics with WidgetsBindingObserver {
     String? source,
     String? flowId,
     String? labelVariant,
+    AnalysisTrace? analysis,
+    AnalysisStage? stage,
+    AnalysisReason? reason,
+    int? httpStatus,
   }) {
-    if (_endpoint == null || _info == null) return;
-    final identity = _identityReader();
+    if (_endpoint == null || _info == null) {
+      return;
+    }
+    final identity = analysis?._identity ?? _identityReader();
     _queue.add({
       'eventId': analyticsId(),
-      'schemaVersion': 3,
+      'schemaVersion': analysis == null ? 3 : 4,
+      if (analysis != null) ...{
+        'analysisMode': analysis.mode.wire,
+        'analysisStage': (stage ?? analysis.stage).wire,
+        'analysisSequence': ++analysis._sequence,
+        'analysisElapsedMs': analysis.elapsedMs,
+        if (reason != null) 'analysisReason': reason.wire,
+        if (httpStatus != null && httpStatus >= 100 && httpStatus <= 599)
+          'analysisHttpStatus': httpStatus,
+      },
       'sessionId': session,
       'flowId': flowId,
       'kind': kind,
-      'isTest': _isTest,
+      'isTest': analysis?._isTest ?? _isTest,
       'identityType': identity.type,
       if (identity.accountContext != null)
         'accountContext': identity.accountContext,
@@ -165,33 +190,130 @@ class AppAnalytics with WidgetsBindingObserver {
           ? 'android'
           : 'other',
     });
-    if (_queue.length > 500) _queue.removeRange(0, _queue.length - 500);
+    if (_queue.length > 500) {
+      _queue.removeRange(0, _queue.length - 500);
+    }
     _persist();
-    if (_queue.length >= 20) unawaited(flush());
+    if (_queue.length >= 20) {
+      unawaited(flush());
+    }
   }
 
   void view(String next) {
     final previous = screen;
     screen = next;
-    if (next == 'home') homeVisit.value = analyticsId();
+    if (next == 'home') {
+      homeVisit.value = analyticsId();
+    }
     event(next, 'screen', kind: 'screen_view', source: previous);
   }
 
   void impression(String target) {
-    if (_endpoint == null || !_foreground || screen != 'home') return;
+    if (_endpoint == null || !_foreground || screen != 'home') {
+      return;
+    }
     if (_impressions.add('${homeVisit.value}:$target')) {
       event('home', target, kind: 'impression', source: 'home');
-      if (_impressions.length > 100) _impressions.remove(_impressions.first);
+      if (_impressions.length > 100) {
+        _impressions.remove(_impressions.first);
+      }
     }
   }
 
   void _persist() {
     final snapshot = _queue.map(jsonEncode).toList();
+    final analyses = _analyses.values
+        .map((a) => jsonEncode(a._snapshot()))
+        .toList();
     _writes = _writes
         .then((_) async {
           await _prefs?.setStringList('usage_queue_v1', snapshot);
+          await _prefs?.setStringList('usage_analyses_v1', analyses);
         })
         .catchError((_) {});
+  }
+
+  AnalysisTrace startAnalysis(AnalysisMode mode) {
+    UsageIdentity identity;
+    try {
+      identity = _identityReader();
+    } catch (_) {
+      identity = const UsageIdentity.unresolved();
+    }
+    final trace = AnalysisTrace._(
+      this,
+      mode,
+      analyticsId(),
+      identity,
+      DateTime.now(),
+    );
+    if (_endpoint != null) {
+      _analyses[trace.flowId] = trace;
+    }
+    trace._emit(trace.target, 'start');
+    trace.move(
+      mode == AnalysisMode.menu
+          ? AnalysisStage.preflight
+          : AnalysisStage.imagePrepare,
+    );
+    return trace;
+  }
+
+  void _recoverAnalyses() {
+    for (final line
+        in _prefs?.getStringList('usage_analyses_v1') ?? <String>[]) {
+      try {
+        final value = Map<String, dynamic>.from(jsonDecode(line) as Map);
+        final id = value['flowId'];
+        if (id is! String || !RegExp(r'^[0-9a-f-]{36}$').hasMatch(id)) {
+          continue;
+        }
+        final mode = AnalysisMode.values.firstWhere(
+          (m) => m.wire == value['mode'],
+        );
+        final stage = AnalysisStage.values.firstWhere(
+          (s) => s.wire == value['stage'],
+        );
+        final target = mode == AnalysisMode.menu
+            ? 'menu_analysis'
+            : 'label_analysis';
+        if (_queue.any(
+          (e) =>
+              e['flowId'] == id &&
+              e['target'] == target &&
+              ['success', 'cancel', 'failure'].contains(e['kind']),
+        )) {
+          continue;
+        }
+        final context = value['accountContext'];
+        final identity =
+            value['identityType'] == 'account' &&
+                context is String &&
+                RegExp(r'^[a-f0-9]{64}$').hasMatch(context)
+            ? UsageIdentity._capturedAccount(context)
+            : value['identityType'] == 'guest'
+            ? const UsageIdentity.guest()
+            : const UsageIdentity.unresolved();
+        final trace = AnalysisTrace._(
+          this,
+          mode,
+          id,
+          identity,
+          DateTime.parse(value['startedAt'] as String),
+        );
+        trace._sequence = (value['sequence'] as num?)?.toInt() ?? 0;
+        trace._stage = stage;
+        trace._elapsedOffset = DateTime.now()
+            .difference(trace._startedAt)
+            .inMilliseconds
+            .clamp(0, 86400000);
+        trace._isTest = _isTest || value['isTest'] == true;
+        trace.cancel(AnalysisReason.interrupted);
+      } catch (_) {
+        /* Corrupt diagnostics never block app startup. */
+      }
+    }
+    _persist();
   }
 
   Future<void> flush() async {
@@ -207,7 +329,9 @@ class AppAnalytics with WidgetsBindingObserver {
         final batch = _queue.take(_batchSize).toList();
         final headers = <String, String>{'Content-Type': 'application/json'};
         final token = await _tokenReader().timeout(const Duration(seconds: 5));
-        if (token != null) headers['Authorization'] = 'Bearer $token';
+        if (token != null) {
+          headers['Authorization'] = 'Bearer $token';
+        }
         final response = await _client
             .post(
               _endpoint!,
@@ -265,7 +389,9 @@ class AppAnalytics with WidgetsBindingObserver {
           );
         }
         _queue.removeWhere((e) => ids.contains(e['eventId']));
-        if (_queue.isEmpty) _batchSize = 50;
+        if (_queue.isEmpty) {
+          _batchSize = 50;
+        }
         _persist();
       }
     } catch (_) {
@@ -278,6 +404,14 @@ class AppAnalytics with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    final reason = state == AppLifecycleState.resumed
+        ? AnalysisReason.resumed
+        : state == AppLifecycleState.inactive
+        ? AnalysisReason.inactive
+        : AnalysisReason.background;
+    for (final trace in _analyses.values.toList()) {
+      trace.note(reason);
+    }
     _foreground = state == AppLifecycleState.resumed;
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.inactive) {
@@ -322,12 +456,16 @@ class _AnalyticsExposureState extends State<AnalyticsExposure> {
 
   void _onHomeVisit() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _record();
+      if (mounted) {
+        _record();
+      }
     });
   }
 
   void _record() {
-    if (!mounted) return;
+    if (!mounted) {
+      return;
+    }
     if (_visibleFraction >= .25 && ModalRoute.of(context)?.isCurrent == true) {
       _analytics.impression(widget.target);
     }
@@ -407,4 +545,237 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> with RouteAware {
 
   @override
   Widget build(BuildContext context) => widget.child;
+}
+
+String _analysisWire(String value) =>
+    value.replaceAllMapped(RegExp(r'[A-Z]'), (m) => '_${m[0]!.toLowerCase()}');
+
+enum AnalysisMode {
+  label,
+  menu,
+  bulkLabel;
+
+  String get wire => _analysisWire(name);
+}
+
+enum AnalysisStage {
+  preflight,
+  adOffer,
+  adLoad,
+  adShow,
+  imagePrepare,
+  upload,
+  ocr,
+  masterLookup,
+  aiResearch,
+  candidates,
+  candidateConfirm,
+  backLabel,
+  saving,
+  mapRegistration,
+  timelinePost,
+  result,
+  waitingRetry;
+
+  String get wire => _analysisWire(name);
+}
+
+enum AnalysisReason {
+  completed,
+  userCancel,
+  navigation,
+  retake,
+  modeSwitch,
+  superseded,
+  background,
+  inactive,
+  resumed,
+  interrupted,
+  stillWaiting,
+  network,
+  timeout,
+  server,
+  invalidResponse,
+  noCandidates,
+  emptyResult,
+  faceDetected,
+  notSake,
+  quotaDaily,
+  savedLimit,
+  rateLimited,
+  analysisBusy,
+  permissionDenied,
+  imagePrepareFailed,
+  sessionExpired,
+  storage,
+  accountChanged,
+  adDeclined,
+  adLoaded,
+  adLoadFailed,
+  adLoadTimeout,
+  adVisible,
+  adRewarded,
+  adDismissed,
+  adClosedNoReward,
+  adShowFailed,
+  unknownError;
+
+  String get wire => _analysisWire(name);
+}
+
+/// One analysis ID, with ordered stages and enumerated reasons only.
+/// Diagnostic errors can recover; success wins over earlier errors in reports.
+class AnalysisTrace {
+  AnalysisTrace._(
+    this._analytics,
+    this.mode,
+    this.flowId,
+    this._identity,
+    this._startedAt,
+  ) : _isTest = _analytics._isTest;
+  final AppAnalytics _analytics;
+  final AnalysisMode mode;
+  final String flowId;
+  final UsageIdentity _identity;
+  final DateTime _startedAt;
+  bool _isTest;
+  int _elapsedOffset = 0;
+  final Stopwatch _clock = Stopwatch()..start();
+  int _sequence = 0, _stageAt = 0, _lastHeartbeat = 0;
+  AnalysisStage _stage = AnalysisStage.preflight;
+  bool _phaseActive = false, _closed = false;
+  AnalysisStage get stage => _stage;
+  bool get closed => _closed;
+  String get target =>
+      mode == AnalysisMode.menu ? 'menu_analysis' : 'label_analysis';
+  String get screen => mode == AnalysisMode.menu ? 'menu' : 'scan';
+  int get elapsedMs =>
+      (_elapsedOffset + _clock.elapsedMilliseconds).clamp(0, 86400000);
+  void _emit(
+    String target,
+    String kind, {
+    AnalysisStage? stage,
+    AnalysisReason? reason,
+    int? httpStatus,
+    String? labelVariant,
+  }) {
+    _analytics.event(
+      screen,
+      target,
+      kind: kind,
+      flowId: flowId,
+      analysis: this,
+      stage: stage,
+      reason: reason,
+      httpStatus: httpStatus,
+      labelVariant: labelVariant,
+    );
+  }
+
+  void move(AnalysisStage next) {
+    if (_closed || (_phaseActive && next == _stage)) {
+      return;
+    }
+    if (_phaseActive) {
+      _emit('analysis_step', 'success', stage: _stage);
+    }
+    _stage = next;
+    _stageAt = _clock.elapsedMilliseconds;
+    _phaseActive = true;
+    _emit('analysis_step', 'start');
+  }
+
+  void note(
+    AnalysisReason reason, {
+    AnalysisStage? at,
+    String kind = 'progress',
+    int? httpStatus,
+  }) {
+    _emit(
+      'analysis_step',
+      kind,
+      stage: at,
+      reason: reason,
+      httpStatus: httpStatus,
+    );
+  }
+
+  void error(AnalysisReason reason, {int? httpStatus}) {
+    if (_closed) {
+      return;
+    }
+    _emit('analysis_step', 'failure', reason: reason, httpStatus: httpStatus);
+    _phaseActive = false;
+    move(AnalysisStage.waitingRetry);
+  }
+
+  void fail(AnalysisReason reason, {int? httpStatus}) {
+    if (_closed) {
+      return;
+    }
+    _emit('analysis_step', 'failure', reason: reason, httpStatus: httpStatus);
+    _end('failure', reason, httpStatus: httpStatus);
+  }
+
+  void succeed({String? labelVariant}) {
+    if (_closed) {
+      return;
+    }
+    if (_phaseActive) {
+      _emit('analysis_step', 'success');
+    }
+    _stage = AnalysisStage.result;
+    _end('success', AnalysisReason.completed, labelVariant: labelVariant);
+  }
+
+  void cancel(AnalysisReason reason) {
+    if (_closed) {
+      return;
+    }
+    if (_phaseActive) {
+      _emit('analysis_step', 'cancel', reason: reason);
+    }
+    _end('cancel', reason);
+  }
+
+  void _end(
+    String kind,
+    AnalysisReason reason, {
+    int? httpStatus,
+    String? labelVariant,
+  }) {
+    _closed = true;
+    _phaseActive = false;
+    _analytics._analyses.remove(flowId);
+    _emit(
+      target,
+      kind,
+      reason: reason,
+      httpStatus: httpStatus,
+      labelVariant: labelVariant,
+    );
+  }
+
+  void _heartbeat() {
+    if (_closed) {
+      return;
+    }
+    final elapsed = _clock.elapsedMilliseconds;
+    if (elapsed - _stageAt >= 30000 && elapsed - _lastHeartbeat >= 30000) {
+      _lastHeartbeat = elapsed;
+      note(AnalysisReason.stillWaiting);
+    }
+  }
+
+  Map<String, dynamic> _snapshot() => {
+    'flowId': flowId,
+    'mode': mode.wire,
+    'stage': stage.wire,
+    'sequence': _sequence,
+    'startedAt': _startedAt.toUtc().toIso8601String(),
+    'identityType': _identity.type,
+    'isTest': _isTest,
+    if (_identity.accountContext != null)
+      'accountContext': _identity.accountContext,
+  };
 }

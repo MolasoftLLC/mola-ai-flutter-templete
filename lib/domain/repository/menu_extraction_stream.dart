@@ -3,8 +3,13 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class MenuReadingProgress {
-  const MenuReadingProgress({this.started = false, this.names = const []});
+  const MenuReadingProgress({
+    this.started = false,
+    this.names = const [],
+    this.stage,
+  });
   final bool started;
+  final String? stage;
   final List<String> names;
 }
 
@@ -16,12 +21,16 @@ Future<Map<String, dynamic>> readMenuExtractionStream(
   if (response.statusCode != 200) {
     final text = await response.stream.bytesToString();
     String? message;
+    String? code;
     try {
-      message = (jsonDecode(text) as Map)['error'] as String?;
+      final error = jsonDecode(text) as Map;
+      message = error['error'] as String?;
+      code = error['code'] as String?;
     } catch (_) {}
     throw MenuExtractionException(
       message ?? 'メニュー解析を開始できませんでした。',
       response.statusCode,
+      code,
     );
   }
   final names = <String>[];
@@ -33,7 +42,7 @@ Future<Map<String, dynamic>> readMenuExtractionStream(
     final event = jsonDecode(line) as Map<String, dynamic>;
     switch (event['event']) {
       case 'started':
-        onProgress(const MenuReadingProgress(started: true));
+        onProgress(const MenuReadingProgress(started: true, stage: 'ocr'));
       case 'entry':
         if (event['index'] != names.length ||
             event['sake'] is! Map ||
@@ -42,7 +51,11 @@ Future<Map<String, dynamic>> readMenuExtractionStream(
         }
         names.add(event['sake']['name'] as String);
         onProgress(
-          MenuReadingProgress(started: true, names: List.unmodifiable(names)),
+          MenuReadingProgress(
+            started: true,
+            names: List.unmodifiable(names),
+            stage: 'ocr',
+          ),
         );
       case 'complete':
         final result = event['result'];
@@ -56,16 +69,23 @@ Future<Map<String, dynamic>> readMenuExtractionStream(
       case 'error':
         throw MenuExtractionException(
           event['error']?.toString() ?? 'メニュー解析に失敗しました。',
+          null,
+          event['code']?.toString() ?? 'server_stream_error',
         );
     }
   }
-  throw const MenuExtractionException('解析の接続が切れました。同じ画像でもう一度お試しください。');
+  throw const MenuExtractionException(
+    '解析の接続が切れました。同じ画像でもう一度お試しください。',
+    null,
+    'stream_disconnected',
+  );
 }
 
 class MenuExtractionException implements Exception {
-  const MenuExtractionException(this.message, [this.statusCode]);
+  const MenuExtractionException(this.message, [this.statusCode, this.code]);
   final String message;
   final int? statusCode;
+  final String? code;
   @override
   String toString() => message;
 }

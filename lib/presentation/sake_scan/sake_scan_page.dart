@@ -635,6 +635,9 @@ class _SakeScanPageState extends State<SakeScanPage>
   }
 
   void _closeScan(SakeScanState state) {
+    context.read<SakeScanNotifier>().cancelDiagnostics(
+      AnalysisReason.userCancel,
+    );
     Navigator.of(context).maybePop<Sake>(state.savedSake ?? state.sake);
   }
 

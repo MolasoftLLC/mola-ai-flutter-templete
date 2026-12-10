@@ -105,14 +105,22 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
     required SakeScanRepository scanRepository,
     required SakeScanAnalysisService analysisService,
     required SakeScanPersistenceService persistenceService,
+    AnalysisMode analysisMode = AnalysisMode.label,
+    AppAnalytics? analytics,
   }) : _scanRepository = scanRepository,
        _analysisService = analysisService,
        _persistenceService = persistenceService,
+       _analysisMode = analysisMode,
+       _analytics = analytics ?? AppAnalytics.instance,
        super(const SakeScanState());
 
   final SakeScanRepository _scanRepository;
   final SakeScanAnalysisService _analysisService;
   final SakeScanPersistenceService _persistenceService;
+  final AnalysisMode _analysisMode;
+  final AppAnalytics _analytics;
+  AnalysisTrace? _trace;
+  AnalysisTrace? get analysisTrace => _trace;
   bool _disposed = false;
   int _operation = 0;
 
@@ -121,6 +129,8 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
   String? _usageFlow;
   bool _usageComplete = false;
   bool _usageUsedBack = false;
+
+  void cancelDiagnostics(AnalysisReason reason) => _trace?.cancel(reason);
 
   void setShareToTimeline(bool value) {
     if (_disposed) return;
@@ -134,23 +144,15 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
 
   Future<void> submitFront(File image) async {
     if (!_beginSubmission()) return;
-    if (_usageFlow != null && !_usageComplete) {
-      AppAnalytics.instance.event(
-        'scan',
-        'label_analysis',
-        kind: 'cancel',
-        flowId: _usageFlow,
-      );
-    }
-    _usageFlow = analyticsId();
+    _trace?.cancel(
+      state.frontImage != null && state.frontImage!.path != image.path
+          ? AnalysisReason.retake
+          : AnalysisReason.superseded,
+    );
+    _trace = _analytics.startAnalysis(_analysisMode);
+    _usageFlow = _trace!.flowId;
     _usageComplete = false;
     _usageUsedBack = false;
-    AppAnalytics.instance.event(
-      'scan',
-      'label_analysis',
-      kind: 'start',
-      flowId: _usageFlow,
-    );
     AppAnalytics.instance.event(
       'scan',
       'camera_front',
@@ -175,6 +177,14 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
           ? await (repository as ProgressiveSakeScanRepository)
                 .scanFrontProgressively(
                   image,
+                  onStage: (stage) {
+                    if (_isCurrent(operation)) {
+                      final match = AnalysisStage.values
+                          .where((s) => s.wire == stage)
+                          .firstOrNull;
+                      if (match != null) _trace?.move(match);
+                    }
+                  },
                   onLensResults: (titles) {
                     if (_isCurrent(operation)) {
                       _emit(state.copyWith(lensPreviewTitles: titles));
@@ -231,6 +241,7 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
         sessionId = fallback.scanSessionId;
         _emit(state.copyWith(scanSessionId: sessionId));
       }
+      _trace?.move(AnalysisStage.upload);
       final result = await _scanRepository.scanBack(sessionId, image);
       if (!_isCurrent(operation)) return;
       if (result.status == SakeScanApiStatus.aiRequired) {
@@ -313,6 +324,7 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
   void retakeFrontLabel() {
     AppAnalytics.instance.event('scan', 'retake', flowId: _usageFlow);
     if (_disposed || state.status != SakeScanViewStatus.backScanning) return;
+    _trace?.cancel(AnalysisReason.retake);
     ++_operation;
     state = SakeScanState(shareToTimeline: state.shareToTimeline);
   }
@@ -363,6 +375,7 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
       final secondaryImage = state.backImage?.path == primaryImage.path
           ? null
           : state.backImage;
+      _trace?.move(AnalysisStage.saving);
       final saved = await _persistenceService.saveInitial(
         confirmedSake,
         primaryImage,
@@ -373,6 +386,7 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
       _emit(state.copyWith(sake: confirmedSake, savedSake: saved));
 
       if (confirmation.status == SakeScanApiStatus.cacheHit) {
+        _trace?.move(AnalysisStage.saving);
         final completed = await _persistenceService.saveCompleted(
           saved,
           confirmedSake,
@@ -590,6 +604,7 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
     }
 
     try {
+      _trace?.move(AnalysisStage.aiResearch);
       final analyzed = await _analysisService.analyze(
         image,
         sakeId: hasMasterSake ? basicSake.sakeId : null,
@@ -607,6 +622,7 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
         secondaryImage: secondaryImage,
         isPublic: state.shareToTimeline,
       );
+      _trace?.move(AnalysisStage.saving);
       final completed = await _persistenceService.saveCompleted(
         saved,
         completedSake,
@@ -715,15 +731,12 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
   }
 
   void _fail(SakeScanException exception) {
-    AppAnalytics.instance.event(
-      'scan',
-      exception.kind == SakeScanErrorKind.rateLimited
-          ? 'quota'
-          : 'label_analysis',
-      kind: exception.kind == SakeScanErrorKind.rateLimited
-          ? 'blocked'
-          : 'failure',
-      flowId: _usageFlow,
+    _trace?.error(
+      exception.kind == SakeScanErrorKind.unknown &&
+              _trace?.stage == AnalysisStage.saving
+          ? AnalysisReason.storage
+          : _scanFailureReason(exception.kind),
+      httpStatus: exception.statusCode,
     );
     _emit(
       state.copyWith(
@@ -753,13 +766,26 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
       }
       if (next.status == SakeScanViewStatus.completed && !_usageComplete) {
         _usageComplete = true;
-        AppAnalytics.instance.event(
-          'scan',
-          'label_analysis',
-          kind: 'success',
-          flowId: _usageFlow,
+        _trace?.succeed(
           labelVariant: _usageUsedBack ? 'front_back' : 'front_only',
         );
+      }
+      if (_trace?.closed == false) {
+        switch (next.status) {
+          case SakeScanViewStatus.confirmingCandidate:
+            _trace?.move(AnalysisStage.candidates);
+          case SakeScanViewStatus.backScanning:
+            _trace?.move(AnalysisStage.backLabel);
+          case SakeScanViewStatus.loadingOverview:
+            _trace?.move(AnalysisStage.candidateConfirm);
+          case SakeScanViewStatus.identifyingFallback ||
+              SakeScanViewStatus.loadingDetails:
+            _trace?.move(AnalysisStage.aiResearch);
+          case SakeScanViewStatus.nonSake:
+            _trace?.fail(AnalysisReason.notSake);
+          default:
+            break;
+        }
       }
       state = next;
     }
@@ -767,16 +793,26 @@ class SakeScanNotifier extends StateNotifier<SakeScanState> {
 
   @override
   void dispose() {
-    if (_usageFlow != null && !_usageComplete) {
-      AppAnalytics.instance.event(
-        'scan',
-        'label_analysis',
-        kind: 'cancel',
-        flowId: _usageFlow,
-      );
-    }
+    _trace?.cancel(AnalysisReason.navigation);
     _disposed = true;
     ++_operation;
     super.dispose();
   }
 }
+
+AnalysisReason _scanFailureReason(SakeScanErrorKind kind) => switch (kind) {
+  SakeScanErrorKind.dailyLimit => AnalysisReason.quotaDaily,
+  SakeScanErrorKind.analysisBusy => AnalysisReason.analysisBusy,
+  SakeScanErrorKind.faceDetected => AnalysisReason.faceDetected,
+  SakeScanErrorKind.savedLimit => AnalysisReason.savedLimit,
+  SakeScanErrorKind.cameraPermission => AnalysisReason.permissionDenied,
+  SakeScanErrorKind.compression => AnalysisReason.imagePrepareFailed,
+  SakeScanErrorKind.timeout => AnalysisReason.timeout,
+  SakeScanErrorKind.network => AnalysisReason.network,
+  SakeScanErrorKind.noCandidates => AnalysisReason.noCandidates,
+  SakeScanErrorKind.sessionExpired => AnalysisReason.sessionExpired,
+  SakeScanErrorKind.rateLimited => AnalysisReason.rateLimited,
+  SakeScanErrorKind.server => AnalysisReason.server,
+  SakeScanErrorKind.invalidRequest => AnalysisReason.invalidResponse,
+  _ => AnalysisReason.unknownError,
+};

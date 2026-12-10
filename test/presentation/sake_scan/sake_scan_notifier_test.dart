@@ -1,5 +1,11 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola_gemini_flutter_template/common/logger.dart';
@@ -10,10 +16,71 @@ import 'package:mola_gemini_flutter_template/domain/services/sake_scan_services.
 import 'package:mola_gemini_flutter_template/presentation/sake_scan/sake_scan_notifier.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loggerConfigure);
   final image = File('/tmp/sake_scan_test.jpg');
 
   group('SakeScanNotifier', () {
+    test(
+      'diagnostics distinguish network error then close from a user retake without logging photo paths',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        PackageInfo.setMockInitialValues(
+          appName: 'test',
+          packageName: 'test',
+          version: '5.1.5',
+          buildNumber: '223',
+          buildSignature: '',
+        );
+        final analytics = AppAnalytics(
+          enabled: true,
+          isTest: true,
+          identityReader: () => const UsageIdentity.guest(),
+          tokenReader: () async => null,
+          client: MockClient((_) async => http.Response('{}', 503)),
+        );
+        await analytics.initialize('example.com');
+        final notifier = SakeScanNotifier(
+          scanRepository: _FakeScanRepository(
+            frontError: const SocketException('private host'),
+          ),
+          analysisService: _FakeAnalysisService(
+            const Sake(name: 'private product'),
+          ),
+          persistenceService: _FakePersistenceService(),
+          analytics: analytics,
+        );
+        await notifier.submitFront(image);
+        notifier.cancelDiagnostics(AnalysisReason.userCancel);
+        notifier.dispose();
+        await analytics.close();
+        final prefs = await SharedPreferences.getInstance();
+        final events = prefs
+            .getStringList('usage_queue_v1')!
+            .map((e) => jsonDecode(e) as Map)
+            .where((e) => e['flowId'] != null)
+            .toList();
+        expect(
+          events.where((e) => e['analysisReason'] == 'network'),
+          hasLength(1),
+        );
+        expect(
+          events
+              .where((e) => e['target'] == 'label_analysis')
+              .map((e) => e['kind']),
+          ['start', 'cancel'],
+        );
+        expect(
+          events
+              .where((e) => e['target'] == 'label_analysis')
+              .last['analysisReason'],
+          'user_cancel',
+        );
+        expect(jsonEncode(events), isNot(contains(image.path)));
+        expect(jsonEncode(events), isNot(contains('private host')));
+      },
+    );
+
     test('候補なしのnon_sake応答でも裏ラベルへ進まず撮影へ戻せる', () async {
       final repository = _FakeScanRepository(
         frontResult: SakeScanResult.fromJson({

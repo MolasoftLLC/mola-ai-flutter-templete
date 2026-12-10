@@ -1,3 +1,4 @@
+import 'package:http/http.dart' as http;
 import '../../common/localization/fixed_ui_localizations.dart';
 import '../../domain/repository/sake_scan_repository.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
@@ -211,20 +212,15 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
   void dispose() {
     _analysisRepository?.cancelMenuExtraction();
     menuReadingProgress.dispose();
-    if (_usageFlow != null && !_usageExtractionDone)
-      AppAnalytics.instance.event(
-        'menu',
-        'menu_analysis',
-        kind: 'cancel',
-        flowId: _usageFlow,
-      );
-    if (_resolvingDetails)
+    _analysisTrace?.cancel(AnalysisReason.navigation);
+    if (_resolvingDetails) {
       AppAnalytics.instance.event(
         'menu',
         'menu_details',
         kind: 'cancel',
         flowId: _usageFlow,
       );
+    }
     _historyAuthSubscription?.cancel();
     _cloudSyncTimer?.cancel();
     _syncSoonTimer?.cancel();
@@ -254,6 +250,14 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
 
   void _onMenuReadingProgress(MenuReadingProgress progress, String? flow) {
     if (mounted && flow != null && flow == _usageFlow) {
+      if (progress.stage != null) {
+        final stage = AnalysisStage.values
+            .where((s) => s.wire == progress.stage)
+            .firstOrNull;
+        if (stage != null) {
+          _analysisTrace?.move(stage);
+        }
+      }
       menuReadingProgress.value = progress;
     }
   }
@@ -292,7 +296,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       'menu_original',
     );
     if (!mounted || generation != _photoGeneration) return;
-    clearImage();
+    clearImage(reason: AnalysisReason.retake);
     _originalImage = path == null ? image : File(path);
     state = state.copyWith(sakeImage: _originalImage);
   }
@@ -320,7 +324,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
     state = state.copyWith(sakeImage: image);
   }
 
-  void clearImage() {
+  void clearImage({AnalysisReason reason = AnalysisReason.userCancel}) {
     _analysisPlace = null;
     _analysisGeneration++;
     _startingAnalysis = false;
@@ -328,14 +332,8 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
     _analysisRepository?.cancelMenuExtraction();
     _analysisRepository = null;
     menuReadingProgress.value = const MenuReadingProgress();
-    if (_usageFlow != null && !_usageExtractionDone) {
-      AppAnalytics.instance.event(
-        'menu',
-        'menu_analysis',
-        kind: 'cancel',
-        flowId: _usageFlow,
-      );
-    }
+    _analysisTrace?.cancel(reason);
+    _analysisTrace = null;
     if (_resolvingDetails) {
       AppAnalytics.instance.event(
         'menu',
@@ -345,7 +343,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       );
     }
     _usageFlow = null;
-    _usageExtractionDone = true;
+
     _detailsGeneration++;
     _resolvingDetails = false;
     _selectedMenuNames.clear();
@@ -376,8 +374,8 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
     );
   }
 
+  AnalysisTrace? _analysisTrace;
   String? _usageFlow;
-  bool _usageExtractionDone = false;
   Future<void> extractAndFetchSakeInfo(File? imageFile) async {
     if (imageFile == null ||
         _startingAnalysis ||
@@ -416,8 +414,9 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
         );
         if (!isCurrent() ||
             !context.mounted ||
-            read<AuthRepository>().currentUser == null)
+            read<AuthRepository>().currentUser == null) {
           return;
+        }
       }
       if (!await ensureAiDataConsent(context) || !mounted || !context.mounted) {
         return;
@@ -430,14 +429,11 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       await _historyWriteQueue;
       if (!isCurrent()) return;
       _analysisRepository = read<SakeMenuRecognitionRepository>().forkSession();
-      _usageFlow = analyticsId();
-      _usageExtractionDone = false;
-      AppAnalytics.instance.event(
-        'menu',
-        'menu_analysis',
-        kind: 'start',
-        flowId: _usageFlow,
-      );
+      _analysisTrace?.cancel(AnalysisReason.superseded);
+      _analysisTrace = AppAnalytics.instance.startAnalysis(AnalysisMode.menu);
+      final trace = _analysisTrace!;
+      _usageFlow = trace.flowId;
+
       _detailsGeneration++;
       _resolvingDetails = false;
       _selectedMenuNames.clear();
@@ -474,6 +470,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
         if (!isCurrent()) return;
 
         if (shouldShowAd) {
+          trace.move(AnalysisStage.adOffer);
           // 広告表示前に同意ダイアログを表示
           final consent = await AdConsentDialog.show(
             context,
@@ -485,10 +482,16 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
           if (!isCurrent()) return;
           // ユーザーが同意した場合のみ広告を表示
           if (consent == true) {
+            trace.move(AnalysisStage.adLoad);
             // 広告のロードを開始
             try {
               final rewardedAd = await AdUtils.loadRewardedAd(
                 onAdLoaded: (ad) {
+                  trace.note(
+                    AnalysisReason.adLoaded,
+                    at: AnalysisStage.adLoad,
+                    kind: 'success',
+                  );
                   logger.info('リワード広告がロードされました');
                 },
                 onAdDismissed: () {
@@ -522,6 +525,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
                 },
                 onAdFailedToLoad: (error) {
                   if (!isCurrent()) return;
+                  trace.error(AnalysisReason.adLoadFailed);
                   logger.shout('リワード広告のロードに失敗しました: ${error.message}');
                   state = state.copyWith(isAdLoading: false);
                 },
@@ -535,6 +539,11 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
                 return;
               }
               if (rewardedAd != null) {
+                trace.note(
+                  AnalysisReason.adVisible,
+                  at: AnalysisStage.adShow,
+                  kind: 'start',
+                );
                 // 広告を表示し、同時に裏側で解析を開始
                 state = state.copyWith(
                   isAdLoading: true,
@@ -549,6 +558,27 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
                   // 広告を表示（ユーザーはこれを見ている間に解析が進む）
                   await AdUtils.showRewardedAd(
                     rewardedAd,
+                    onDiagnostic: (event) {
+                      if (!isCurrent()) {
+                        return;
+                      }
+                      final reason = switch (event) {
+                        'rewarded' => AnalysisReason.adRewarded,
+                        'dismissed' => AnalysisReason.adDismissed,
+                        'closed_no_reward' => AnalysisReason.adClosedNoReward,
+                        'failed_to_show' => AnalysisReason.adShowFailed,
+                        _ => AnalysisReason.adVisible,
+                      };
+                      trace.note(
+                        reason,
+                        at: AnalysisStage.adShow,
+                        kind: event == 'failed_to_show'
+                            ? 'failure'
+                            : event == 'dismissed'
+                            ? 'success'
+                            : 'progress',
+                      );
+                    },
                     onUserEarnedReward: (reward) {
                       logger.info('ユーザーが報酬を獲得しました: ${reward.amount}');
                     },
@@ -557,6 +587,11 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
                   return; // 処理完了（残りの処理はコールバックで行われる）
                 } catch (e) {
                   if (!isCurrent()) return;
+                  trace.note(
+                    AnalysisReason.adShowFailed,
+                    at: AnalysisStage.adShow,
+                    kind: 'failure',
+                  );
                   logger.shout('広告の表示に失敗しました: $e');
                   // 実行中の抽出を継続し、同じ写真の二重送信を避ける。
                   // 抽出済み/失敗済みなら、待機表示へ巻き戻さない。
@@ -577,6 +612,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
               }
             } catch (e) {
               if (!isCurrent()) return;
+              trace.error(AnalysisReason.adLoadFailed);
               logger.shout('広告処理でエラーが発生しました: $e');
               state = state.copyWith(
                 isAdLoading: false,
@@ -585,6 +621,8 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
             }
           } else {
             // ユーザーが広告視聴を拒否した場合
+            trace.cancel(AnalysisReason.adDeclined);
+
             logger.info('ユーザーが広告視聴を拒否しました');
 
             // SnackBarで通知
@@ -615,6 +653,12 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
         await _extractSakeInfoInForeground(imageFile);
       } catch (e) {
         if (!isCurrent()) return;
+        trace.fail(
+          _menuFailureReason(e),
+          httpStatus: e is SakeCandidateResolutionException
+              ? e.statusCode
+              : null,
+        );
         state = state.copyWith(
           isLoading: false,
           isExtractingInfo: false,
@@ -628,6 +672,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       }
     } catch (error) {
       if (!isCurrent() || !context.mounted) return;
+      _analysisTrace?.fail(_menuFailureReason(error));
       logger.warning('メニュー解析の開始に失敗しました: $error');
       state = state.copyWith(
         isLoading: false,
@@ -746,8 +791,9 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       unawaited(read<MyPageNotifier>().refreshTasteProfile());
       for (final source in pending) {
         if (!isCurrent()) return;
-        if (_selectedMenuNames.contains(menuRowKey(source.name, source.type)))
+        if (_selectedMenuNames.contains(menuRowKey(source.name, source.type))) {
           continue;
+        }
         try {
           final enriched = await sakeMenuRecognitionRepository.resolveMenuSakes(
             [source],
@@ -755,13 +801,17 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
                 rowDetails[menuRowKey(source.name, source.type)]?.sakeId,
           );
           if (!isCurrent()) return;
-          if (_selectedMenuNames.contains(menuRowKey(source.name, source.type)))
+          if (_selectedMenuNames.contains(
+            menuRowKey(source.name, source.type),
+          )) {
             continue;
+          }
           for (final resolution in enriched) {
             _applyMenuResolution(resolution, loading: false);
           }
-          if (enriched.isEmpty)
+          if (enriched.isEmpty) {
             _finishMenuRow(menuRowKey(source.name, source.type));
+          }
         } catch (error) {
           if (!isCurrent()) return;
           AppAnalytics.instance.event(
@@ -775,13 +825,14 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
         }
         await addCurrentAnalysisToHistory(analysisStatus: 'partial');
       }
-      if (isCurrent())
+      if (isCurrent()) {
         AppAnalytics.instance.event(
           'menu',
           'menu_details',
           kind: 'success',
           flowId: usageFlow,
         );
+      }
     } catch (error) {
       if (!isCurrent()) return;
       AppAnalytics.instance.event(
@@ -955,8 +1006,9 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       if (!mounted ||
           !context.mounted ||
           generation != _detailsGeneration ||
-          _selectedMenuNames.contains(key))
+          _selectedMenuNames.contains(key)) {
         return null;
+      }
       final candidate = Map<String, dynamic>.from(prepared['candidate'] as Map);
       final repository = context.read<SakeScanRepository>();
       final confirmed = await (repository as LensDiscoveryRepository)
@@ -966,8 +1018,9 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
           );
       if (!mounted ||
           generation != _detailsGeneration ||
-          _selectedMenuNames.contains(key))
+          _selectedMenuNames.contains(key)) {
         return null;
+      }
       final sake = Sake.fromJson(candidate).copyWith(sakeId: confirmed.sakeId);
       selectMenuCandidate(key, MenuSakeCandidate(sake: sake), enrich: false);
       if (repository is LensDetailAnalysisRepository) {
@@ -981,8 +1034,9 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       await refreshMenuProduct(key, confirmed.sakeId, generation);
       if (!mounted ||
           generation != _detailsGeneration ||
-          rowDetails[key]?.sakeId != confirmed.sakeId)
+          rowDetails[key]?.sakeId != confirmed.sakeId) {
         return null;
+      }
       return rowDetails[key];
     } catch (error) {
       if (mounted && context.mounted && generation == _detailsGeneration) {
@@ -1046,8 +1100,9 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       ], selectedSakeId: candidate.sake.sakeId);
       if (!mounted ||
           generation != _detailsGeneration ||
-          rowDetails[inputName]?.sakeId != candidate.sake.sakeId)
+          rowDetails[inputName]?.sakeId != candidate.sake.sakeId) {
         return;
+      }
       final selected = results
           .expand((result) => result.candidates)
           .where((item) => item.sake.sakeId == candidate.sake.sakeId)
@@ -1078,6 +1133,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
   /// フォアグラウンドでメニュー解析を実行する
   Future<void> _extractSakeInfoInForeground(File imageFile) async {
     final usageFlow = _usageFlow;
+    final trace = _analysisTrace;
     bool isCurrent() => mounted && _usageFlow == usageFlow && usageFlow != null;
     final repository = sakeMenuRecognitionRepository;
     try {
@@ -1089,7 +1145,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       if (!isCurrent()) return;
 
       if (extractedSakes == null || extractedSakes.isEmpty) {
-        if (_usageFlow == usageFlow) _usageExtractionDone = true;
+        trace?.fail(AnalysisReason.emptyResult);
         AppAnalytics.instance.event(
           'menu',
           'search_empty',
@@ -1105,14 +1161,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
         );
         return;
       }
-
-      if (_usageFlow == usageFlow) _usageExtractionDone = true;
-      AppAnalytics.instance.event(
-        'menu',
-        'menu_analysis',
-        kind: 'success',
-        flowId: usageFlow,
-      );
+      trace?.succeed();
       // 抽出した日本酒情報を表示用に保存し、ローディングを終了
       // 各日本酒の読み込み状態を初期化
       final Map<String, bool> initialLoadingStatus = {};
@@ -1140,16 +1189,9 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       await _analyzeFirstBatch();
     } catch (e) {
       if (!isCurrent()) return;
-      if (_usageFlow == usageFlow) _usageExtractionDone = true;
-      AppAnalytics.instance.event(
-        'menu',
-        e is SakeCandidateResolutionException && e.statusCode == 429
-            ? 'quota'
-            : 'menu_analysis',
-        kind: e is SakeCandidateResolutionException && e.statusCode == 429
-            ? 'blocked'
-            : 'failure',
-        flowId: usageFlow,
+      trace?.fail(
+        _menuFailureReason(e),
+        httpStatus: e is SakeCandidateResolutionException ? e.statusCode : null,
       );
       logger.shout('メニュー解析中にエラーが発生しました: $e');
       state = state.copyWith(
@@ -1168,6 +1210,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
   /// バックグラウンドでメニュー解析を実行する（広告表示中に実行）
   Future<void> _extractSakeInfoInBackground(File imageFile) async {
     final usageFlow = _usageFlow;
+    final trace = _analysisTrace;
     bool isCurrent() => mounted && _usageFlow == usageFlow && usageFlow != null;
     final repository = sakeMenuRecognitionRepository;
     try {
@@ -1181,7 +1224,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       if (!isCurrent()) return;
 
       if (extractedSakes == null || extractedSakes.isEmpty) {
-        if (_usageFlow == usageFlow) _usageExtractionDone = true;
+        trace?.fail(AnalysisReason.emptyResult);
         AppAnalytics.instance.event(
           'menu',
           'search_empty',
@@ -1196,14 +1239,7 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
         );
         return;
       }
-
-      if (_usageFlow == usageFlow) _usageExtractionDone = true;
-      AppAnalytics.instance.event(
-        'menu',
-        'menu_analysis',
-        kind: 'success',
-        flowId: usageFlow,
-      );
+      trace?.succeed();
       // 抽出した日本酒情報を表示用に保存
       // 各日本酒の読み込み状態を初期化
       final Map<String, bool> initialLoadingStatus = {};
@@ -1240,16 +1276,9 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       }
     } catch (e) {
       if (!isCurrent()) return;
-      if (_usageFlow == usageFlow) _usageExtractionDone = true;
-      AppAnalytics.instance.event(
-        'menu',
-        e is SakeCandidateResolutionException && e.statusCode == 429
-            ? 'quota'
-            : 'menu_analysis',
-        kind: e is SakeCandidateResolutionException && e.statusCode == 429
-            ? 'blocked'
-            : 'failure',
-        flowId: usageFlow,
+      trace?.fail(
+        _menuFailureReason(e),
+        httpStatus: e is SakeCandidateResolutionException ? e.statusCode : null,
       );
       logger.shout('バックグラウンド解析中にエラーが発生しました: $e');
       state = state.copyWith(
@@ -1662,4 +1691,37 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       rethrow;
     }
   }
+}
+
+AnalysisReason _menuFailureReason(Object error) {
+  if (error is TimeoutException) {
+    return AnalysisReason.timeout;
+  }
+  if (error is SocketException ||
+      error is http.ClientException ||
+      error is HandshakeException) {
+    return AnalysisReason.network;
+  }
+  if (error is SakeCandidateResolutionException) {
+    if (error.code == 'stream_disconnected') {
+      return AnalysisReason.network;
+    }
+    if (error.code == 'server_stream_error') {
+      return AnalysisReason.server;
+    }
+    if (error.code == 'daily_analysis_limit') {
+      return AnalysisReason.quotaDaily;
+    }
+    if (error.code == 'analysis_busy') {
+      return AnalysisReason.analysisBusy;
+    }
+    if (error.statusCode == 429) {
+      return AnalysisReason.rateLimited;
+    }
+    if ((error.statusCode ?? 0) >= 500) {
+      return AnalysisReason.server;
+    }
+    return AnalysisReason.invalidResponse;
+  }
+  return AnalysisReason.unknownError;
 }

@@ -10,7 +10,9 @@ class AdUtils {
 
   /// AdMobの初期化
   static Future<void> initialize() async {
-    if (_initialized) return;
+    if (_initialized) {
+      return;
+    }
 
     print('Initializing AdMob...');
     await MobileAds.instance.initialize();
@@ -102,12 +104,46 @@ class AdUtils {
   static Future<bool> showRewardedAd(
     RewardedAd ad, {
     required Function(RewardItem reward) onUserEarnedReward,
+    void Function(String event)? onDiagnostic,
   }) async {
     final completer = Completer<bool>();
 
+    var earned = false;
+    void diagnostic(String event) {
+      try {
+        onDiagnostic?.call(event);
+      } catch (_) {
+        /* Diagnostics never block ad callbacks. */
+      }
+    }
+
+    if (onDiagnostic != null) {
+      final previous = ad.fullScreenContentCallback;
+      ad.fullScreenContentCallback = FullScreenContentCallback(
+        onAdShowedFullScreenContent: (shown) {
+          diagnostic('visible');
+          previous?.onAdShowedFullScreenContent?.call(shown);
+        },
+        onAdDismissedFullScreenContent: (dismissed) {
+          diagnostic('dismissed');
+          if (!earned) {
+            diagnostic('closed_no_reward');
+          }
+          previous?.onAdDismissedFullScreenContent?.call(dismissed);
+        },
+        onAdFailedToShowFullScreenContent: (failed, error) {
+          diagnostic('failed_to_show');
+          previous?.onAdFailedToShowFullScreenContent?.call(failed, error);
+        },
+        onAdImpression: previous?.onAdImpression,
+        onAdClicked: previous?.onAdClicked,
+      );
+    }
     print('Showing rewarded ad...');
     ad.show(
       onUserEarnedReward: (AdWithoutView ad, RewardItem reward) {
+        earned = true;
+        diagnostic('rewarded');
         onUserEarnedReward(reward);
         completer.complete(true);
       },

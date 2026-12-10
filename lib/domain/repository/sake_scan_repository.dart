@@ -62,6 +62,7 @@ abstract interface class ProgressiveSakeScanRepository {
   Future<SakeScanResult> scanFrontProgressively(
     File image, {
     required void Function(List<String>) onLensResults,
+    void Function(String stage)? onStage,
   });
 }
 
@@ -103,7 +104,9 @@ class SakeScanApiRepository
   Future<SakeScanResult> scanFrontProgressively(
     File image, {
     required void Function(List<String>) onLensResults,
+    void Function(String stage)? onStage,
   }) async {
+    onStage?.call('image_prepare');
     final compressed = await _prepareImage(image);
     final client = http.Client();
     try {
@@ -119,7 +122,9 @@ class SakeScanApiRepository
         request.headers['Accept'] = 'application/x-ndjson';
         request.fields['locale'] = await resolveAppLocaleLanguageCode();
         request.files.add(await _jpegPart(compressed));
+        onStage?.call('upload');
         final response = await client.send(request);
+        onStage?.call('ocr');
         if (response.statusCode != 200) {
           final body = await response.stream.bytesToString();
           if (response.statusCode == 422) {
@@ -138,6 +143,7 @@ class SakeScanApiRepository
           if (line.trim().isEmpty) continue;
           final event = jsonDecode(line) as Map<String, dynamic>;
           if (event['event'] == 'lens_results') {
+            onStage?.call('master_lookup');
             final results = (event['results'] as List)
                 .cast<Map<String, dynamic>>();
             onLensResults(
@@ -158,7 +164,7 @@ class SakeScanApiRepository
           }
         }
         throw const SakeScanException(
-          kind: SakeScanErrorKind.server,
+          kind: SakeScanErrorKind.network,
           message: '検索の接続が切れました',
         );
       })().timeout(frontCandidateTimeout);
@@ -403,6 +409,7 @@ enum SakeScanErrorKind {
   cameraPermission,
   compression,
   timeout,
+  network,
   noCandidates,
   sessionExpired,
   invalidRequest,
@@ -443,6 +450,14 @@ class SakeScanException implements Exception {
 
   factory SakeScanException.fromError(Object error) {
     if (error is SakeScanException) return error;
+    if (error is SocketException ||
+        error is http.ClientException ||
+        error is HandshakeException) {
+      return SakeScanException(
+        kind: SakeScanErrorKind.network,
+        message: error.toString(),
+      );
+    }
     if (error is TimeoutException) {
       return SakeScanException(
         kind: SakeScanErrorKind.timeout,

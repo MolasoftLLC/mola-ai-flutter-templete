@@ -1,3 +1,4 @@
+import '../../common/analytics/app_analytics.dart';
 import 'dart:io';
 import '../../domain/eintities/sake_label_scan.dart';
 import '../../domain/eintities/response/sake_menu_recognition_response/sake_menu_recognition_response.dart';
@@ -47,6 +48,7 @@ class DefaultBulkLabelProcessor implements BulkLabelProcessor {
     }
     _scanners.remove(job.savedId)?.dispose();
     final scanner = SakeScanNotifier(
+      analysisMode: AnalysisMode.bulkLabel,
       scanRepository: repository,
       analysisService: analysis,
       persistenceService: _BulkPersistence(saved, job.savedId, _guard),

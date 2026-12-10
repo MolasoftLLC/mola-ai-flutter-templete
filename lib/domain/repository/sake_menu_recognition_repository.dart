@@ -17,9 +17,14 @@ import '../eintities/menu_sake_resolution.dart';
 import '../../infrastructure/api_client/sake_menu_recognition_api_client.dart';
 
 class SakeCandidateResolutionException implements Exception {
-  const SakeCandidateResolutionException(this.message, {this.statusCode});
+  const SakeCandidateResolutionException(
+    this.message, {
+    this.statusCode,
+    this.code,
+  });
 
   final int? statusCode;
+  final String? code;
 
   final String message;
 
@@ -88,7 +93,7 @@ class SakeMenuRecognitionRepository {
     _menuAnalysisId = null;
     try {
       return await (() async {
-        onProgress(const MenuReadingProgress());
+        onProgress(const MenuReadingProgress(stage: 'image_prepare'));
         // Compress once. No automatic retry or fallback that starts another AI call.
         final image = await ImageUtils.compressAndEncodeImage(file);
         final token = await FirebaseAuth.instance.currentUser?.getIdToken();
@@ -116,6 +121,7 @@ class SakeMenuRecognitionRepository {
             ? 'image/png'
             : 'image/jpeg';
         request.body = jsonEncode({'file': image, 'mimeType': mime});
+        onProgress(const MenuReadingProgress(stage: 'upload'));
         final result = await readMenuExtractionStream(
           await client.send(request),
           (progress) {
@@ -134,6 +140,7 @@ class SakeMenuRecognitionRepository {
       throw SakeCandidateResolutionException(
         error.message,
         statusCode: error.statusCode,
+        code: error.code,
       );
     } finally {
       client.close();

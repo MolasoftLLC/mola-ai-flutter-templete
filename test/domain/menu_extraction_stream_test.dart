@@ -71,7 +71,13 @@ void main() {
           http.StreamedResponse(Stream.value(utf8.encode('$data\n')), 200),
           (_) {},
         ),
-        throwsA(isA<MenuExtractionException>()),
+        throwsA(
+          isA<MenuExtractionException>().having(
+            (e) => e.code,
+            'code',
+            'stream_disconnected',
+          ),
+        ),
       );
     },
   );
@@ -108,7 +114,13 @@ void main() {
           ),
           (_) {},
         ),
-        throwsA(isA<MenuExtractionException>()),
+        throwsA(
+          isA<MenuExtractionException>().having(
+            (e) => e.code,
+            'code',
+            event['event'] == 'error' ? 'server_stream_error' : null,
+          ),
+        ),
       );
     }
   });
