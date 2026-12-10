@@ -1377,5 +1377,11 @@
   "memoDry": "辛い",
   "memoSweet": "甘い",
   "memoCloudy": "にごり",
-  "memoDistinctive": "癖がすごい"
+  "memoDistinctive": "癖がすごい",
+  "scanWhereEncountered": "どこで出会ったお酒？",
+  "scanPlaceSelected": "場所を選びました",
+  "scanChoosePlace": "お店・場所を選ぶ",
+  "scanChoosingPlace": "場所を選択中…",
+  "scanContinuePlace": "この場所で続ける",
+  "scanViewCandidates": "候補を見る"
 }

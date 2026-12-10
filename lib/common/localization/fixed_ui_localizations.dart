@@ -8,6 +8,13 @@ extension FixedUiLocalization on BuildContext {
     final l10n = Localizations.of<AppLocalizations>(this, AppLocalizations);
     if (l10n == null) return value;
     return switch (value) {
+      "候補を見る" => l10n.scanViewCandidates,
+      "どこで出会ったお酒？" => l10n.scanWhereEncountered,
+      "場所を選びました" => l10n.scanPlaceSelected,
+      "お店・場所を選ぶ" => l10n.scanChoosePlace,
+      "場所を選択中…" => l10n.scanChoosingPlace,
+      "この場所で続ける" => l10n.scanContinuePlace,
+
       "回答を確認して、記録できます" => l10n.scanReviewRecord,
       "解析を待つ間に、ひとつだけ" => l10n.scanOneQuestion,
       "記録を保存して詳細へ" => l10n.scanSaveAndDetails,

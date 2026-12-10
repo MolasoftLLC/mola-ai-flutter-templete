@@ -1377,5 +1377,11 @@
   "memoDry": "Dry",
   "memoSweet": "Sweet",
   "memoCloudy": "Cloudy",
-  "memoDistinctive": "Distinctive"
+  "memoDistinctive": "Distinctive",
+  "scanWhereEncountered": "Where did you find this sake?",
+  "scanPlaceSelected": "Place selected",
+  "scanChoosePlace": "Choose a shop or place",
+  "scanChoosingPlace": "Choosing a place…",
+  "scanContinuePlace": "Continue with this place",
+  "scanViewCandidates": "View candidates"
 }

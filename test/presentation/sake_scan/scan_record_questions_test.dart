@@ -1,9 +1,60 @@
 import 'dart:async';
+import 'package:mola_gemini_flutter_template/l10n/generated/app_localizations.dart';
+import 'package:mola_gemini_flutter_template/presentation/sake_scan/widgets/scan_location_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola_gemini_flutter_template/presentation/sake_scan/widgets/scan_record_questions.dart';
 
 void main() {
+  testWidgets(
+    'English location panel covers waiting, choosing, selected and ready states without translating venue text',
+    (tester) async {
+      final pending = Completer<void>();
+      var done = 0;
+      Future<void> show({bool ready = false, String? placeName}) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('en'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: Scaffold(
+              body: ScanLocationPanel(
+                message: 'Matching this sake...',
+                answers: ScanRecordAnswers(),
+                onChanged: () {},
+                onChoosePlace: () => pending.future,
+                onDone: () => done++,
+                onInteraction: () {},
+                ready: ready,
+                placeName: placeName,
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+      }
+
+      await show();
+      expect(find.text('Where did you find this sake?'), findsOneWidget);
+      expect(find.text('Choose a shop or place'), findsOneWidget);
+      expect(find.text('Later'), findsOneWidget);
+      await tester.tap(find.text('Choose a shop or place'));
+      await tester.pump();
+      expect(find.text('Choosing a place…'), findsOneWidget);
+      pending.complete();
+      await tester.pump();
+      await show(placeName: '日本語の店名');
+      expect(find.text('Place selected'), findsOneWidget);
+      expect(find.text('日本語の店名'), findsOneWidget);
+      expect(find.text('Continue with this place'), findsOneWidget);
+      await show(ready: true, placeName: '日本語の店名');
+      expect(find.text('View candidates'), findsOneWidget);
+      await tester.tap(find.text('View candidates'));
+      expect(done, 1);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   Future<void> show(
     WidgetTester tester,
     ScanRecordAnswers answers, {

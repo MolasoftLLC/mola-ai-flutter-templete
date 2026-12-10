@@ -69,7 +69,7 @@ class _ScanRecordQuestionsState extends State<ScanRecordQuestions> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          selected ? '場所を選びました' : 'どこで出会ったお酒？',
+          context.uiText(selected ? '場所を選びました' : 'どこで出会ったお酒？'),
           style: TextStyle(
             color: ink,
             fontSize: 20,
@@ -101,10 +101,10 @@ class _ScanRecordQuestionsState extends State<ScanRecordQuestions> {
           ),
           label: Text(
             _choosingPlace
-                ? '場所を選択中…'
+                ? context.uiText('場所を選択中…')
                 : selected
                 ? widget.placeName!
-                : 'お店・場所を選ぶ',
+                : context.uiText('お店・場所を選ぶ'),
             textAlign: TextAlign.center,
           ),
         ),
@@ -127,7 +127,7 @@ class _ScanRecordQuestionsState extends State<ScanRecordQuestions> {
             ),
             icon: const Icon(Icons.play_arrow_rounded, size: 22),
             iconAlignment: IconAlignment.end,
-            label: Text(widget.doneLabel),
+            label: Text(context.uiText(widget.doneLabel)),
           )
         else
           TextButton(
@@ -136,9 +136,11 @@ class _ScanRecordQuestionsState extends State<ScanRecordQuestions> {
               foregroundColor: ink.withValues(alpha: .8),
             ),
             child: Text(
-              selected && widget.doneLabel == 'あとで'
-                  ? 'この場所で続ける'
-                  : widget.doneLabel,
+              context.uiText(
+                selected && widget.doneLabel == 'あとで'
+                    ? 'この場所で続ける'
+                    : widget.doneLabel,
+              ),
             ),
           ),
       ],

@@ -3857,4 +3857,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoDistinctive => 'Distinctive';
+
+  @override
+  String get scanWhereEncountered => 'Where did you find this sake?';
+
+  @override
+  String get scanPlaceSelected => 'Place selected';
+
+  @override
+  String get scanChoosePlace => 'Choose a shop or place';
+
+  @override
+  String get scanChoosingPlace => 'Choosing a place…';
+
+  @override
+  String get scanContinuePlace => 'Continue with this place';
+
+  @override
+  String get scanViewCandidates => 'View candidates';
 }

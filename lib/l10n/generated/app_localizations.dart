@@ -7027,6 +7027,42 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'癖がすごい'**
   String get memoDistinctive;
+
+  /// No description provided for @scanWhereEncountered.
+  ///
+  /// In ja, this message translates to:
+  /// **'どこで出会ったお酒？'**
+  String get scanWhereEncountered;
+
+  /// No description provided for @scanPlaceSelected.
+  ///
+  /// In ja, this message translates to:
+  /// **'場所を選びました'**
+  String get scanPlaceSelected;
+
+  /// No description provided for @scanChoosePlace.
+  ///
+  /// In ja, this message translates to:
+  /// **'お店・場所を選ぶ'**
+  String get scanChoosePlace;
+
+  /// No description provided for @scanChoosingPlace.
+  ///
+  /// In ja, this message translates to:
+  /// **'場所を選択中…'**
+  String get scanChoosingPlace;
+
+  /// No description provided for @scanContinuePlace.
+  ///
+  /// In ja, this message translates to:
+  /// **'この場所で続ける'**
+  String get scanContinuePlace;
+
+  /// No description provided for @scanViewCandidates.
+  ///
+  /// In ja, this message translates to:
+  /// **'候補を見る'**
+  String get scanViewCandidates;
 }
 
 class _AppLocalizationsDelegate

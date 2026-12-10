@@ -3674,4 +3674,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get memoDistinctive => '癖がすごい';
+
+  @override
+  String get scanWhereEncountered => 'どこで出会ったお酒？';
+
+  @override
+  String get scanPlaceSelected => '場所を選びました';
+
+  @override
+  String get scanChoosePlace => 'お店・場所を選ぶ';
+
+  @override
+  String get scanChoosingPlace => '場所を選択中…';
+
+  @override
+  String get scanContinuePlace => 'この場所で続ける';
+
+  @override
+  String get scanViewCandidates => '候補を見る';
 }
