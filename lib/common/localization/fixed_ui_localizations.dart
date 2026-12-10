@@ -1,3 +1,4 @@
+import 'sake_detail_localizations.dart';
 import 'package:flutter/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -7,6 +8,30 @@ extension FixedUiLocalization on BuildContext {
     final l10n = Localizations.of<AppLocalizations>(this, AppLocalizations);
     if (l10n == null) return value;
     return switch (value) {
+      "回答を確認して、記録できます" => l10n.scanReviewRecord,
+      "解析を待つ間に、ひとつだけ" => l10n.scanOneQuestion,
+      "記録を保存して詳細へ" => l10n.scanSaveAndDetails,
+      "保存済み" => l10n.scanRecordSaved,
+      "記録を更新" => l10n.scanUpdateRecord,
+      "記録を準備中…" => l10n.scanPreparingRecord,
+      "解析結果を確認してXへ投稿中…" => l10n.scanPostingX,
+      "回答を確認する" => l10n.scanReviewAnswers,
+      "AI解析中" => l10n.scanAiInProgress,
+      "マスター" => l10n.scanOriginMaster,
+      "未登録・追加候補" => l10n.scanOriginNew,
+      "照合候補" => l10n.scanOriginCandidate,
+      "照合元の商品名：" => l10n.scanSourceProduct,
+      "大好き" => l10n.memoLove,
+      "飲みたい" => l10n.memoWant,
+      "一旦記録" => l10n.memoForLater,
+      "紹介された" => l10n.memoRecommended,
+      "苦手" => l10n.memoDislike,
+      "スッキリ" => l10n.memoRefreshing,
+      "辛い" => l10n.memoDry,
+      "甘い" => l10n.memoSweet,
+      "にごり" => l10n.memoCloudy,
+      "癖がすごい" => l10n.memoDistinctive,
+
       "現在メンテナンス中です" => l10n.fixedUnderMaintenance,
       "ご不便をおかけしています。しばらくしてからもう一度お試しください。" =>
         l10n.fixedSorryForTheInterruptionPleaseTryAgainLater,
@@ -436,7 +461,7 @@ extension FixedUiLocalization on BuildContext {
       "最新の解析結果を開き直してください。" => l10n.fixedPleaseReopenTheLatestAnalysisResult,
       "推しのお酒に、解析に使える味わいデータがまだありません。" =>
         l10n.fixedYourPicksDonTHaveEnoughTasteDataFor,
-      _ => value,
+      _ => sakeText(value),
     };
   }
 }

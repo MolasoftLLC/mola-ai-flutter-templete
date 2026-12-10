@@ -36,7 +36,7 @@ import 'sake_scan_notifier.dart';
 import '../common/dialogs/share_opt_out_dialog.dart';
 import 'widgets/lens_progress_toasts.dart';
 import 'widgets/label_capture_guide.dart';
-import 'widgets/sake_scan_candidate_origin.dart';
+import 'widgets/localized_scan_candidate_summary.dart';
 import 'widgets/scan_record_questions.dart';
 import 'widgets/scan_location_panel.dart';
 import '../new_home/widgets/sake_stamp_awards.dart';
@@ -1550,10 +1550,6 @@ class _SakeScanPageState extends State<SakeScanPage>
                       itemBuilder: (_, index) {
                         final item = state.candidates[index];
                         final selected = index == state.selectedCandidateIndex;
-                        final brewery = item.brewery?.trim();
-                        final type = item.type?.trim();
-                        final labelHint = item.labelHint?.trim();
-                        final hasImage = _hasCandidateImage(item.imageUrl);
                         return Material(
                           color: selected
                               ? const Color(0xFFFFF8ED)
@@ -1566,94 +1562,20 @@ class _SakeScanPageState extends State<SakeScanPage>
                             leading: _ScanCandidateThumbnail(
                               imageUrl: item.imageUrl,
                             ),
-                            title: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                SakeScanCandidateOrigin(candidate: item),
-                                const SizedBox(height: 4),
-                                Text(
-                                  item.displayProductName,
-                                  maxLines: null,
-                                  overflow: TextOverflow.visible,
-                                  style: const TextStyle(
-                                    color: Color(0xFF1D3567),
-                                    fontSize: 14,
-                                    height: 1.28,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ],
+                            title: LocalizedScanCandidateSummary(
+                              key: ValueKey(
+                                'candidate-${item.sakeId}-${item.candidateKey}',
+                              ),
+                              candidate: item,
                             ),
-                            subtitle:
-                                (brewery == null || brewery.isEmpty) &&
-                                    (type == null || type.isEmpty) &&
-                                    (labelHint == null || labelHint.isEmpty) &&
-                                    hasImage &&
-                                    !item.officiallyVerified
+                            subtitle: _hasCandidateImage(item.imageUrl)
                                 ? null
-                                : Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      if (brewery != null && brewery.isNotEmpty)
-                                        Text(
-                                          brewery,
-                                          maxLines: null,
-                                          style: const TextStyle(
-                                            color: Color(0xFF4B5565),
-                                            fontSize: 12,
-                                            height: 1.25,
-                                          ),
-                                        ),
-                                      if (type != null && type.isNotEmpty)
-                                        Text(
-                                          type,
-                                          maxLines: null,
-                                          style: const TextStyle(
-                                            color: Color(0xFF697386),
-                                            fontSize: 11,
-                                            height: 1.25,
-                                          ),
-                                        ),
-                                      if (labelHint != null &&
-                                          labelHint.isNotEmpty) ...[
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          '照合元の商品名：$labelHint',
-                                          maxLines: null,
-                                          style: const TextStyle(
-                                            color: Color(0xFF76521C),
-                                            fontSize: 10.5,
-                                            height: 1.25,
-                                          ),
-                                        ),
-                                      ],
-                                      if (!hasImage)
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            top: 3,
-                                          ),
-                                          child: Text(
-                                            context.uiText('商品画像なし'),
-                                            style: const TextStyle(
-                                              color: Color(0xFFB45309),
-                                              fontSize: 10.5,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ),
-                                      if (item.officiallyVerified &&
-                                          !item.isLensDiscovery)
-                                        Text(
-                                          context.l10n.officiallyVerified,
-                                          style: const TextStyle(
-                                            color: Color(0xFF2E7D32),
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                    ],
+                                : Text(
+                                    context.uiText('商品画像なし'),
+                                    style: const TextStyle(
+                                      color: Color(0xFFB45309),
+                                      fontSize: 10.5,
+                                    ),
                                   ),
                             trailing: Icon(
                               selected
@@ -1799,7 +1721,9 @@ class _SakeScanPageState extends State<SakeScanPage>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              analysisCompleted ? '回答を確認して、記録できます' : '解析を待つ間に、ひとつだけ',
+              context.uiText(
+                analysisCompleted ? '回答を確認して、記録できます' : '解析を待つ間に、ひとつだけ',
+              ),
               style: const TextStyle(
                 color: Color(0xFF1D3567),
                 fontSize: 17,
@@ -1862,7 +1786,7 @@ class _SakeScanPageState extends State<SakeScanPage>
                                                       .isNotEmpty ==
                                                   true
                                               ? _recordPlace!.displayName.trim()
-                                              : '現在地・店舗名から選ぶ',
+                                              : context.uiText('現在地・店舗名から選ぶ'),
                                           style: TextStyle(
                                             color: _recordPlace == null
                                                 ? const Color(0xFF697386)
@@ -1897,7 +1821,7 @@ class _SakeScanPageState extends State<SakeScanPage>
                               ) {
                                 final selected = _recordTags.contains(tag);
                                 return FilterChip(
-                                  label: Text(tag),
+                                  label: Text(context.uiText(tag)),
                                   selected: selected,
                                   selectedColor: const Color(0xFFFFEDD8),
                                   checkmarkColor: const Color(0xFFFF7A1A),
@@ -2050,7 +1974,7 @@ class _SakeScanPageState extends State<SakeScanPage>
                   ),
                 const SizedBox(width: 8),
                 Text(
-                  analysisCompleted ? '解析完了' : 'AI解析中',
+                  context.uiText(analysisCompleted ? '解析完了' : 'AI解析中'),
                   style: const TextStyle(
                     color: Color(0xFF1D3567),
                     fontWeight: FontWeight.w700,
@@ -2081,11 +2005,13 @@ class _SakeScanPageState extends State<SakeScanPage>
                 disabledForegroundColor: const Color(0xFF697386),
               ),
               child: Text(
-                _openingDetail
-                    ? (_autoTweetEnabled ? '解析結果を確認してXへ投稿中…' : '保存中…')
-                    : showQuestions
-                    ? '回答を確認する'
-                    : actionLabel,
+                context.uiText(
+                  _openingDetail
+                      ? (_autoTweetEnabled ? '解析結果を確認してXへ投稿中…' : '保存中…')
+                      : showQuestions
+                      ? '回答を確認する'
+                      : actionLabel,
+                ),
                 style: const TextStyle(fontWeight: FontWeight.w800),
               ),
             ),

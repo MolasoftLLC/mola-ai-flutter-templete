@@ -3605,4 +3605,73 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mapStockDisclaimer => '登録情報は、現在の在庫を保証するものではありません。';
+
+  @override
+  String get scanReviewRecord => '回答を確認して、記録できます';
+
+  @override
+  String get scanOneQuestion => '解析を待つ間に、ひとつだけ';
+
+  @override
+  String get scanSaveAndDetails => '記録を保存して詳細へ';
+
+  @override
+  String get scanRecordSaved => '保存済み';
+
+  @override
+  String get scanUpdateRecord => '記録を更新';
+
+  @override
+  String get scanPreparingRecord => '記録を準備中…';
+
+  @override
+  String get scanPostingX => '解析結果を確認してXへ投稿中…';
+
+  @override
+  String get scanReviewAnswers => '回答を確認する';
+
+  @override
+  String get scanAiInProgress => 'AI解析中';
+
+  @override
+  String get scanOriginMaster => 'マスター';
+
+  @override
+  String get scanOriginNew => '未登録・追加候補';
+
+  @override
+  String get scanOriginCandidate => '照合候補';
+
+  @override
+  String get scanSourceProduct => '照合元の商品名：';
+
+  @override
+  String get memoLove => '大好き';
+
+  @override
+  String get memoWant => '飲みたい';
+
+  @override
+  String get memoForLater => '一旦記録';
+
+  @override
+  String get memoRecommended => '紹介された';
+
+  @override
+  String get memoDislike => '苦手';
+
+  @override
+  String get memoRefreshing => 'スッキリ';
+
+  @override
+  String get memoDry => '辛い';
+
+  @override
+  String get memoSweet => '甘い';
+
+  @override
+  String get memoCloudy => 'にごり';
+
+  @override
+  String get memoDistinctive => '癖がすごい';
 }

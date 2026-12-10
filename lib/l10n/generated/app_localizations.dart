@@ -6889,6 +6889,144 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'登録情報は、現在の在庫を保証するものではありません。'**
   String get mapStockDisclaimer;
+
+  /// No description provided for @scanReviewRecord.
+  ///
+  /// In ja, this message translates to:
+  /// **'回答を確認して、記録できます'**
+  String get scanReviewRecord;
+
+  /// No description provided for @scanOneQuestion.
+  ///
+  /// In ja, this message translates to:
+  /// **'解析を待つ間に、ひとつだけ'**
+  String get scanOneQuestion;
+
+  /// No description provided for @scanSaveAndDetails.
+  ///
+  /// In ja, this message translates to:
+  /// **'記録を保存して詳細へ'**
+  String get scanSaveAndDetails;
+
+  /// No description provided for @scanRecordSaved.
+  ///
+  /// In ja, this message translates to:
+  /// **'保存済み'**
+  String get scanRecordSaved;
+
+  /// No description provided for @scanUpdateRecord.
+  ///
+  /// In ja, this message translates to:
+  /// **'記録を更新'**
+  String get scanUpdateRecord;
+
+  /// No description provided for @scanPreparingRecord.
+  ///
+  /// In ja, this message translates to:
+  /// **'記録を準備中…'**
+  String get scanPreparingRecord;
+
+  /// No description provided for @scanPostingX.
+  ///
+  /// In ja, this message translates to:
+  /// **'解析結果を確認してXへ投稿中…'**
+  String get scanPostingX;
+
+  /// No description provided for @scanReviewAnswers.
+  ///
+  /// In ja, this message translates to:
+  /// **'回答を確認する'**
+  String get scanReviewAnswers;
+
+  /// No description provided for @scanAiInProgress.
+  ///
+  /// In ja, this message translates to:
+  /// **'AI解析中'**
+  String get scanAiInProgress;
+
+  /// No description provided for @scanOriginMaster.
+  ///
+  /// In ja, this message translates to:
+  /// **'マスター'**
+  String get scanOriginMaster;
+
+  /// No description provided for @scanOriginNew.
+  ///
+  /// In ja, this message translates to:
+  /// **'未登録・追加候補'**
+  String get scanOriginNew;
+
+  /// No description provided for @scanOriginCandidate.
+  ///
+  /// In ja, this message translates to:
+  /// **'照合候補'**
+  String get scanOriginCandidate;
+
+  /// No description provided for @scanSourceProduct.
+  ///
+  /// In ja, this message translates to:
+  /// **'照合元の商品名：'**
+  String get scanSourceProduct;
+
+  /// No description provided for @memoLove.
+  ///
+  /// In ja, this message translates to:
+  /// **'大好き'**
+  String get memoLove;
+
+  /// No description provided for @memoWant.
+  ///
+  /// In ja, this message translates to:
+  /// **'飲みたい'**
+  String get memoWant;
+
+  /// No description provided for @memoForLater.
+  ///
+  /// In ja, this message translates to:
+  /// **'一旦記録'**
+  String get memoForLater;
+
+  /// No description provided for @memoRecommended.
+  ///
+  /// In ja, this message translates to:
+  /// **'紹介された'**
+  String get memoRecommended;
+
+  /// No description provided for @memoDislike.
+  ///
+  /// In ja, this message translates to:
+  /// **'苦手'**
+  String get memoDislike;
+
+  /// No description provided for @memoRefreshing.
+  ///
+  /// In ja, this message translates to:
+  /// **'スッキリ'**
+  String get memoRefreshing;
+
+  /// No description provided for @memoDry.
+  ///
+  /// In ja, this message translates to:
+  /// **'辛い'**
+  String get memoDry;
+
+  /// No description provided for @memoSweet.
+  ///
+  /// In ja, this message translates to:
+  /// **'甘い'**
+  String get memoSweet;
+
+  /// No description provided for @memoCloudy.
+  ///
+  /// In ja, this message translates to:
+  /// **'にごり'**
+  String get memoCloudy;
+
+  /// No description provided for @memoDistinctive.
+  ///
+  /// In ja, this message translates to:
+  /// **'癖がすごい'**
+  String get memoDistinctive;
 }
 
 class _AppLocalizationsDelegate

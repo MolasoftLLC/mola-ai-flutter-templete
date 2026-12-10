@@ -3788,4 +3788,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapStockDisclaimer => 'Listings do not guarantee current stock.';
+
+  @override
+  String get scanReviewRecord => 'Review and save your record';
+
+  @override
+  String get scanOneQuestion => 'One quick question while we analyze';
+
+  @override
+  String get scanSaveAndDetails => 'Save record and view details';
+
+  @override
+  String get scanRecordSaved => 'Saved';
+
+  @override
+  String get scanUpdateRecord => 'Update record';
+
+  @override
+  String get scanPreparingRecord => 'Preparing your record…';
+
+  @override
+  String get scanPostingX => 'Checking the result and posting to X…';
+
+  @override
+  String get scanReviewAnswers => 'Review answers';
+
+  @override
+  String get scanAiInProgress => 'Analyzing…';
+
+  @override
+  String get scanOriginMaster => 'Catalog match';
+
+  @override
+  String get scanOriginNew => 'New product candidate';
+
+  @override
+  String get scanOriginCandidate => 'Possible match';
+
+  @override
+  String get scanSourceProduct => 'Source product: ';
+
+  @override
+  String get memoLove => 'Love it';
+
+  @override
+  String get memoWant => 'Want to try';
+
+  @override
+  String get memoForLater => 'Save for later';
+
+  @override
+  String get memoRecommended => 'Recommended to me';
+
+  @override
+  String get memoDislike => 'Not my taste';
+
+  @override
+  String get memoRefreshing => 'Refreshing';
+
+  @override
+  String get memoDry => 'Dry';
+
+  @override
+  String get memoSweet => 'Sweet';
+
+  @override
+  String get memoCloudy => 'Cloudy';
+
+  @override
+  String get memoDistinctive => 'Distinctive';
 }

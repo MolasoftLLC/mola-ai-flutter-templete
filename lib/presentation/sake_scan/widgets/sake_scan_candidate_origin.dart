@@ -1,3 +1,4 @@
+import '../../../common/localization/fixed_ui_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../../domain/eintities/sake_label_scan.dart';
@@ -25,7 +26,7 @@ class SakeScanCandidateOrigin extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
           child: Text(
-            label,
+            context.uiText(label),
             style: TextStyle(
               color: registered
                   ? const Color(0xFF1D3567)
