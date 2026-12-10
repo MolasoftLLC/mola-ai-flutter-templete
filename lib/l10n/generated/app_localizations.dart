@@ -6859,6 +6859,36 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'旨み'**
   String get auditUmami;
+
+  /// No description provided for @mapAddedWithinWeek.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録から1週間以内'**
+  String get mapAddedWithinWeek;
+
+  /// No description provided for @mapAddedWithinFortnight.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録から2週間以内'**
+  String get mapAddedWithinFortnight;
+
+  /// No description provided for @mapAddedWithinMonth.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録から1か月以内'**
+  String get mapAddedWithinMonth;
+
+  /// No description provided for @mapAddedOverMonthAgo.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録から1か月以上前'**
+  String get mapAddedOverMonthAgo;
+
+  /// No description provided for @mapStockDisclaimer.
+  ///
+  /// In ja, this message translates to:
+  /// **'登録情報は、現在の在庫を保証するものではありません。'**
+  String get mapStockDisclaimer;
 }
 
 class _AppLocalizationsDelegate

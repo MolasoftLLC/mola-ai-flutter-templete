@@ -1349,5 +1349,10 @@
   "auditSavedLimit": "保存酒が上限に達しています。マイページで保存を解除してから、もう一度お試しください。",
   "auditRetakeFront": "表ラベルを撮り直す",
   "auditDry": "辛口",
-  "auditUmami": "旨み"
+  "auditUmami": "旨み",
+  "mapAddedWithinWeek": "登録から1週間以内",
+  "mapAddedWithinFortnight": "登録から2週間以内",
+  "mapAddedWithinMonth": "登録から1か月以内",
+  "mapAddedOverMonthAgo": "登録から1か月以上前",
+  "mapStockDisclaimer": "登録情報は、現在の在庫を保証するものではありません。"
 }

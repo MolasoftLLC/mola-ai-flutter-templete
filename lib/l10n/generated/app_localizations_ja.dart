@@ -3590,4 +3590,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get auditUmami => '旨み';
+
+  @override
+  String get mapAddedWithinWeek => '登録から1週間以内';
+
+  @override
+  String get mapAddedWithinFortnight => '登録から2週間以内';
+
+  @override
+  String get mapAddedWithinMonth => '登録から1か月以内';
+
+  @override
+  String get mapAddedOverMonthAgo => '登録から1か月以上前';
+
+  @override
+  String get mapStockDisclaimer => '登録情報は、現在の在庫を保証するものではありません。';
 }

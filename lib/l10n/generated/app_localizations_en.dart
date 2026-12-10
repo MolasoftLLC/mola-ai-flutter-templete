@@ -3773,4 +3773,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get auditUmami => 'Umami';
+
+  @override
+  String get mapAddedWithinWeek => 'Added within 1 week';
+
+  @override
+  String get mapAddedWithinFortnight => 'Added within 2 weeks';
+
+  @override
+  String get mapAddedWithinMonth => 'Added within 1 month';
+
+  @override
+  String get mapAddedOverMonthAgo => 'Added over 1 month ago';
+
+  @override
+  String get mapStockDisclaimer => 'Listings do not guarantee current stock.';
 }

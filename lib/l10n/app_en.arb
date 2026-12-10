@@ -1349,5 +1349,10 @@
   "auditSavedLimit": "Your saved sake limit has been reached. Remove a saved sake from My Page and try again.",
   "auditRetakeFront": "Retake the front label",
   "auditDry": "Dry",
-  "auditUmami": "Umami"
+  "auditUmami": "Umami",
+  "mapAddedWithinWeek": "Added within 1 week",
+  "mapAddedWithinFortnight": "Added within 2 weeks",
+  "mapAddedWithinMonth": "Added within 1 month",
+  "mapAddedOverMonthAgo": "Added over 1 month ago",
+  "mapStockDisclaimer": "Listings do not guarantee current stock."
 }

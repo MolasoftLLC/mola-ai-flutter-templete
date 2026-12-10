@@ -1,7 +1,7 @@
 import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'map_registration_age.dart';
 
 import '../../common/utils/file_utils.dart';
 import '../../domain/eintities/menu_analysis_history.dart';
@@ -58,6 +58,7 @@ class VenueMenuCarousel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (menus.isEmpty) return const SizedBox.shrink();
+    final now = DateTime.now();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -112,7 +113,12 @@ class VenueMenuCarousel extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.all(6),
                           child: Text(
-                            DateFormat('yyyy/M/d').format(menu.date),
+                            MapRegistrationAge.from(
+                              menu.date,
+                              now,
+                            ).label(context),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                               fontSize: 11,
                               color: Color(0xFF647184),

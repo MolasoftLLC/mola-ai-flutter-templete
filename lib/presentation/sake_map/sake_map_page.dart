@@ -1,3 +1,4 @@
+import 'map_registration_age.dart';
 import '../../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:async';
@@ -970,6 +971,8 @@ class _SakeMapPageState extends State<SakeMapPage> with WidgetsBindingObserver {
                             venue: venue,
                             onOpenMaps: () => _openVenueInMaps(venue),
                           ),
+                          const SizedBox(height: 10),
+                          const MapStockDisclaimer(),
                         ],
                       ),
                     ),
