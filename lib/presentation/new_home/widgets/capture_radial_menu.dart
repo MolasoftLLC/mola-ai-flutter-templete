@@ -2,9 +2,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'capture_sketch_icon.dart';
 
-enum CaptureAction { gallery, label, menu }
+enum CaptureAction { gallery, label, menu, bulk }
 
-/// Opens three actions above the actual capture button, including its safe area.
+/// Opens four actions above the actual capture button, including its safe area.
 Future<CaptureAction?> showCaptureRadialMenu(
   BuildContext context, {
   required GlobalKey anchorKey,
@@ -76,12 +76,18 @@ class CaptureRadialMenu extends StatelessWidget {
           CaptureAction.label,
           Icons.camera_alt_outlined,
           english ? 'Scan a label' : 'ラベルを撮る',
-          const Offset(0, -180),
+          Offset(-spread * .48, -206),
         ),
         (
           CaptureAction.menu,
           Icons.document_scanner_outlined,
           english ? 'Scan a menu' : 'メニューを撮る',
+          Offset(spread * .48, -206),
+        ),
+        (
+          CaptureAction.bulk,
+          Icons.photo_library_outlined,
+          english ? 'Batch scan' : '一括解析',
           Offset(spread, -94),
         ),
       ];
@@ -129,6 +135,40 @@ class CaptureRadialMenu extends StatelessWidget {
                                   dimension: 64,
                                   child: action == CaptureAction.gallery
                                       ? Icon(icon, size: 30, color: navy)
+                                      : action == CaptureAction.bulk
+                                      ? const Stack(
+                                          children: [
+                                            CaptureSketchIcon(isMenu: false),
+                                            Positioned(
+                                              right: 3,
+                                              bottom: 3,
+                                              child: DecoratedBox(
+                                                decoration: BoxDecoration(
+                                                  color: orange,
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                        Radius.circular(8),
+                                                      ),
+                                                ),
+                                                child: Padding(
+                                                  padding: EdgeInsets.symmetric(
+                                                    horizontal: 5,
+                                                    vertical: 2,
+                                                  ),
+                                                  child: Text(
+                                                    '10',
+                                                    style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontSize: 10,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        )
                                       : CaptureSketchIcon(
                                           isMenu: action == CaptureAction.menu,
                                         ),

@@ -3427,7 +3427,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fixedUseScanALabelForBottlesOrScanA =>
-      'Use Scan a label for bottles or Scan a menu for a restaurant menu. Choose photo lets you use saved pictures. This is a tutorial preview.';
+      'Use “Scan a label” for a bottle or “Scan a menu” for a menu. “Batch scan” analyzes and posts up to 10 label photos from one place. This is a tutorial preview.';
 
   @override
   String get fixedUseTheHomeSearchBarToFindSakeBy =>

@@ -44,6 +44,7 @@ void main() {
     WidgetTester tester, {
     bool reduced = false,
     bool actual = false,
+    bool autoAdvance = false,
     Size size = const Size(390, 844),
     double textScale = 1,
   }) async {
@@ -82,13 +83,15 @@ void main() {
                           barrierColor: const Color(
                             0xFF071C35,
                           ).withValues(alpha: .88),
-                          pageBuilder: (_, __, ___) =>
-                              const SakeStampAcquisitionDemo(
-                                demo: false,
-                                brandName: '栄光冨士',
-                                prefectureName: '山形県',
-                                brandId: 309,
-                              ),
+                          pageBuilder: (_, __, ___) => SakeStampAcquisitionDemo(
+                            autoCloseAfter: autoAdvance
+                                ? const Duration(milliseconds: 1400)
+                                : null,
+                            demo: false,
+                            brandName: '栄光冨士',
+                            prefectureName: '山形県',
+                            brandId: 309,
+                          ),
                         ),
                         child: const Text('award'),
                       ),
@@ -105,6 +108,31 @@ void main() {
     await tester.pump();
   }
 
+  testWidgets('batch award advances only after the full animation and hold', (
+    tester,
+  ) async {
+    await open(tester, actual: true, autoAdvance: true);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byType(SakeStampAcquisitionDemo), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(SakeStampAcquisitionDemo), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1401));
+    await tester.pumpAndSettle();
+    expect(find.byType(SakeStampAcquisitionDemo), findsNothing);
+    expect(haptics.length, 1);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('batch award also advances with reduced motion and no haptic', (
+    tester,
+  ) async {
+    await open(tester, actual: true, autoAdvance: true, reduced: true);
+    expect(find.byType(SakeStampAcquisitionDemo), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1500));
+    await tester.pumpAndSettle();
+    expect(find.byType(SakeStampAcquisitionDemo), findsNothing);
+    expect(haptics, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets(
     'home demo plays once, replays with one haptic per press and closes without a data provider',
     (tester) async {

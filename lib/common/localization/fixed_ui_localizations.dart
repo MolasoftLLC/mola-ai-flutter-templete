@@ -375,7 +375,7 @@ extension FixedUiLocalization on BuildContext {
       "好みに合う一本を見つける" => l10n.fixedFindSakeToSuitYourTaste,
       "タイムライン" => l10n.newHomeTimeline,
       "日本酒を旅する" => l10n.fixedAJourneyThroughSake,
-      "「ラベルを撮る」はボトル、「メニューを撮る」はお店のメニューへ。保存済みの写真は「写真から選ぶ」を使います。今は案内用の表示です。" =>
+      "「ラベルを撮る」はボトル、「メニューを撮る」はメニューへ。「一括解析」は同じ場所のラベル写真を最大10枚まとめて解析・投稿できます。今は案内用の表示です。" =>
         l10n.fixedUseScanALabelForBottlesOrScanA,
       "ホームの検索欄から、お酒の名前や条件で探せます。気になる一本の詳細を見てみましょう。" =>
         l10n.fixedUseTheHomeSearchBarToFindSakeBy,

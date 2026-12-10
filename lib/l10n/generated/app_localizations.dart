@@ -6251,7 +6251,7 @@ abstract class AppLocalizations {
   /// No description provided for @fixedUseScanALabelForBottlesOrScanA.
   ///
   /// In ja, this message translates to:
-  /// **'「ラベルを撮る」はボトル、「メニューを撮る」はお店のメニューへ。保存済みの写真は「写真から選ぶ」を使います。今は案内用の表示です。'**
+  /// **'「ラベルを撮る」はボトル、「メニューを撮る」はメニューへ。「一括解析」は同じ場所のラベル写真を最大10枚まとめて解析・投稿できます。今は案内用の表示です。'**
   String get fixedUseScanALabelForBottlesOrScanA;
 
   /// No description provided for @fixedUseTheHomeSearchBarToFindSakeBy.

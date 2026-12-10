@@ -1,3 +1,4 @@
+import 'sake_scan/sake_scan_entry.dart';
 import '../common/localization/fixed_ui_localizations.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:io';
@@ -192,7 +193,9 @@ Future<void> _openCapture(
     anchorKey: notifier.homeFeatureGuide.bottomScanKey,
   );
   if (action == null || !context.mounted) return;
-  if (action == CaptureAction.menu) {
+  if (action == CaptureAction.bulk) {
+    await openBulkLabelScanner(context);
+  } else if (action == CaptureAction.menu) {
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => AnalyticsScreen(

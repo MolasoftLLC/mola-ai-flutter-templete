@@ -64,7 +64,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(result, action);
       }
-      expect(completions, 3);
+      expect(completions, 4);
       await tester.tap(find.byKey(anchor));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('capture-menu-close')));
@@ -75,7 +75,7 @@ void main() {
       await tester.tapAt(const Offset(20, 100));
       await tester.pumpAndSettle();
       expect(result, isNull);
-      expect(completions, 5);
+      expect(completions, 6);
       expect(find.byType(CaptureRadialMenu), findsNothing);
     });
   }

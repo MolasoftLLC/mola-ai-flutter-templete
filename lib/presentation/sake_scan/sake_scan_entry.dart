@@ -13,8 +13,12 @@ import '../../domain/repository/sake_community_repository.dart';
 import '../auth/email_link_auth_page.dart';
 import '../common/dialogs/ai_data_consent_dialog.dart';
 import 'sake_scan_page.dart';
+import 'bulk_label_page.dart';
 
 final _scannerEntryGate = AsyncActionGate();
+
+Future<Object?> openBulkLabelScanner(BuildContext context) => _scannerEntryGate
+    .run('open', () => _openSakeLabelScanner(context, bulk: true));
 
 Future<Object?> openSakeLabelScanner(
   BuildContext context, {
@@ -26,6 +30,7 @@ Future<Object?> openSakeLabelScanner(
 
 Future<Object?> _openSakeLabelScanner(
   BuildContext context, {
+  bool bulk = false,
   bool startWithGallery = false,
 }) async {
   AppAnalytics.instance.event('app', 'scan');
@@ -156,8 +161,9 @@ Future<Object?> _openSakeLabelScanner(
   }
   return Navigator.of(context).push<Object>(
     PageRouteBuilder<Object>(
-      pageBuilder: (_, __, ___) =>
-          SakeScanPage.wrapped(startWithGallery: startWithGallery),
+      pageBuilder: (_, __, ___) => bulk
+          ? const BulkLabelPage()
+          : SakeScanPage.wrapped(startWithGallery: startWithGallery),
       transitionsBuilder: (_, animation, __, child) => SlideTransition(
         position: Tween<Offset>(begin: const Offset(0, 1), end: Offset.zero)
             .animate(

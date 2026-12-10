@@ -1,5 +1,6 @@
 import '../../../common/localization/fixed_ui_localizations.dart';
 import 'dart:math' as math;
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'sake_stamp_book.dart';
@@ -49,10 +50,12 @@ class SakeStampAcquisitionDemo extends StatefulWidget {
     this.prefectureName = '山形県',
     this.brandId = 1,
     this.demo = true,
+    this.autoCloseAfter,
   });
   final String brandName, prefectureName;
   final int brandId;
   final bool demo;
+  final Duration? autoCloseAfter;
 
   @override
   State<SakeStampAcquisitionDemo> createState() =>
@@ -65,11 +68,21 @@ class _SakeStampAcquisitionDemoState extends State<SakeStampAcquisitionDemo>
     vsync: this,
     duration: const Duration(milliseconds: 2400),
   )..addListener(_onTick);
+  Timer? _autoCloseTimer;
   bool _started = false;
   bool _pressed = false;
   bool _reduceMotion = false;
 
   void _onTick() {
+    if (_controller.isCompleted &&
+        widget.autoCloseAfter != null &&
+        _autoCloseTimer == null) {
+      _autoCloseTimer = Timer(widget.autoCloseAfter!, () {
+        if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+          Navigator.of(context).pop();
+        }
+      });
+    }
     if (!_pressed && !_reduceMotion && _controller.value >= .44) {
       _pressed = true;
       HapticFeedback.lightImpact();
@@ -89,13 +102,18 @@ class _SakeStampAcquisitionDemoState extends State<SakeStampAcquisitionDemo>
   }
 
   void _replay() {
+    _autoCloseTimer?.cancel();
+    _autoCloseTimer = null;
     _pressed = false;
-    if (_reduceMotion) return;
+    if (_reduceMotion) {
+      return;
+    }
     _controller.forward(from: 0);
   }
 
   @override
   void dispose() {
+    _autoCloseTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
@@ -110,7 +128,9 @@ class _SakeStampAcquisitionDemoState extends State<SakeStampAcquisitionDemo>
     final english = _english(context);
     return PopScope<void>(
       onPopInvokedWithResult: (didPop, result) {
-        if (didPop) _controller.stop();
+        if (didPop) {
+          _controller.stop();
+        }
       },
       child: Material(
         type: MaterialType.transparency,

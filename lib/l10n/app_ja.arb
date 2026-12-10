@@ -1248,7 +1248,7 @@
   "fixedTheCommunityMap": "みんなのマップ",
   "fixedFindSakeToSuitYourTaste": "好みに合う一本を見つける",
   "fixedAJourneyThroughSake": "日本酒を旅する",
-  "fixedUseScanALabelForBottlesOrScanA": "「ラベルを撮る」はボトル、「メニューを撮る」はお店のメニューへ。保存済みの写真は「写真から選ぶ」を使います。今は案内用の表示です。",
+  "fixedUseScanALabelForBottlesOrScanA": "「ラベルを撮る」はボトル、「メニューを撮る」はメニューへ。「一括解析」は同じ場所のラベル写真を最大10枚まとめて解析・投稿できます。今は案内用の表示です。",
   "fixedUseTheHomeSearchBarToFindSakeBy": "ホームの検索欄から、お酒の名前や条件で探せます。気になる一本の詳細を見てみましょう。",
   "fixedCollectStampsFromSakeYouScanOrRecordBrowse": "自分で解析したお酒の詳細や、飲んだ記録から酒印を集められます。全国・県別で見返せます。",
   "fixedFindPlacesWithRecordedSakeOnTheMapSwitch": "お酒が登録されたお店を地図で探せます。「すべての店舗」と「自分の登録」を切り替え、お酒の名前でも絞り込めます。",

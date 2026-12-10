@@ -90,13 +90,22 @@ class SakeStampAwardSession {
     );
   }
 
-  Future<void> record(BuildContext context, Sake sake) async {
+  Future<void> record(
+    BuildContext context,
+    Sake sake, {
+    bool autoAdvance = false,
+  }) async {
     if (!_current(context) ||
         !hasPersonalSakeRecord(sake) ||
         (sake.sakeId ?? 0) <= 0) {
       return;
     }
-    await _catalogAward(context, sake.sakeId!, source: 'personal_record');
+    await _catalogAward(
+      context,
+      sake.sakeId!,
+      source: 'personal_record',
+      autoAdvance: autoAdvance,
+    );
   }
 
   /// Only call after the user's own label scan has confirmed a product.
@@ -110,6 +119,7 @@ class SakeStampAwardSession {
     BuildContext context,
     int sakeId, {
     required String source,
+    bool autoAdvance = false,
   }) async {
     try {
       final origins = await repository.fetchSakeOrigins([sakeId]);
@@ -135,6 +145,7 @@ class SakeStampAwardSession {
             sakeId: origin.canonicalSakeId,
             name: brand.name,
             source: source,
+            autoAdvance: autoAdvance,
           );
           return;
         }
@@ -153,6 +164,7 @@ class SakeStampAwardSession {
     required int sakeId,
     required String name,
     required String source,
+    bool autoAdvance = false,
   }) async {
     if (!_current(context) || name.trim().isEmpty) return;
     final stamp = CollectedSakeStamp(
@@ -190,8 +202,7 @@ class SakeStampAwardSession {
       }
       store.presenting = true;
       try {
-        await showGeneralDialog<void>(
-          context: context,
+        final route = RawDialogRoute<void>(
           barrierDismissible: true,
           barrierLabel: MaterialLocalizations.of(
             context,
@@ -209,9 +220,16 @@ class SakeStampAwardSession {
               prefectureName: region.label(dialogContext),
               brandId: brandId,
               demo: false,
+              autoCloseAfter: autoAdvance
+                  ? const Duration(milliseconds: 1400)
+                  : null,
             ),
           ),
         );
+        await Navigator.of(context, rootNavigator: true).push(route);
+        // A pop future resolves before the fade-out ends. Wait until removal
+        // before allowing the next award so batch animations cannot overlap.
+        await route.completed;
       } finally {
         store.presenting = false;
       }

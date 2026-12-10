@@ -50,6 +50,39 @@ class _Catalog extends PlaceMapRepository {
   );
 }
 
+class _SequenceCatalog extends _Catalog {
+  @override
+  Future<List<SakeProductOrigin>> fetchSakeOrigins(List<int> ids) async => [
+    for (final id in ids)
+      SakeProductOrigin(
+        sakeId: id,
+        canonicalSakeId: id,
+        brandId: id == 124 ? 12 : 11,
+        prefectureCode: 6,
+      ),
+  ];
+  @override
+  Future<SakeCatalogPage<SakeBrandSummary>> fetchPrefectureBrands(
+    int code, {
+    int? afterId,
+  }) async => const SakeCatalogPage(
+    items: [
+      SakeBrandSummary(
+        brandId: 11,
+        name: '出羽桜',
+        brewery: '出羽桜酒造',
+        productCount: 1,
+      ),
+      SakeBrandSummary(
+        brandId: 12,
+        name: '別の銘柄',
+        brewery: '別の酒造',
+        productCount: 1,
+      ),
+    ],
+  );
+}
+
 SakeOverview overview({String? status}) => SakeOverview(
   sake: const Sake(sakeId: 123, brandId: 11, description: '商品固有の説明'),
   analysisCompleted: true,
@@ -306,6 +339,41 @@ void main() {
     });
   }
 
+  testWidgets('一括取得は閉じる操作なしで連続再生し、退場アニメーションも重ならない', (tester) async {
+    final store = SakeStampStore();
+    addTearDown(store.dispose);
+    await open(tester, store, repo: _SequenceCatalog());
+    final session = await SakeStampAwardSession.prepare(screen);
+    final play = () async {
+      await session!.record(
+        screen,
+        const Sake(sakeId: 123, place: '共通の店'),
+        autoAdvance: true,
+      );
+      await session.record(
+        screen,
+        const Sake(sakeId: 124, place: '共通の店'),
+        autoAdvance: true,
+      );
+    }();
+    for (var i = 0; i < 60; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(
+        find
+            .byType(SakeStampAcquisitionDemo, skipOffstage: false)
+            .evaluate()
+            .length,
+        lessThanOrEqualTo(1),
+      );
+    }
+    await play;
+    expect(store.contains(11), isTrue);
+    expect(store.contains(12), isTrue);
+    expect(store.presenting, isFalse);
+    expect(find.byType(SakeStampAcquisitionDemo), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('演出中にアカウントが変わったら閉じ、別アカウントへ取得履歴を混ぜない', (tester) async {
     final first = SakeStampStore(accountId: 'A'),
         second = SakeStampStore(accountId: 'B');
@@ -406,7 +474,9 @@ class _RecordNotifier extends SavedSakeNotifier {
   bool fail = false;
   @override
   Future<void> updateSavedSake(Sake sake) async {
-    if (fail) throw StateError('save failed');
+    if (fail) {
+      throw StateError('save failed');
+    }
     await super.updateSavedSake(sake);
   }
 }
