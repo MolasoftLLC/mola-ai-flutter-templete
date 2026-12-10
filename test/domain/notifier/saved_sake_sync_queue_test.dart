@@ -17,6 +17,43 @@ void main() {
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  test('会員は299件から300件目を保存でき、301件目を拒否する', () async {
+    final repository = _FakeSavedSakeSyncRepository();
+    final notifier = _CapacityNotifier();
+    final auth = _SignedInAuthRepository();
+    notifier.read = <T>() => T == AuthRepository ? auth as T : repository as T;
+    addTearDown(notifier.dispose);
+    await Future<void>.delayed(Duration.zero);
+    notifier.seed(
+      List.generate(299, (i) => Sake(savedId: 'limit-$i', name: '酒$i')),
+    );
+    expect(notifier.hasReachedMemberLimit, isFalse);
+    await notifier.addSavedSake(
+      const Sake(savedId: 'limit-299', name: '300件目'),
+    );
+    expect(notifier.savedSakes.length, 300);
+    expect(notifier.hasReachedMemberLimit, isTrue);
+    await expectLater(
+      notifier.addSavedSake(const Sake(savedId: 'limit-300', name: '301件目')),
+      throwsA(isA<SavedSakeMemberLimitReachedException>()),
+    );
+    expect(notifier.savedSakes.length, 300);
+  });
+
+  test('撮影前のサーバー保存数確認も299件まで許可し300件で止める', () async {
+    final repository = _FakeSavedSakeSyncRepository();
+    final notifier = _notifier(repository);
+    addTearDown(notifier.dispose);
+    await Future<void>.delayed(Duration.zero);
+    repository.bookmarkedIds = {for (var i = 0; i < 299; i++) 'remote-$i'};
+    await notifier.ensureNewScanCapacity('user-69');
+    repository.bookmarkedIds.add('remote-299');
+    await expectLater(
+      notifier.ensureNewScanCapacity('user-69'),
+      throwsA(isA<SavedSakeMemberLimitReachedException>()),
+    );
+  });
+
   test('解析完了失敗後の再同期では送信済み裏ラベルを再アップロードしない', () async {
     final directory = await Directory.systemTemp.createTemp('saved-sake-69');
     addTearDown(() => directory.delete(recursive: true));
@@ -103,6 +140,12 @@ class _FakeSavedSakeSyncRepository extends SavedSakeSyncRepository {
 
   final Completer<void>? startGate;
   final List<bool> _completeResults;
+  Set<String> bookmarkedIds = {};
+  @override
+  Future<Set<String>> fetchBookmarkedSavedIds(String userId) async => {
+    ...bookmarkedIds,
+  };
+
   int startCalls = 0;
   int completeCalls = 0;
   int uploadCalls = 0;
@@ -162,4 +205,8 @@ class _FakeUser implements User {
 class _UnusedApiClient implements ApiClient {
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _CapacityNotifier extends SavedSakeNotifier {
+  void seed(List<Sake> sakes) => state = state.copyWith(savedSakeList: sakes);
 }
