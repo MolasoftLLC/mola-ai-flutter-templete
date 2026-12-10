@@ -1,3 +1,4 @@
+import '../../common/utils/preference_summary.dart';
 import '../../common/localization/app_locale_resolver.dart';
 import 'package:chopper/chopper.dart' as chopper;
 import 'package:flutter/foundation.dart';
@@ -71,7 +72,7 @@ class PickTasteAnalysis {
         token.isEmpty) {
       throw const PicksException('解析結果を読み込めませんでした。もう一度お試しください。');
     }
-    return PickTasteAnalysis(token, profile, text.trim());
+    return PickTasteAnalysis(token, profile, limitGeneratedPreference(text));
   }
 }
 

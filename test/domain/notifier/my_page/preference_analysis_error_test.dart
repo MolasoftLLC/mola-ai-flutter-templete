@@ -32,6 +32,20 @@ class _Notifier extends MyPageNotifier {
       _Analysis(error);
 }
 
+class _LongAnalysis implements SakeMenuRecognitionRepository {
+  @override
+  Future<String?> analyzeSakePreference(List<FavoriteSake> sakes) async =>
+      'You enjoy fruity sake with crisp acidity and a rich, clean finish. ' * 5;
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _LongNotifier extends MyPageNotifier {
+  @override
+  SakeMenuRecognitionRepository get sakeMenuRecognitionRepository =>
+      _LongAnalysis();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loggerConfigure);
@@ -52,6 +66,30 @@ void main() {
     expect(restored.state.tasteProfile!.sweetness, .8);
     restored.dispose();
   });
+  test(
+    'overlong English diagnosis fits the editor and saves without changing manually typed notes',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final notifier = _LongNotifier()..read = (<T>() => _Guest() as T);
+      await Future<void>.delayed(Duration.zero);
+      final manual = '自分で書いたメモ' * 30;
+      notifier.setPreferences(manual);
+      expect(notifier.currentPreferences, manual);
+      await notifier.analyzeSakePreference([
+        FavoriteSake(name: 'test', type: '純米'),
+      ]);
+      expect(
+        notifier.state.sakePreferenceAnalysis!.length,
+        lessThanOrEqualTo(200),
+      );
+      expect(await notifier.saveSakePreferenceAsPreferences(), isTrue);
+      expect(
+        notifier.preferencesController.text.length,
+        lessThanOrEqualTo(200),
+      );
+      notifier.dispose();
+    },
+  );
   for (final error in [
     const MonthlyTasteAnalysisLimitException(),
     StateError('offline'),

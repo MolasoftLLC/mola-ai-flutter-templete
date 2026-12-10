@@ -1,3 +1,4 @@
+import '../../../common/utils/preference_summary.dart';
 import 'package:mola_gemini_flutter_template/common/analytics/app_analytics.dart';
 import 'dart:async';
 import 'dart:io';
@@ -298,7 +299,7 @@ class MyPageNotifier extends StateNotifier<MyPageState>
           isLoading: false,
           tasteProfile: profile,
           sakePreferenceAnalysis: preferenceText?.trim().isNotEmpty == true
-              ? preferenceText!.trim()
+              ? limitGeneratedPreference(preferenceText!)
               : null,
         );
         return;
@@ -315,7 +316,7 @@ class MyPageNotifier extends StateNotifier<MyPageState>
       state = state.copyWith(
         isLoading: false,
         sakePreferenceAnalysis: preference?.trim().isNotEmpty == true
-            ? preference!.trim()
+            ? limitGeneratedPreference(preference!)
             : null,
       );
     } on MonthlyTasteAnalysisLimitException {
@@ -342,7 +343,7 @@ class MyPageNotifier extends StateNotifier<MyPageState>
         state.sakePreferenceAnalysisError != null)
       return false;
     if (state.sakePreferenceAnalysis?.trim().isNotEmpty == true) {
-      setPreferences(state.sakePreferenceAnalysis!);
+      setPreferences(limitGeneratedPreference(state.sakePreferenceAnalysis!));
       return savePreferences();
     }
     return false;
