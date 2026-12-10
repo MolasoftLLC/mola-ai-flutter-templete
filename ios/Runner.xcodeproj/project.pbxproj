@@ -498,7 +498,7 @@
 				DEVELOPMENT_TEAM = 74RPA72P27;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = SAKEPEDIA;
+				INFOPLIST_KEY_CFBundleDisplayName = "SAKE MIKKE";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -697,7 +697,7 @@
 				DEVELOPMENT_TEAM = 74RPA72P27;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = SAKEPEDIA;
+				INFOPLIST_KEY_CFBundleDisplayName = "SAKE MIKKE";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -733,7 +733,7 @@
 				DEVELOPMENT_TEAM = 74RPA72P27;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = SAKEPEDIA;
+				INFOPLIST_KEY_CFBundleDisplayName = "SAKE MIKKE";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (

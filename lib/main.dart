@@ -18,6 +18,7 @@ import 'config/di_container.dart';
 import 'firebase_options.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'presentation/startup/first_launch_gate.dart';
+import 'presentation/startup/rename_notice.dart';
 
 class MyHttpOverrides extends HttpOverrides {
   @override
@@ -32,6 +33,7 @@ class MyHttpOverrides extends HttpOverrides {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await prepareRenameNotice();
   // 画面の向きを縦に固定
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 

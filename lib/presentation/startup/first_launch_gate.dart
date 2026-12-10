@@ -7,6 +7,7 @@ import '../../common/localization/localization_extensions.dart';
 import '../../domain/notifier/auth/auth_notifier.dart';
 import '../app_page.dart';
 import '../auth/email_link_auth_page.dart';
+import 'rename_notice.dart';
 
 class FirstLaunchGate extends StatefulWidget {
   const FirstLaunchGate({super.key});
@@ -32,6 +33,8 @@ class _FirstLaunchGateState extends State<FirstLaunchGate> {
     if (!mounted) {
       return;
     }
+    await showRenameNoticeIfNeeded(context, prefs);
+    if (!mounted) return;
     setState(() {
       _isChecking = false;
       _showOnboarding = !completed;

@@ -9,7 +9,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get appTitle => 'SAKEPEDIA';
+  String get appTitle => 'SAKE MIKKE';
 
   @override
   String get navigationSearch => '検索';
@@ -146,11 +146,11 @@ class AppLocalizationsJa extends AppLocalizations {
       '「お気に入り」の日本酒を元にAIがあなたの好みを解析します。解析した傾向は自分で変更することもできます。';
 
   @override
-  String get termsTitle => 'SAKEPEDIA利用規約';
+  String get termsTitle => 'SAKE MIKKE利用規約';
 
   @override
   String get termsAiUsage =>
-      'SAKEPEDIAはGoogle LLCおよびOpenAI社が提供するAIを利用した日本酒特化型のアプリです。以下の内容に抵触する場合サービスがご利用いただけなくなる場合があります。\n\n・不必要な回数のリクエストを送る\n・生成されたデータの商用利用\n・その他Google LLCやOpenAI社が定める規約の違反';
+      'SAKE MIKKEはGoogle LLCおよびOpenAI社が提供するAIを利用した日本酒特化型のアプリです。以下の内容に抵触する場合サービスがご利用いただけなくなる場合があります。\n\n・不必要な回数のリクエストを送る\n・生成されたデータの商用利用\n・その他Google LLCやOpenAI社が定める規約の違反';
 
   @override
   String get termsAiDisclaimer =>
@@ -169,7 +169,7 @@ class AppLocalizationsJa extends AppLocalizations {
       '運営上の都合により予告なくサービスを停止・終了する場合があり、その際はサーバーに保存された解析画像や各種データが消去されることがあります。重要なデータは必ずご自身でも保管してください。';
 
   @override
-  String get termsClosing => '以上をご承諾の上、SAKEPEDIAを楽しく使っていただけたらと思います。';
+  String get termsClosing => '以上をご承諾の上、SAKE MIKKEを楽しく使っていただけたらと思います。';
 
   @override
   String get sakeTrivia => 'SAKE豆知識';
@@ -656,7 +656,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get openPlayStore => 'Google Playを開く';
 
   @override
-  String get welcomeTitle => 'Sakepediaにようこそ！';
+  String get welcomeTitle => 'SAKE MIKKEにようこそ！';
 
   @override
   String get welcomeDescription =>

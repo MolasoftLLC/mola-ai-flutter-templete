@@ -168,7 +168,7 @@ class FeatureGuideOverlay extends StatefulWidget {
     required this.messages,
     this.circleSteps = const {},
     this.outlineSteps = const {},
-    this.welcomeTitle = '新SAKEPEDIAへようこそ！',
+    this.welcomeTitle = 'SAKE MIKKEへようこそ！',
     this.welcomeMessage = '新機能の説明を簡単にさせていただきます！',
     this.bottomMessageSteps = const {},
   });

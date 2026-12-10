@@ -20,7 +20,7 @@ Future<void> showAppReviewDialog(BuildContext context) async {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
       icon: const Icon(Icons.star_rounded, color: Color(0xFFFFD54F), size: 40),
       title: Text(
-        english ? 'How is SAKEPEDIA?' : 'SAKEPEDIAはいかがですか？',
+        english ? 'How is SAKE MIKKE?' : 'SAKE MIKKEはいかがですか？',
         style: const TextStyle(
           color: _navy,
           fontSize: 20,
