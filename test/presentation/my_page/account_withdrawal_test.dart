@@ -125,6 +125,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(strings.accountDeleted), findsOneWidget);
     expect(find.textContaining('アンインストールすると'), findsOneWidget);
+    expect(find.textContaining('ログインせずに集めた酒印'), findsOneWidget);
     expect(find.textContaining('「写真」や「ギャラリー」'), findsOneWidget);
     expect(find.byType(AccountSettingsPage), findsOneWidget);
 

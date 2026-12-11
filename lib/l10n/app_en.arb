@@ -299,7 +299,7 @@
   "loginCompleted": "Signed in.",
   "logoutCompleted": "Signed out.",
   "accountDeleted": "Account deleted.",
-  "accountDeletedLocalDataNotice": "Search history and some images are temporarily stored in this app’s storage on your device. Uninstalling the app removes this data completely.\n\nImages saved to your device’s Photos app or Gallery remain on your device.",
+  "accountDeletedLocalDataNotice": "Search history, some images, and stamps collected while signed out may remain on your device after account deletion. Uninstalling the app removes this data from the app’s storage.\n\nImages saved to your device’s Photos app or Gallery remain on your device.",
   "nicknameUpdated": "Nickname updated.",
   "accountSettings": "Account settings",
   "notSet": "Not set",
