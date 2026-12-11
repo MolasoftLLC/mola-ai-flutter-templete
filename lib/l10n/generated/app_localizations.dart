@@ -1514,6 +1514,12 @@ abstract class AppLocalizations {
   /// **'アカウントを削除しました。'**
   String get accountDeleted;
 
+  /// No description provided for @accountDeletedLocalDataNotice.
+  ///
+  /// In ja, this message translates to:
+  /// **'調べた履歴や一部の画像は、お使いの端末のこのアプリの保存領域に一時的に保存されています。アプリをアンインストールすると、これらのデータは完全に削除されます。\n\n端末の「写真」や「ギャラリー」に保存した画像は残ります。'**
+  String get accountDeletedLocalDataNotice;
+
   /// No description provided for @nicknameUpdated.
   ///
   /// In ja, this message translates to:

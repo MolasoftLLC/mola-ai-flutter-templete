@@ -25,32 +25,43 @@ class _Page extends Fake implements MyPageNotifier {
   MyPageState get state => const MyPageState();
 }
 
+Future<void> _pumpSettings(
+  WidgetTester tester,
+  _Auth auth, {
+  Locale locale = const Locale('en'),
+  bool pushSettings = false,
+}) async {
+  tester.view.physicalSize = const Size(1000, 1600);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  await tester.pumpWidget(
+    MultiProvider(
+      providers: [
+        Provider<AuthNotifier>.value(value: auth),
+        Provider<AuthState>.value(value: const AuthState()),
+        Provider<MyPageNotifier>.value(value: _Page()),
+        Provider<MyPageState>.value(value: const MyPageState()),
+      ],
+      child: MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: pushSettings
+            ? const Scaffold(body: Text('My page'))
+            : const AccountSettingsPage(),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets(
     'unexpected deletion exception restores the button and shows localized retry error',
     (tester) async {
-      tester.view.physicalSize = const Size(1000, 1600);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
       final auth = _Auth();
-      await tester.pumpWidget(
-        MultiProvider(
-          providers: [
-            Provider<AuthNotifier>.value(value: auth),
-            Provider<AuthState>.value(value: const AuthState()),
-            Provider<MyPageNotifier>.value(value: _Page()),
-            Provider<MyPageState>.value(value: const MyPageState()),
-          ],
-          child: const MaterialApp(
-            locale: Locale('en'),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: AccountSettingsPage(),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
+      await _pumpSettings(tester, auth);
       // Use the localized action rather than relying on placement in the page.
       final strings = AppLocalizations.of(
         tester.element(find.byType(AccountSettingsPage)),
@@ -79,4 +90,47 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('shows the local-data notice only after successful deletion', (
+    tester,
+  ) async {
+    final auth = _Auth();
+    await _pumpSettings(
+      tester,
+      auth,
+      locale: const Locale('ja'),
+      pushSettings: true,
+    );
+    final navigator = Navigator.of(tester.element(find.text('My page')));
+    final routeResult = navigator.push<AccountSettingsResult>(
+      MaterialPageRoute(builder: (_) => const AccountSettingsPage()),
+    );
+    await tester.pumpAndSettle();
+    final strings = AppLocalizations.of(
+      tester.element(find.byType(AccountSettingsPage)),
+    );
+    final button = find.widgetWithText(
+      OutlinedButton,
+      strings.deleteAccountAction,
+    );
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'password');
+    await tester.tap(find.widgetWithText(TextButton, strings.deleteAction));
+    await tester.pump();
+    expect(find.text(strings.accountDeleted), findsNothing);
+
+    auth.pending.complete(DeleteAccountResult.success(strings.accountDeleted));
+    await tester.pumpAndSettle();
+    expect(find.text(strings.accountDeleted), findsOneWidget);
+    expect(find.textContaining('アンインストールすると'), findsOneWidget);
+    expect(find.textContaining('「写真」や「ギャラリー」'), findsOneWidget);
+    expect(find.byType(AccountSettingsPage), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, strings.close));
+    await tester.pumpAndSettle();
+    expect(await routeResult, AccountSettingsResult.accountDeleted);
+    expect(find.text('My page'), findsOneWidget);
+  });
 }

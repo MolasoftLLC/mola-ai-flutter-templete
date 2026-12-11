@@ -173,6 +173,24 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
       );
       if (!mounted) return;
       if (result.isSuccess) {
+        setState(() => _activeAction = null);
+        await showDialog<void>(
+          context: context,
+          barrierDismissible: false,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(dialogContext.l10n.accountDeleted),
+            content: SingleChildScrollView(
+              child: Text(dialogContext.l10n.accountDeletedLocalDataNotice),
+            ),
+            actions: [
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: Text(dialogContext.l10n.close),
+              ),
+            ],
+          ),
+        );
+        if (!mounted) return;
         Navigator.of(context).pop(AccountSettingsResult.accountDeleted);
       } else {
         setState(

@@ -442,13 +442,6 @@ class _MyPageState extends State<MyPage> {
                                       icon: Icons.logout,
                                     );
                                   } else if (result ==
-                                      AccountSettingsResult.accountDeleted) {
-                                    _showToast(
-                                      navigator.context,
-                                      message: context.l10n.accountDeleted,
-                                      icon: Icons.delete_forever,
-                                    );
-                                  } else if (result ==
                                       AccountSettingsResult.usernameUpdated) {
                                     _showToast(
                                       navigator.context,

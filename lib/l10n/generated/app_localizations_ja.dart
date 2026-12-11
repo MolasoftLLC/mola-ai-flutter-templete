@@ -759,6 +759,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get accountDeleted => 'アカウントを削除しました。';
 
   @override
+  String get accountDeletedLocalDataNotice =>
+      '調べた履歴や一部の画像は、お使いの端末のこのアプリの保存領域に一時的に保存されています。アプリをアンインストールすると、これらのデータは完全に削除されます。\n\n端末の「写真」や「ギャラリー」に保存した画像は残ります。';
+
+  @override
   String get nicknameUpdated => 'ニックネームを更新しました。';
 
   @override

@@ -785,6 +785,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDeleted => 'Account deleted.';
 
   @override
+  String get accountDeletedLocalDataNotice =>
+      'Search history and some images are temporarily stored in this app’s storage on your device. Uninstalling the app removes this data completely.\n\nImages saved to your device’s Photos app or Gallery remain on your device.';
+
+  @override
   String get nicknameUpdated => 'Nickname updated.';
 
   @override
