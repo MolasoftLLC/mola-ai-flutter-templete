@@ -44,6 +44,7 @@ String localizeLegacyMessage(AppLocalizations l10n, String message) {
     'ログインしました。' => l10n.loginCompleted,
     'ログアウトしました。' => l10n.logoutCompleted,
     'アカウントを削除しました。' => l10n.accountDeleted,
+    '退会処理の受付を確認できませんでした。' => l10n.withdrawalUnconfirmed,
     'ニックネームを更新しました。' => l10n.nicknameUpdated,
     '自分の投稿を表示するにはログインしてください。' => l10n.ownPostsLoginRequired,
     '認証の有効期限が切れました。再度ログインしてください。' => l10n.sessionExpired,

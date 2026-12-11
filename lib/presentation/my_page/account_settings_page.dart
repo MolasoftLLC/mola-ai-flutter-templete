@@ -172,15 +172,23 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
         },
       );
       if (!mounted) return;
-      if (result.isSuccess) {
+      if (result.isSuccess || result.isAccepted) {
         setState(() => _activeAction = null);
         await showDialog<void>(
           context: context,
           barrierDismissible: false,
           builder: (dialogContext) => AlertDialog(
-            title: Text(dialogContext.l10n.accountDeleted),
+            title: Text(
+              result.isAccepted
+                  ? dialogContext.l10n.withdrawalAccepted
+                  : dialogContext.l10n.accountDeleted,
+            ),
             content: SingleChildScrollView(
-              child: Text(dialogContext.l10n.accountDeletedLocalDataNotice),
+              child: Text(
+                result.isAccepted
+                    ? '${dialogContext.l10n.withdrawalAcceptedNotice}\n\n${dialogContext.l10n.accountDeletedLocalDataNotice}'
+                    : dialogContext.l10n.accountDeletedLocalDataNotice,
+              ),
             ),
             actions: [
               FilledButton(

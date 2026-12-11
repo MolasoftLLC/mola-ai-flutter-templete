@@ -1508,6 +1508,24 @@ abstract class AppLocalizations {
   /// **'ログアウトしました。'**
   String get logoutCompleted;
 
+  /// No description provided for @withdrawalAccepted.
+  ///
+  /// In ja, this message translates to:
+  /// **'退会処理を受け付けました。'**
+  String get withdrawalAccepted;
+
+  /// No description provided for @withdrawalAcceptedNotice.
+  ///
+  /// In ja, this message translates to:
+  /// **'画像が多い場合、削除まで時間がかかることがあります。アプリを閉じても処理は続きます。'**
+  String get withdrawalAcceptedNotice;
+
+  /// No description provided for @withdrawalUnconfirmed.
+  ///
+  /// In ja, this message translates to:
+  /// **'退会処理の受付を確認できませんでした。通信状況をご確認ください。'**
+  String get withdrawalUnconfirmed;
+
   /// No description provided for @accountDeleted.
   ///
   /// In ja, this message translates to:

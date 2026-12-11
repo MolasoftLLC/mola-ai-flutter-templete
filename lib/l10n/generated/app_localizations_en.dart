@@ -782,6 +782,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutCompleted => 'Signed out.';
 
   @override
+  String get withdrawalAccepted => 'Account deletion request received.';
+
+  @override
+  String get withdrawalAcceptedNotice =>
+      'Deleting many photos may take some time. The process continues even if you close the app.';
+
+  @override
+  String get withdrawalUnconfirmed =>
+      'We couldn’t confirm your account deletion request. Please check your connection.';
+
+  @override
   String get accountDeleted => 'Account deleted.';
 
   @override

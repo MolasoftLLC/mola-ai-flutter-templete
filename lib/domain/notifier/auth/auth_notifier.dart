@@ -26,13 +26,16 @@ class AuthState with _$AuthState {
   }) = _AuthState;
 }
 
-enum DeleteAccountStatus { success, validationError, failure }
+enum DeleteAccountStatus { success, accepted, validationError, failure }
 
 class DeleteAccountResult {
   const DeleteAccountResult._(this.status, this.message);
 
   factory DeleteAccountResult.success(String message) =>
       DeleteAccountResult._(DeleteAccountStatus.success, message);
+
+  factory DeleteAccountResult.accepted() =>
+      const DeleteAccountResult._(DeleteAccountStatus.accepted, '');
 
   factory DeleteAccountResult.validationError(String message) =>
       DeleteAccountResult._(DeleteAccountStatus.validationError, message);
@@ -44,6 +47,7 @@ class DeleteAccountResult {
   final String message;
 
   bool get isSuccess => status == DeleteAccountStatus.success;
+  bool get isAccepted => status == DeleteAccountStatus.accepted;
 }
 
 class AuthNotifier extends StateNotifier<AuthState> with LocatorMixin {
@@ -304,54 +308,47 @@ class AuthNotifier extends StateNotifier<AuthState> with LocatorMixin {
         return DeleteAccountResult.failure('認証に失敗しました。通信環境をご確認のうえ再度お試しください。');
       }
 
-      final remoteDeleted = await _userRepository.deleteAccount(user.uid);
-      if (!remoteDeleted) {
-        return DeleteAccountResult.failure(
-          'サーバー上のアカウント削除に失敗しました。時間をおいて再度お試しください。',
-        );
+      final withdrawal = await _userRepository.deleteAccount(user.uid);
+      if (withdrawal == WithdrawalStatus.notConfirmed) {
+        return DeleteAccountResult.failure('退会処理の受付を確認できませんでした。');
       }
 
-      // This notifier cannot resolve the descendant stamp provider. The screen
-      // supplies its live store; a standalone cache purge is always available.
-      // Local cache failures must never strand the remote authentication account.
+      // Acceptance is already durable. A device cleanup failure must not
+      // change the acknowledged outcome or stop the server job.
       try {
         await clearLocalAccount?.call(user.uid);
       } catch (_) {
-        dev.log(
-          'Local account store cleanup failed; continuing authentication deletion',
-          name: 'AuthNotifier',
-        );
+        dev.log('Local stamp store cleanup failed', name: 'AuthNotifier');
       }
       try {
         await SakeStampStore.removeStoredAccount(user.uid);
       } catch (_) {
+        dev.log('Local stamp cache cleanup failed', name: 'AuthNotifier');
+      }
+      try {
+        if (_repository.currentUser?.uid == user.uid) {
+          await _repository.signOut();
+        }
+        await _repository.clearCachedEmail();
+        await _handleUserSignedOut();
+      } catch (_) {
         dev.log(
-          'Local stamp cache cleanup failed; continuing authentication deletion',
+          'Local withdrawal sign-out cleanup failed',
           name: 'AuthNotifier',
         );
       }
-      try {
-        await _repository.deleteCurrentUser();
-        await _handleUserSignedOut();
+      if (mounted) {
         state = state.copyWith(
           user: null,
-          infoMessage: 'アカウントを削除しました。',
+          email: '',
+          infoMessage: null,
           errorMessage: null,
           verificationEmailSent: false,
         );
-        return DeleteAccountResult.success('アカウントを削除しました。');
-      } on FirebaseAuthException catch (error, stackTrace) {
-        dev.log(
-          'Failed to delete firebase user: ${error.code}',
-          name: 'AuthNotifier',
-        );
-        dev.log(stackTrace.toString(), name: 'AuthNotifier');
-        return DeleteAccountResult.failure(_translateFirebaseError(error));
-      } catch (error, stackTrace) {
-        dev.log('Failed to delete firebase user: $error', name: 'AuthNotifier');
-        dev.log(stackTrace.toString(), name: 'AuthNotifier');
-        return DeleteAccountResult.failure('アカウント削除に失敗しました。時間をおいて再度お試しください。');
       }
+      return withdrawal == WithdrawalStatus.deleted
+          ? DeleteAccountResult.success('アカウントを削除しました。')
+          : DeleteAccountResult.accepted();
     } catch (_) {
       return DeleteAccountResult.failure('アカウント削除に失敗しました。時間をおいて再度お試しください。');
     } finally {

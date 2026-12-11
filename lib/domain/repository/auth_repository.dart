@@ -59,13 +59,10 @@ class AuthRepository {
       password: password,
     );
     await user.reauthenticateWithCredential(credential);
+    await user.getIdToken(true);
   }
 
-  Future<void> deleteCurrentUser() async {
-    final user = _firebaseAuth.currentUser;
-    await user?.delete();
-    // Authentication is already deleted: a local preference failure must not
-    // turn that successful withdrawal into a false remote-deletion failure.
+  Future<void> clearCachedEmail() async {
     try {
       await (await SharedPreferences.getInstance()).remove(_cachedEmailKey);
     } catch (_) {}

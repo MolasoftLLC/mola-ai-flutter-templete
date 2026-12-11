@@ -756,6 +756,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get logoutCompleted => 'ログアウトしました。';
 
   @override
+  String get withdrawalAccepted => '退会処理を受け付けました。';
+
+  @override
+  String get withdrawalAcceptedNotice =>
+      '画像が多い場合、削除まで時間がかかることがあります。アプリを閉じても処理は続きます。';
+
+  @override
+  String get withdrawalUnconfirmed => '退会処理の受付を確認できませんでした。通信状況をご確認ください。';
+
+  @override
   String get accountDeleted => 'アカウントを削除しました。';
 
   @override

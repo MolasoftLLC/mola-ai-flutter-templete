@@ -91,47 +91,66 @@ void main() {
     },
   );
 
-  testWidgets('shows the local-data notice only after successful deletion', (
-    tester,
-  ) async {
-    final auth = _Auth();
-    await _pumpSettings(
-      tester,
-      auth,
-      locale: const Locale('ja'),
-      pushSettings: true,
-    );
-    final navigator = Navigator.of(tester.element(find.text('My page')));
-    final routeResult = navigator.push<AccountSettingsResult>(
-      MaterialPageRoute(builder: (_) => const AccountSettingsPage()),
-    );
-    await tester.pumpAndSettle();
-    final strings = AppLocalizations.of(
-      tester.element(find.byType(AccountSettingsPage)),
-    );
-    final button = find.widgetWithText(
-      OutlinedButton,
-      strings.deleteAccountAction,
-    );
-    await tester.ensureVisible(button);
-    await tester.tap(button);
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).last, 'password');
-    await tester.tap(find.widgetWithText(TextButton, strings.deleteAction));
-    await tester.pump();
-    expect(find.text(strings.accountDeleted), findsNothing);
+  for (final accepted in [false, true]) {
+    testWidgets(
+      'shows the withdrawal result after acknowledgement (accepted: $accepted)',
+      (tester) async {
+        final auth = _Auth();
+        await _pumpSettings(
+          tester,
+          auth,
+          locale: const Locale('ja'),
+          pushSettings: true,
+        );
+        final navigator = Navigator.of(tester.element(find.text('My page')));
+        final routeResult = navigator.push<AccountSettingsResult>(
+          MaterialPageRoute(builder: (_) => const AccountSettingsPage()),
+        );
+        await tester.pumpAndSettle();
+        final strings = AppLocalizations.of(
+          tester.element(find.byType(AccountSettingsPage)),
+        );
+        final button = find.widgetWithText(
+          OutlinedButton,
+          strings.deleteAccountAction,
+        );
+        await tester.ensureVisible(button);
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField).last, 'password');
+        await tester.tap(find.widgetWithText(TextButton, strings.deleteAction));
+        await tester.pump();
+        expect(find.text(strings.accountDeleted), findsNothing);
 
-    auth.pending.complete(DeleteAccountResult.success(strings.accountDeleted));
-    await tester.pumpAndSettle();
-    expect(find.text(strings.accountDeleted), findsOneWidget);
-    expect(find.textContaining('アンインストールすると'), findsOneWidget);
-    expect(find.textContaining('ログインせずに集めた酒印'), findsOneWidget);
-    expect(find.textContaining('「写真」や「ギャラリー」'), findsOneWidget);
-    expect(find.byType(AccountSettingsPage), findsOneWidget);
+        auth.pending.complete(
+          accepted
+              ? DeleteAccountResult.accepted()
+              : DeleteAccountResult.success(strings.accountDeleted),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            accepted ? strings.withdrawalAccepted : strings.accountDeleted,
+          ),
+          findsOneWidget,
+        );
+        if (accepted) {
+          expect(find.text(strings.accountDeleted), findsNothing);
+          expect(
+            find.textContaining(strings.withdrawalAcceptedNotice),
+            findsOneWidget,
+          );
+        }
+        expect(find.textContaining('アンインストールすると'), findsOneWidget);
+        expect(find.textContaining('ログインせずに集めた酒印'), findsOneWidget);
+        expect(find.textContaining('「写真」や「ギャラリー」'), findsOneWidget);
+        expect(find.byType(AccountSettingsPage), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilledButton, strings.close));
-    await tester.pumpAndSettle();
-    expect(await routeResult, AccountSettingsResult.accountDeleted);
-    expect(find.text('My page'), findsOneWidget);
-  });
+        await tester.tap(find.widgetWithText(FilledButton, strings.close));
+        await tester.pumpAndSettle();
+        expect(await routeResult, AccountSettingsResult.accountDeleted);
+        expect(find.text('My page'), findsOneWidget);
+      },
+    );
+  }
 }

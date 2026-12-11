@@ -256,8 +256,8 @@ abstract class ApiClient extends ChopperService {
   @Post(path: 'sake-users/auto-tweet')
   Future<Response> updateAutoTweetSetting(@Body() Map<String, dynamic> body);
 
-  @Post(path: 'sake-users/delete')
-  Future<Response> deleteSakeUser(@Body() Map<String, dynamic> body);
+  @Post(path: 'sake-users/withdrawal')
+  Future<Response> requestSakeWithdrawal(@Body() Map<String, dynamic> body);
 
   @Get(path: 'users/{userId}/achievement-stats')
   Future<Response> fetchAchievementStats(@Path('userId') String userId);

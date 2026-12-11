@@ -17,9 +17,9 @@ class TestUser extends Fake implements User {
 }
 
 class TestAuth extends Fake implements AuthRepository {
-  int credentialChecks = 0, authDeletes = 0;
+  int credentialChecks = 0, signOuts = 0;
   String? receivedPassword;
-  Object? reauthFailure, deleteFailure;
+  Object? reauthFailure, signOutFailure;
   Completer<void>? reauthWait;
   @override
   User? get currentUser => TestUser();
@@ -36,21 +36,24 @@ class TestAuth extends Fake implements AuthRepository {
   }
 
   @override
-  Future<void> deleteCurrentUser() async {
-    authDeletes++;
-    if (deleteFailure != null) throw deleteFailure!;
+  Future<void> signOut() async {
+    signOuts++;
+    if (signOutFailure != null) throw signOutFailure!;
   }
+
+  @override
+  Future<void> clearCachedEmail() async {}
 }
 
 class TestAppData extends Fake implements SakeUserRepository {
   int dataDeletes = 0;
-  bool succeeds = true;
+  WithdrawalStatus status = WithdrawalStatus.deleted;
   Object? failure;
   @override
-  Future<bool> deleteAccount(String uid) async {
+  Future<WithdrawalStatus> deleteAccount(String uid) async {
     dataDeletes++;
     if (failure != null) throw failure!;
-    return succeeds;
+    return status;
   }
 }
 
@@ -96,13 +99,13 @@ void main() {
   }
 
   testWidgets(
-    'production provider order completes Firebase deletion and purges only owner cache',
+    'production provider order signs out after verified deletion and purges only owner cache',
     (tester) async {
       final auth = TestAuth(), data = TestAppData();
       final notifier = await mount(tester, auth, data);
       expect((await notifier.deleteAccount('test-password')).isSuccess, true);
       expect(
-        [auth.credentialChecks, data.dataDeletes, auth.authDeletes],
+        [auth.credentialChecks, data.dataDeletes, auth.signOuts],
         [1, 1, 1],
       );
       final prefs = await SharedPreferences.getInstance();
@@ -123,7 +126,7 @@ void main() {
   );
 
   testWidgets(
-    'local store failure cannot strand the authentication account; password stays exact',
+    'a local store failure preserves the acknowledged result and exact password',
     (tester) async {
       final auth = TestAuth(), data = TestAppData();
       final notifier = await mount(tester, auth, data);
@@ -135,7 +138,7 @@ void main() {
       );
       expect(result.isSuccess, true);
       expect(auth.receivedPassword, ' password ');
-      expect(auth.authDeletes, 1);
+      expect(auth.signOuts, 1);
       await tester.pumpWidget(const SizedBox());
     },
   );
@@ -148,47 +151,41 @@ void main() {
           data = TestAppData();
       final notifier = await mount(tester, auth, data);
       expect((await notifier.deleteAccount('test-password')).isSuccess, false);
-      expect([data.dataDeletes, auth.authDeletes], [0, 0]);
+      expect([data.dataDeletes, auth.signOuts], [0, 0]);
       await tester.pumpWidget(const SizedBox());
     },
   );
 
-  testWidgets(
-    'pending server and thrown network failures preserve authentication and allow retry',
-    (tester) async {
-      final auth = TestAuth(), data = TestAppData()..succeeds = false;
-      final notifier = await mount(tester, auth, data);
-      expect((await notifier.deleteAccount('test-password')).isSuccess, false);
-      expect(auth.authDeletes, 0);
-      data.failure = StateError('network');
-      expect((await notifier.deleteAccount('test-password')).isSuccess, false);
-      expect(auth.authDeletes, 0);
-      data.failure = null;
-      data.succeeds = true;
-      expect((await notifier.deleteAccount('test-password')).isSuccess, true);
-      expect([data.dataDeletes, auth.authDeletes], [3, 1]);
-      await tester.pumpWidget(const SizedBox());
-    },
-  );
+  testWidgets('unconfirmed requests preserve authentication', (tester) async {
+    final auth = TestAuth(),
+        data = TestAppData()..status = WithdrawalStatus.notConfirmed;
+    final notifier = await mount(tester, auth, data);
+    expect((await notifier.deleteAccount('test-password')).isSuccess, false);
+    expect(auth.signOuts, 0);
+    data.failure = StateError('network');
+    expect((await notifier.deleteAccount('test-password')).isSuccess, false);
+    expect(auth.signOuts, 0);
+    data.failure = null;
+    data.status = WithdrawalStatus.deleted;
+    expect((await notifier.deleteAccount('test-password')).isSuccess, true);
+    expect([data.dataDeletes, auth.signOuts], [3, 1]);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   testWidgets(
-    'Firebase failure can retry completed server cleanup; double taps cannot duplicate work',
+    'accepted withdrawal signs out once and does not report deletion complete',
     (tester) async {
-      final auth = TestAuth()
-            ..deleteFailure = FirebaseAuthException(
-              code: 'network-request-failed',
-            ),
-          data = TestAppData();
+      final auth = TestAuth()..reauthWait = Completer<void>();
+      final data = TestAppData()..status = WithdrawalStatus.accepted;
       final notifier = await mount(tester, auth, data);
-      expect((await notifier.deleteAccount('test-password')).isSuccess, false);
-      auth.deleteFailure = null;
-      auth.reauthWait = Completer<void>();
       final pending = notifier.deleteAccount('test-password');
       expect((await notifier.deleteAccount('test-password')).isSuccess, false);
-      expect(data.dataDeletes, 1);
+      expect(data.dataDeletes, 0);
       auth.reauthWait!.complete();
-      expect((await pending).isSuccess, true);
-      expect([data.dataDeletes, auth.authDeletes], [2, 2]);
+      final result = await pending;
+      expect(result.isAccepted, true);
+      expect(result.isSuccess, false);
+      expect([data.dataDeletes, auth.signOuts], [1, 1]);
       await tester.pumpWidget(const SizedBox());
     },
   );

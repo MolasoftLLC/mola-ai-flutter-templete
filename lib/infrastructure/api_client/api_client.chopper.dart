@@ -871,8 +871,8 @@ class _$ApiClient extends ApiClient {
   }
 
   @override
-  Future<Response<dynamic>> deleteSakeUser(Map<String, dynamic> body) {
-    final Uri $url = Uri.parse('/sake-users/delete');
+  Future<Response<dynamic>> requestSakeWithdrawal(Map<String, dynamic> body) {
+    final Uri $url = Uri.parse('/sake-users/withdrawal');
     final $body = body;
     final Request $request = Request(
       'POST',

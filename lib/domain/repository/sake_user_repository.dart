@@ -6,6 +6,8 @@ import '../../common/logger.dart';
 import '../../infrastructure/api_client/api_client.dart';
 import '../../common/utils/image_utils.dart';
 
+enum WithdrawalStatus { deleted, accepted, notConfirmed }
+
 class SakeUserRepository {
   SakeUserRepository(this._apiClient);
 
@@ -128,23 +130,27 @@ class SakeUserRepository {
     }
   }
 
-  Future<bool> deleteAccount(String userId) async {
+  Future<WithdrawalStatus> deleteAccount(String userId) async {
     try {
-      final payload = <String, dynamic>{'userId': userId};
-      final response = await _apiClient.deleteSakeUser(payload);
-      if (!response.isSuccessful) {
-        logger.warning(
-          'アカウント削除リクエストに失敗しました: status=${response.statusCode}, error=${response.error}',
-        );
-        return false;
+      final response = await _apiClient
+          .requestSakeWithdrawal(<String, dynamic>{'userId': userId})
+          .timeout(const Duration(seconds: 35));
+      final body = response.body;
+      if (body is Map) {
+        if (response.statusCode == 200 && body['status'] == 'deleted') {
+          return WithdrawalStatus.deleted;
+        }
+        if (response.statusCode == 202 && body['status'] == 'accepted') {
+          return WithdrawalStatus.accepted;
+        }
       }
-      logger.info('アカウント削除リクエストを送信しました: $userId');
-      return true;
-    } catch (error, stackTrace) {
-      logger.warning('アカウント削除処理で例外が発生しました: $error');
-      logger.info(stackTrace.toString());
-      return false;
+      logger.warning(
+        'Withdrawal acknowledgement unavailable: ${response.statusCode}',
+      );
+    } catch (_) {
+      logger.warning('Withdrawal acknowledgement unavailable');
     }
+    return WithdrawalStatus.notConfirmed;
   }
 
   Future<String?> uploadUserPhoto({
