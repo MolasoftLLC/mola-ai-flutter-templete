@@ -765,7 +765,10 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
       canPop: !busy,
       child: Scaffold(
         backgroundColor: MenuPhotoStyle.blue,
-        appBar: MenuPhotoStyle.appBar(_t(context, '一括解析', 'Batch scan')),
+        appBar: MenuPhotoStyle.appBar(
+          _t(context, '一括解析', 'Batch scan'),
+          onBack: () => Navigator.of(context).maybePop(),
+        ),
         body: _loading
             ? const Center(child: CircularProgressIndicator())
             : (!_owns || (activeOwner != null && activeOwner != _owner))
