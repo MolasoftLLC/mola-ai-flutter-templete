@@ -22,6 +22,7 @@ class BulkLabelJob {
     this.phase = BulkLabelPhase.queued,
     this.sake,
     this.awardPresented = false,
+    this.selectedCandidate,
   });
   final String savedId;
   String imagePath;
@@ -30,12 +31,31 @@ class BulkLabelJob {
   List<SakeScanCandidate> candidates = [];
   Object? error;
   bool awardPresented;
+  SakeScanCandidate? selectedCandidate;
   Map<String, dynamic> toJson() => {
     'savedId': savedId,
     'imagePath': imagePath,
     'phase': phase.name,
     'sake': sake?.toJson(),
     'awardPresented': awardPresented,
+    'selectedCandidate': selectedCandidate == null
+        ? null
+        : {
+            'sakeId': selectedCandidate!.sakeId,
+            'name': selectedCandidate!.name,
+            'brandId': selectedCandidate!.brandId,
+            'type': selectedCandidate!.type,
+            'brewery': selectedCandidate!.brewery,
+            'imageUrl': selectedCandidate!.imageUrl,
+            'confidence': selectedCandidate!.confidence,
+            'imageScore': selectedCandidate!.imageScore,
+            'ocrScore': selectedCandidate!.ocrScore,
+            'candidateSource': selectedCandidate!.candidateSource,
+            'candidateKey': selectedCandidate!.candidateKey,
+            'officiallyVerified': selectedCandidate!.officiallyVerified,
+            'sourceUrl': selectedCandidate!.sourceUrl,
+            'labelHint': selectedCandidate!.labelHint,
+          },
   };
   factory BulkLabelJob.fromJson(Map<String, dynamic> json) => BulkLabelJob(
     savedId: json['savedId'] as String,
@@ -49,6 +69,11 @@ class BulkLabelJob {
         ? Sake.fromJson(Map<String, dynamic>.from(json['sake']))
         : null,
     awardPresented: json['awardPresented'] == true,
+    selectedCandidate: json['selectedCandidate'] is Map
+        ? SakeScanCandidate.fromJson(
+            Map<String, dynamic>.from(json['selectedCandidate']),
+          )
+        : null,
   );
 }
 
@@ -90,6 +115,14 @@ class BulkLabelAnalysis extends ChangeNotifier {
         'A batch requires 1–10 photos, one venue and publication agreement',
       );
     }
+    for (final job in this.jobs) {
+      if (job.selectedCandidate != null &&
+          job.sake == null &&
+          job.phase == BulkLabelPhase.queued &&
+          !job.selectedCandidate!.isExplicitlyNonSake) {
+        _selectedCandidates[job] = job.selectedCandidate!;
+      }
+    }
   }
   final String ownerId;
   final DrinkingPlace place;
@@ -99,6 +132,20 @@ class BulkLabelAnalysis extends ChangeNotifier {
   final Future<void> Function() checkpoint;
   bool running = false;
   bool stopRequested = false;
+  bool _presentingAwards = false;
+  final _selectedCandidates = <BulkLabelJob, SakeScanCandidate>{};
+
+  bool canChoose(BulkLabelJob job) =>
+      ownsBatch &&
+      !_presentingAwards &&
+      jobs.contains(job) &&
+      job.phase == BulkLabelPhase.needsSelection;
+  bool hasQueuedSelection(BulkLabelJob job) =>
+      _selectedCandidates.containsKey(job);
+  bool get isFinished => jobs.every(
+    (job) =>
+        job.phase == BulkLabelPhase.done || job.phase == BulkLabelPhase.skipped,
+  );
   void requestStop() {
     if (running) {
       stopRequested = true;
@@ -140,7 +187,9 @@ class BulkLabelAnalysis extends ChangeNotifier {
     return first >= .9 && first - second >= .1;
   }
 
-  Future<void> run() async {
+  Future<void> run() => _drain();
+
+  Future<void> _drain({bool includeUnselected = true}) async {
     if (running || !ownsBatch) {
       return;
     }
@@ -148,12 +197,20 @@ class BulkLabelAnalysis extends ChangeNotifier {
     stopRequested = false;
     _notify();
     try {
-      for (final job
-          in jobs.where((j) => j.phase == BulkLabelPhase.queued).toList()) {
-        if (!ownsBatch || stopRequested) {
-          break;
-        }
-        await _process(job);
+      while (ownsBatch && !stopRequested) {
+        // Accept choices immediately; process them after the active photo.
+        final selectedJob = _selectedCandidates.keys
+            .where((job) => job.phase == BulkLabelPhase.queued)
+            .firstOrNull;
+        final job =
+            selectedJob ??
+            (includeUnselected
+                ? jobs
+                      .where((job) => job.phase == BulkLabelPhase.queued)
+                      .firstOrNull
+                : null);
+        if (job == null) break;
+        await _process(job, selected: _selectedCandidates.remove(job));
       }
     } finally {
       running = false;
@@ -165,6 +222,8 @@ class BulkLabelAnalysis extends ChangeNotifier {
     if (running || !ownsBatch || job.phase == BulkLabelPhase.done) {
       return;
     }
+    _selectedCandidates.remove(job);
+    job.selectedCandidate = null;
     job.phase = BulkLabelPhase.queued;
     job.error = null;
     await _save();
@@ -178,6 +237,8 @@ class BulkLabelAnalysis extends ChangeNotifier {
         job.phase == BulkLabelPhase.done) {
       return;
     }
+    _selectedCandidates.remove(job);
+    job.selectedCandidate = null;
     job.imagePath = path;
     job.candidates = [];
     job.error = null;
@@ -194,20 +255,18 @@ class BulkLabelAnalysis extends ChangeNotifier {
   }
 
   Future<void> choose(BulkLabelJob job, SakeScanCandidate candidate) async {
-    if (running ||
-        !ownsBatch ||
-        job.phase != BulkLabelPhase.needsSelection ||
+    if (!canChoose(job) ||
         !job.candidates.contains(candidate) ||
         candidate.isExplicitlyNonSake) {
       return;
     }
-    running = true;
-    _notify();
-    try {
-      await _process(job, selected: candidate);
-    } finally {
-      running = false;
-      _notify();
+    job.selectedCandidate = candidate;
+    _selectedCandidates[job] = candidate;
+    job.phase = BulkLabelPhase.queued;
+    await _save();
+    // A running drain will pick up this choice. Never start a second processor.
+    if (!running) {
+      await _drain(includeUnselected: false);
     }
   }
 
@@ -243,6 +302,7 @@ class BulkLabelAnalysis extends ChangeNotifier {
         job.phase = BulkLabelPhase.confirming;
         await _save();
         job.sake = await processor.confirm(job, selected);
+        job.selectedCandidate = null;
         _guard();
         if (job.sake!.savedId != job.savedId || (job.sake!.sakeId ?? 0) <= 0) {
           throw StateError('Invalid saved record');
@@ -281,6 +341,7 @@ class BulkLabelAnalysis extends ChangeNotifier {
       return;
     }
     running = true;
+    _presentingAwards = true;
     _notify();
     try {
       for (final job
@@ -294,6 +355,7 @@ class BulkLabelAnalysis extends ChangeNotifier {
         await _save();
       }
     } finally {
+      _presentingAwards = false;
       running = false;
       _notify();
     }

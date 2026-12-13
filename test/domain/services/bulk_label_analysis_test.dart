@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola_gemini_flutter_template/domain/services/bulk_label_analysis.dart';
 import 'package:mola_gemini_flutter_template/domain/repository/sake_scan_repository.dart';
@@ -16,9 +17,11 @@ class Processor implements BulkLabelProcessor {
       venues = <DrinkingPlace>[];
   Future<void> Function()? identifying;
   int failures = 0;
+  Future<List<SakeScanCandidate>> Function(BulkLabelJob)? identifyJob;
   @override
   Future<List<SakeScanCandidate>> identify(BulkLabelJob job) async {
     identified.add(job.savedId);
+    if (identifyJob != null) return identifyJob!(job);
     await identifying?.call();
     return candidates;
   }
@@ -127,6 +130,55 @@ void main() {
       expect(p.posted.length, 1);
     },
   );
+  for (final pause in [false, true]) {
+    test(
+      'choice remains tappable and serialized during another scan; pause=$pause',
+      () async {
+        final started = Completer<void>(), release = Completer<void>();
+        const alternative = SakeScanCandidate(
+          sakeId: 2,
+          name: '選んだお酒',
+          confidence: .94,
+        );
+        final p = Processor();
+        p.identifyJob = (job) async {
+          if (job.savedId == 'job-0') return [candidate, alternative];
+          if (job.savedId == 'job-1') {
+            started.complete();
+            await release.future;
+          }
+          return [candidate];
+        };
+        final j = jobs(3);
+        final controller = batch(p, j);
+        addTearDown(controller.dispose);
+        final work = controller.run();
+        await started.future;
+        expect(controller.running, isTrue);
+        expect(controller.canChoose(j[0]), isTrue);
+        await controller.choose(j[0], alternative);
+        await controller.choose(
+          j[0],
+          candidate,
+        ); // Repeated taps cannot overwrite or duplicate.
+        expect(controller.hasQueuedSelection(j[0]), isTrue);
+        expect(j[0].phase, BulkLabelPhase.queued);
+        expect(p.confirmed, isEmpty);
+        if (pause) controller.requestStop();
+        release.complete();
+        await work;
+        if (pause) {
+          expect(p.posted, ['job-1']);
+          expect(j[0].phase, BulkLabelPhase.queued);
+          await controller.run();
+        }
+        expect(p.posted, ['job-1', 'job-0', 'job-2']);
+        expect(j[0].sake!.sakeId, 2);
+        expect(p.identified.where((id) => id == 'job-0').length, 1);
+        expect(controller.completed, 3);
+      },
+    );
+  }
   test(
     'register retry reuses confirmed record and preserves completed photos',
     () async {
@@ -249,6 +301,30 @@ void main() {
       expect(b.completed, 1);
       await b.replacePhoto(j.single, 'other');
       expect(j.single.imagePath, file.path);
+    },
+  );
+  test(
+    'queued manual choice survives restart without silently choosing a different sake',
+    () async {
+      const selected = SakeScanCandidate(
+        sakeId: 2,
+        name: '指定したお酒',
+        candidateSource: 'master',
+      );
+      final job = BulkLabelJob(
+        savedId: 'restore-choice',
+        imagePath: '${dir.path}/photo.jpg',
+        selectedCandidate: selected,
+      );
+      final restored = BulkLabelJob.fromJson(job.toJson());
+      expect(restored.selectedCandidate!.sakeId, 2);
+      final p = Processor();
+      final b = batch(p, [restored]);
+      addTearDown(b.dispose);
+      await b.run();
+      expect(restored.sake!.sakeId, 2);
+      expect(p.identified, isEmpty);
+      expect(p.posted, ['restore-choice']);
     },
   );
   test('skip remains skipped after restore and never posts', () async {

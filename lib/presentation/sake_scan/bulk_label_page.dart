@@ -20,8 +20,8 @@ import '../../domain/repository/sake_scan_repository.dart';
 import '../../domain/repository/saved_sake_sync_repository.dart';
 import '../../domain/services/sake_scan_services.dart';
 import '../../domain/services/bulk_label_analysis.dart';
-import '../common/widgets/primary_app_bar.dart';
-import '../common/widgets/sake_card_rail.dart';
+import '../menu_search/widgets/menu_photo_style.dart';
+import 'bulk_label_candidates.dart';
 import '../menu_search/widgets/menu_history_sake_tile.dart';
 import '../my_page/widgets/place_picker_sheet.dart';
 import '../new_home/widgets/sake_stamp_awards.dart';
@@ -29,6 +29,29 @@ import 'bulk_label_processor.dart';
 
 String _t(BuildContext c, String ja, String en) =>
     Localizations.localeOf(c).languageCode == 'en' ? en : ja;
+
+final _secondaryButtonStyle = OutlinedButton.styleFrom(
+  foregroundColor: MenuPhotoStyle.ink,
+  backgroundColor: MenuPhotoStyle.pale,
+  minimumSize: const Size.fromHeight(50),
+  side: const BorderSide(color: Color(0xFFD3DFEC)),
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+);
+
+class _ButtonLabel extends StatelessWidget {
+  const _ButtonLabel(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Text(
+      text,
+      maxLines: 1,
+      softWrap: false,
+      style: const TextStyle(fontWeight: FontWeight.bold),
+    ),
+  );
+}
 
 class BulkLabelRequirements extends StatelessWidget {
   const BulkLabelRequirements({
@@ -66,9 +89,10 @@ class BulkLabelRequirements extends StatelessWidget {
       const SizedBox(height: 16),
       OutlinedButton.icon(
         key: const Key('bulk-pick-images'),
+        style: _secondaryButtonStyle,
         onPressed: busy || imageCount >= 10 ? null : onPick,
         icon: const Icon(Icons.photo_library_outlined),
-        label: Text(
+        label: _ButtonLabel(
           _t(
             context,
             '写真を選ぶ（$imageCount / 10）',
@@ -79,38 +103,53 @@ class BulkLabelRequirements extends StatelessWidget {
       const SizedBox(height: 12),
       OutlinedButton.icon(
         key: const Key('bulk-common-place'),
+        style: _secondaryButtonStyle,
         onPressed: busy ? null : onPlace,
         icon: const Icon(Icons.place_outlined),
-        label: Text(
-          place?.displayName ??
-              _t(
-                context,
-                '飲んだ場所を選ぶ（全写真共通・必須）',
-                'Choose one place for all photos (required)',
-              ),
+        label: _ButtonLabel(
+          place?.displayName ?? _t(context, '飲んだ場所を選ぶ', 'Choose a place'),
         ),
       ),
       const SizedBox(height: 8),
-      CheckboxListTile(
-        key: const Key('bulk-publication-agreement'),
-        contentPadding: EdgeInsets.zero,
-        value: agreed,
-        onChanged: busy ? null : (v) => onAgree(v == true),
-        controlAffinity: ListTileControlAffinity.leading,
-        title: Text(
-          _t(context, 'すべてのお酒をタイムラインに投稿する', 'Post all sake to the timeline'),
+      Text(
+        _t(
+          context,
+          'すべての写真に同じ場所を登録します（必須）。',
+          'One shared place is required for all photos.',
         ),
-        subtitle: Text(
-          _t(
-            context,
-            '写真と共通の飲んだ場所を他のユーザーに公開します。',
-            'Your photos and the shared drinking place will be visible to other users.',
+        style: const TextStyle(fontSize: 12, color: MenuPhotoStyle.ink),
+      ),
+      Material(
+        color: Colors.transparent,
+        child: CheckboxListTile(
+          key: const Key('bulk-publication-agreement'),
+          contentPadding: EdgeInsets.zero,
+          value: agreed,
+          onChanged: busy ? null : (v) => onAgree(v == true),
+          controlAffinity: ListTileControlAffinity.leading,
+          title: Text(
+            _t(context, 'すべてのお酒をタイムラインに投稿する', 'Post all sake to the timeline'),
+          ),
+          subtitle: Text(
+            _t(
+              context,
+              '写真と共通の飲んだ場所を他のユーザーに公開します。',
+              'Your photos and the shared drinking place will be visible to other users.',
+            ),
           ),
         ),
       ),
       const SizedBox(height: 12),
       FilledButton.icon(
         key: const Key('bulk-start'),
+        style: FilledButton.styleFrom(
+          backgroundColor: MenuPhotoStyle.yellow,
+          foregroundColor: MenuPhotoStyle.ink,
+          minimumSize: const Size.fromHeight(50),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
         onPressed:
             !busy &&
                 imageCount > 0 &&
@@ -120,7 +159,7 @@ class BulkLabelRequirements extends StatelessWidget {
             ? onStart
             : null,
         icon: const Icon(Icons.auto_awesome),
-        label: Text(_t(context, 'まとめて解析・投稿する', 'Analyze and post all')),
+        label: _ButtonLabel(_t(context, '一括解析を開始', 'Analyze and post')),
       ),
     ],
   );
@@ -141,6 +180,8 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
   late final String _owner;
   late final String _storageKey;
   BulkLabelAnalysis? _batch;
+  List<BulkLabelJob>? _resumeJobs;
+  DrinkingPlace? _resumePlace;
   SakeStampAwardSession? _awards;
   bool get _owns =>
       mounted && context.read<AuthRepository>().currentUser?.uid == _owner;
@@ -173,9 +214,17 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
         final jobs = (data['jobs'] as List)
             .map((j) => BulkLabelJob.fromJson(Map<String, dynamic>.from(j)))
             .toList();
-        _place = place;
-        _agreed = true;
-        _attach(jobs, place);
+        if (jobs.every(
+          (job) =>
+              job.phase == BulkLabelPhase.done ||
+              job.phase == BulkLabelPhase.skipped,
+        )) {
+          // Posting/history remain saved. Only the completed session is retired.
+          if (_owns) await prefs.remove(_storageKey);
+        } else {
+          _resumeJobs = jobs;
+          _resumePlace = place;
+        }
       }
     } catch (_) {
       if (mounted) {
@@ -189,6 +238,23 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
     if (mounted) {
       setState(() => _loading = false);
     }
+  }
+
+  void _openUnfinishedBatch() {
+    if (!_owns ||
+        _batch != null ||
+        _resumeJobs == null ||
+        _resumePlace == null) {
+      return;
+    }
+    setState(() {
+      _place = _resumePlace;
+      _agreed = true;
+      _attach(_resumeJobs!, _resumePlace!);
+      _resumeJobs = null;
+      _resumePlace = null;
+      _error = null;
+    });
   }
 
   void _attach(List<BulkLabelJob> jobs, DrinkingPlace place) {
@@ -362,6 +428,8 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
         return;
       }
       _attach(jobs, _place!);
+      _resumeJobs = null;
+      _resumePlace = null;
       await _checkpoint();
       await _run(() => _batch!.run());
     } on SavedSakeMemberLimitReachedException {
@@ -497,7 +565,10 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
       '投稿せずにスキップ',
       'Skipped without posting',
     ),
-    BulkLabelPhase.queued => _t(context, '待機中', 'Waiting'),
+    BulkLabelPhase.queued =>
+      _batch?.hasQueuedSelection(job) == true
+          ? _t(context, '選択済み・投稿待ち', 'Selected · waiting to post')
+          : _t(context, '待機中', 'Waiting'),
     BulkLabelPhase.identifying => _t(context, 'ラベルを照合中…', 'Matching label…'),
     BulkLabelPhase.needsSelection => _t(
       context,
@@ -592,33 +663,13 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
       ),
     ];
     if (job.phase == BulkLabelPhase.needsSelection) {
-      final sakes = job.candidates.map((c) => c.toSake()).toList();
-      void choose(Sake sake) {
-        final i = sakes.indexOf(sake);
-        if (i >= 0 && !batch.running) {
-          _run(() => batch.choose(job, job.candidates[i]));
-        }
-      }
-
       body.add(
-        Container(
-          color: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          child: IgnorePointer(
-            ignoring: batch.running,
-            child: SakeCardRail(
-              sakes: sakes,
-              profilesFuture: Future.value({}),
-              subtitleBuilder: (s) => s.type,
-              actionBuilder: (s) => TextButton(
-                onPressed: batch.running ? null : () => choose(s),
-                child: Text(_t(context, '選択して投稿', 'Select and post')),
-              ),
-              onTap: choose,
-              compact: true,
-              nameMaxLines: 2,
-              analyticsTarget: 'bulk_label_candidates',
-            ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: BulkLabelCandidates(
+            candidates: job.candidates,
+            enabled: batch.canChoose(job),
+            onSelected: (candidate) => _run(() => batch.choose(job, candidate)),
           ),
         ),
       );
@@ -713,8 +764,8 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
     return PopScope(
       canPop: !busy,
       child: Scaffold(
-        backgroundColor: const Color(0xFF1D3567),
-        appBar: PrimaryAppBar(title: _t(context, '一括解析', 'Batch scan')),
+        backgroundColor: MenuPhotoStyle.blue,
+        appBar: MenuPhotoStyle.appBar(_t(context, '一括解析', 'Batch scan')),
         body: _loading
             ? const Center(child: CircularProgressIndicator())
             : (!_owns || (activeOwner != null && activeOwner != _owner))
@@ -740,6 +791,52 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
                       ),
                     ),
                   if (batch == null) ...[
+                    if (_resumeJobs != null) ...[
+                      Container(
+                        key: const Key('bulk-unfinished-notice'),
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: MenuPhotoStyle.pale,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              _t(
+                                context,
+                                '未完了の一括解析があります',
+                                'You have an unfinished batch',
+                              ),
+                              style: const TextStyle(
+                                color: MenuPhotoStyle.ink,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              _t(
+                                context,
+                                '前回の続きから再開できます。新しく解析を始めても、保存・投稿済みのお酒は残ります。',
+                                'Continue your previous batch, or start a new one. Saved sake and posts will remain.',
+                              ),
+                              style: const TextStyle(color: MenuPhotoStyle.ink),
+                            ),
+                            TextButton(
+                              onPressed: _openUnfinishedBatch,
+                              child: Text(
+                                _t(
+                                  context,
+                                  '前回の未完了を開く',
+                                  'Open unfinished batch',
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(

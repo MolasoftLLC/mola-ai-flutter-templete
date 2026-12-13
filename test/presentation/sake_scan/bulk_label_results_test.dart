@@ -86,7 +86,64 @@ class Scans implements SakeScanRepository {
 void main() {
   setUpAll(loggerConfigure);
   testWidgets(
-    'restored results reuse menu cards and hide immediately when the account changes',
+    'completed batch opens a fresh form without deleting saved sake or replaying awards',
+    (t) async {
+      const key = 'bulk-owner';
+      final storage = 'bulk_label_batch_v1:${sha256.convert(utf8.encode(key))}';
+      const sake = Sake(
+        savedId: 'already-posted',
+        sakeId: 42,
+        name: '保存済み',
+        isPublic: true,
+      );
+      SharedPreferences.setMockInitialValues({
+        storage: jsonEncode({
+          'ownerId': key,
+          'publishAgreed': true,
+          'place': const DrinkingPlace(
+            providerPlaceId: 'place',
+            displayName: '以前の店',
+          ).toJson(),
+          'jobs': [
+            BulkLabelJob(
+              savedId: 'already-posted',
+              imagePath: '/unchanged-photo.jpg',
+              sake: sake,
+              phase: BulkLabelPhase.done,
+              awardPresented: false,
+            ).toJson(),
+          ],
+        }),
+      });
+      final records = Records([sake]);
+      await t.pumpWidget(
+        MultiProvider(
+          providers: [
+            Provider<AuthRepository>.value(value: Auth()),
+            Provider<SavedSakeNotifier>.value(value: records),
+          ],
+          child: const MaterialApp(
+            locale: Locale('ja'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: BulkLabelPage(),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.byType(BulkLabelRequirements), findsOneWidget);
+      expect(find.text('以前の店'), findsNothing);
+      expect(find.byKey(const Key('bulk-unfinished-notice')), findsNothing);
+      expect(
+        (await SharedPreferences.getInstance()).containsKey(storage),
+        isFalse,
+      );
+      expect(records.savedSakes.single, same(sake));
+      expect(t.takeException(), isNull);
+    },
+  );
+  testWidgets(
+    'unfinished batch is opt-in, reuses menu cards and hides on account change',
     (t) async {
       final dir = Directory.systemTemp.createTempSync('bulk-results');
       addTearDown(() => dir.deleteSync(recursive: true));
@@ -121,7 +178,10 @@ void main() {
               'ownerId': 'bulk-owner',
               'place': place.toJson(),
               'publishAgreed': true,
-              'jobs': [job.toJson()],
+              'jobs': [
+                job.toJson(),
+                BulkLabelJob(savedId: 'bulk-2', imagePath: photo.path).toJson(),
+              ],
             }),
       });
       final auth = Auth();
@@ -148,8 +208,12 @@ void main() {
       );
       await t.pumpWidget(app());
       await t.pumpAndSettle();
+      expect(find.byType(BulkLabelRequirements), findsOneWidget);
+      expect(find.byType(MenuHistorySakeTile), findsNothing);
+      await t.tap(find.text('前回の未完了を開く'));
+      await t.pumpAndSettle();
       expect(find.text('共通の飲んだ場所'), findsOneWidget);
-      expect(find.text('1 / 1件 投稿・場所登録済み'), findsOneWidget);
+      expect(find.text('1 / 2件 投稿・場所登録済み'), findsOneWidget);
       expect(find.byType(MenuHistorySakeTile), findsOneWidget);
       expect(find.byType(BulkLabelRequirements), findsNothing);
       expect(t.takeException(), isNull);

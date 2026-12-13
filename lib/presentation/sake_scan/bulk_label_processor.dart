@@ -82,11 +82,24 @@ class DefaultBulkLabelProcessor implements BulkLabelProcessor {
     if (existing != null && (existing.sakeId ?? 0) > 0) {
       return _finishDetails(existing);
     }
-    final scanner = _scanners[job.savedId];
-    if (scanner == null) {
-      throw StateError('Scan expired');
+    if (_scanners[job.savedId] == null) {
+      // A persisted choice needs a fresh recognition session after app restart.
+      // Revalidate exactly that product; never substitute the new top result.
+      await identify(job);
+      _guard();
     }
-    final index = scanner.currentState.candidates.indexOf(candidate);
+    final scanner = _scanners[job.savedId];
+    if (scanner == null) throw StateError('Scan expired');
+    final index = scanner.currentState.candidates.indexWhere(
+      (current) =>
+          identical(current, candidate) ||
+          (candidate.isRegisteredProduct &&
+              current.isRegisteredProduct &&
+              current.sakeId == candidate.sakeId) ||
+          (candidate.candidateKey != null &&
+              current.candidateSource == candidate.candidateSource &&
+              current.candidateKey == candidate.candidateKey),
+    );
     if (index < 0) {
       throw StateError('Candidate unavailable');
     }

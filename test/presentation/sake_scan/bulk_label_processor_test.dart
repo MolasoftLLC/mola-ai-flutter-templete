@@ -169,6 +169,41 @@ void main() {
     await File('${dir.path}/photo.jpg').writeAsBytes([1]);
   });
   tearDown(() async => dir.delete(recursive: true));
+  for (final productId in [51, 52]) {
+    test(
+      'restored choice is revalidated against fresh recognition: $productId',
+      () async {
+        final records = Records(), scans = Scanner();
+        final processor = DefaultBulkLabelProcessor(
+          saved: records,
+          repository: scans,
+          analysis: UnusedAnalysis(),
+          places: Places(),
+          isOwner: () => true,
+        );
+        addTearDown(processor.dispose);
+        final job = BulkLabelJob(
+          savedId: 'restore-choice',
+          imagePath: '${dir.path}/photo.jpg',
+        );
+        final choice = SakeScanCandidate(
+          sakeId: productId,
+          name: 'Chosen product',
+          candidateSource: 'master',
+        );
+        if (productId == 51) {
+          final sake = await processor.confirm(job, choice);
+          expect(sake.sakeId, 51);
+          expect(scans.confirms, 1);
+        } else {
+          await expectLater(processor.confirm(job, choice), throwsStateError);
+          expect(scans.confirms, 0);
+          expect(records.data, isEmpty);
+        }
+        expect(scans.scans, 1);
+      },
+    );
+  }
   test(
     'each record remains private until its shared venue is registered; retry never duplicates saved record',
     () async {

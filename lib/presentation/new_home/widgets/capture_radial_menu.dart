@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'capture_sketch_icon.dart';
+import '../../menu_search/widgets/menu_photo_style.dart';
 
 enum CaptureAction { gallery, label, menu, bulk }
 
@@ -51,8 +52,8 @@ class CaptureRadialMenu extends StatelessWidget {
   final bool english;
   final ValueChanged<CaptureAction> onSelected;
   final VoidCallback onClose;
-  static const navy = Color(0xFF143861);
-  static const orange = Color(0xFFFF7A1A);
+  static const navy = MenuPhotoStyle.ink;
+  static const orange = MenuPhotoStyle.scanOrange;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -175,14 +176,18 @@ class CaptureRadialMenu extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 9),
-                              Text(
-                                label,
-                                textAlign: TextAlign.center,
-                                maxLines: 2,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  label,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                             ],
