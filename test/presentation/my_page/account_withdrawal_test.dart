@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:mola_gemini_flutter_template/domain/notifier/auth/auth_notifier.dart';
@@ -57,6 +59,48 @@ Future<void> _pumpSettings(
 }
 
 void main() {
+  for (final alreadyUsingSakeMikke in [false, true]) {
+    testWidgets(
+      'shows the app icon card above email only for the original icon '
+      '(already using SAKE MIKKE: $alreadyUsingSakeMikke)',
+      (tester) async {
+        const channel = MethodChannel('sake_mikke/launcher_icon');
+        final messenger = tester.binding.defaultBinaryMessenger;
+        final calls = <String>[];
+        messenger.setMockMethodCallHandler(channel, (call) async {
+          calls.add(call.method);
+          if (call.method == 'isUsingSakeMikke') return alreadyUsingSakeMikke;
+          return null;
+        });
+        addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+        await _pumpSettings(tester, _Auth(), locale: const Locale('ja'));
+        final card = find.widgetWithText(ListTile, 'アプリアイコン');
+        expect(calls, ['isUsingSakeMikke']);
+        if (alreadyUsingSakeMikke) {
+          expect(card, findsNothing);
+          return;
+        }
+
+        final strings = AppLocalizations.of(
+          tester.element(find.byType(AccountSettingsPage)),
+        );
+        expect(
+          tester.getBottomLeft(card).dy,
+          lessThan(tester.getTopLeft(find.text(strings.emailAddress)).dy),
+        );
+        await tester.tap(card);
+        await tester.pumpAndSettle();
+        expect(calls, ['isUsingSakeMikke', 'useSakeMikke']);
+        expect(card, findsNothing);
+      },
+      variant: const TargetPlatformVariant({
+        TargetPlatform.iOS,
+        TargetPlatform.android,
+      }),
+    );
+  }
+
   testWidgets(
     'unexpected deletion exception restores the button and shows localized retry error',
     (tester) async {

@@ -5,12 +5,14 @@ import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../common/widgets/primary_app_bar.dart';
+import '../common/widgets/sake_brand_logo.dart';
 
 import '../../domain/notifier/auth/auth_notifier.dart'
     show AuthNotifier, AuthState;
 import '../../domain/notifier/my_page/my_page_notifier.dart';
 import '../../domain/notifier/sake_stamp_store.dart';
 import '../../common/utils/custom_image_picker.dart';
+import '../../common/services/launcher_icon.dart';
 import '../../common/localization/localization_extensions.dart';
 
 enum AccountSettingsResult { loggedOut, usernameUpdated, accountDeleted }
@@ -31,6 +33,8 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
   bool _hasInitialized = false;
   bool _isProcessing = false;
   bool _isAvatarUpdating = false;
+  bool _showLauncherIconChange = false;
+  bool _isLauncherIconChanging = false;
   String? _errorMessage;
   String? _deleteErrorMessage;
   String? _avatarErrorMessage;
@@ -42,6 +46,23 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
     super.initState();
     _usernameController = TextEditingController();
     _deletePasswordController = TextEditingController();
+    _loadLauncherIconStatus();
+  }
+
+  Future<void> _loadLauncherIconStatus() async {
+    final isUsingSakeMikke = await LauncherIcon.isUsingSakeMikke();
+    if (!mounted || isUsingSakeMikke != false) return;
+    setState(() => _showLauncherIconChange = true);
+  }
+
+  Future<void> _changeLauncherIcon() async {
+    setState(() => _isLauncherIconChanging = true);
+    final changed = await LauncherIcon.useSakeMikke(context);
+    if (!mounted) return;
+    setState(() {
+      _isLauncherIconChanging = false;
+      if (changed) _showLauncherIconChange = false;
+    });
   }
 
   @override
@@ -416,6 +437,46 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
     );
   }
 
+  Widget _buildLauncherIconCard(BuildContext context) {
+    final japanese = Localizations.localeOf(context).languageCode == 'ja';
+    return Material(
+      color: Colors.white.withOpacity(0.08),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: Colors.white.withOpacity(0.12)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        leading: const ExcludeSemantics(child: SakeBrandLogo(size: 44)),
+        title: Text(
+          japanese ? 'アプリアイコン' : 'App icon',
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        subtitle: Text(
+          japanese ? 'SAKE MIKKEに変更' : 'Switch to SAKE MIKKE',
+          style: const TextStyle(color: Colors.white70, fontSize: 13),
+        ),
+        trailing: _isLauncherIconChanging
+            ? const SizedBox.square(
+                dimension: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.white70,
+                ),
+              )
+            : const Icon(Icons.chevron_right, color: Colors.white70),
+        onTap: _isProcessing || _isLauncherIconChanging
+            ? null
+            : _changeLauncherIcon,
+      ),
+    );
+  }
+
   Widget _buildAvatarPreview(String? iconUrl) {
     Widget placeholder() {
       return Container(
@@ -669,6 +730,10 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                     ],
                   ),
                 ),
+                if (_showLauncherIconChange) ...[
+                  const SizedBox(height: 24),
+                  _buildLauncherIconCard(context),
+                ],
                 const SizedBox(height: 24),
                 Container(
                   width: double.infinity,

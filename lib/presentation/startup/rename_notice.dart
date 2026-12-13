@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../common/constants/storage_keys.dart';
 import '../../infrastructure/local_database/shared_key.dart';
+import '../../common/services/launcher_icon.dart';
 
 const _pendingKey = 'sake_mikke_rename_pending_v1';
 
@@ -32,7 +33,8 @@ Future<void> showRenameNoticeIfNeeded(
   if (prefs.getBool(_pendingKey) != true) return;
   await WidgetsBinding.instance.endOfFrame;
   if (!context.mounted) return;
-  final dismissed = showDialog<void>(
+  final navigator = Navigator.of(context, rootNavigator: true);
+  final route = DialogRoute<bool>(
     context: context,
     barrierDismissible: false,
     builder: (context) => PopScope(
@@ -83,15 +85,19 @@ Future<void> showRenameNoticeIfNeeded(
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () => Navigator.of(context).pop(true),
             child: const Text('OK'),
           ),
         ],
       ),
     ),
   );
+  final dismissed = navigator.push(route);
   await prefs.setBool(_pendingKey, false);
-  await dismissed;
+  if (await dismissed == true) {
+    await route.completed;
+    if (context.mounted) await LauncherIcon.useSakeMikke(context);
+  }
 }
 
 class _RenameIcon extends StatelessWidget {

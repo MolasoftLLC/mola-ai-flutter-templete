@@ -1,6 +1,7 @@
 import 'package:mola_gemini_flutter_template/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola_gemini_flutter_template/presentation/startup/rename_notice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -29,6 +30,24 @@ void main() {
     if (find.text(title).evaluate().isEmpty) await result;
   }
 
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const iconChannel = MethodChannel('sake_mikke/launcher_icon');
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  final iconCalls = <String>[];
+
+  setUp(() {
+    iconCalls.clear();
+    messenger.setMockMethodCallHandler(iconChannel, (call) async {
+      iconCalls.add(call.method);
+      return null;
+    });
+  });
+
+  tearDown(() {
+    messenger.setMockMethodCallHandler(iconChannel, null);
+  });
+
   for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
     testWidgets('$platform 旧版からの更新時のみ確定文面を表示し、OKで閉じる', (tester) async {
       debugDefaultTargetPlatformOverride = platform;
@@ -50,16 +69,35 @@ void main() {
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
         expect(find.text(title), findsOneWidget);
+        expect(iconCalls, isEmpty);
         await tester.tap(find.text('OK'));
         await tester.pumpAndSettle();
         expect(find.text(title), findsNothing);
+        expect(iconCalls, ['useSakeMikke']);
         await launch(tester);
         expect(find.text(title), findsNothing);
+        expect(iconCalls, ['useSakeMikke']);
       } finally {
         debugDefaultTargetPlatformOverride = null;
       }
     });
   }
+
+  testWidgets('切り替え失敗時はアカウント設定からの再試行を案内する', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    try {
+      messenger.setMockMethodCallHandler(iconChannel, (_) async {
+        throw PlatformException(code: 'ICON_CHANGE_FAILED');
+      });
+      SharedPreferences.setMockInitialValues({'onboarding_completed': true});
+      await launch(tester);
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('アカウント設定から再試行'), findsOneWidget);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
 
   testWidgets('新規は初期設定や分析の記録が作られた後も表示しない', (tester) async {
     SharedPreferences.setMockInitialValues({});
