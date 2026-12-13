@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../domain/eintities/sake_label_scan.dart';
-import '../menu_search/widgets/menu_photo_style.dart';
+import 'bulk_scan_style.dart';
 
 /// Keeps the confirmation action below the bottle, readable and independently
 /// tappable while another photo is being analyzed.
@@ -53,7 +53,7 @@ class BulkLabelCandidates extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: MenuPhotoStyle.ink,
+                            color: BulkScanStyle.ink,
                             fontSize: 14,
                             height: 1.35,
                             fontWeight: FontWeight.bold,
@@ -66,7 +66,7 @@ class BulkLabelCandidates extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 12,
-                          color: MenuPhotoStyle.ink,
+                          color: BulkScanStyle.ink,
                         ),
                       ),
                       const Spacer(),
@@ -76,8 +76,8 @@ class BulkLabelCandidates extends StatelessWidget {
                         style: FilledButton.styleFrom(
                           minimumSize: const Size.fromHeight(44),
                           padding: const EdgeInsets.symmetric(horizontal: 8),
-                          backgroundColor: MenuPhotoStyle.yellow,
-                          foregroundColor: MenuPhotoStyle.ink,
+                          backgroundColor: BulkScanStyle.ink,
+                          foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
