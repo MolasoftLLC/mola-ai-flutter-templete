@@ -76,8 +76,8 @@ class BulkLabelCandidates extends StatelessWidget {
                         style: FilledButton.styleFrom(
                           minimumSize: const Size.fromHeight(44),
                           padding: const EdgeInsets.symmetric(horizontal: 8),
-                          backgroundColor: BulkScanStyle.ink,
-                          foregroundColor: Colors.white,
+                          backgroundColor: BulkScanStyle.accent,
+                          foregroundColor: BulkScanStyle.ink,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),

@@ -19,6 +19,7 @@ import '../../domain/repository/saved_sake_sync_repository.dart';
 import '../../domain/services/sake_scan_services.dart';
 import '../../domain/services/bulk_label_analysis.dart';
 import 'bulk_scan_style.dart';
+import '../menu_search/widgets/menu_photo_style.dart';
 import 'bulk_label_job_card.dart';
 import '../sake_map/sake_master_detail_page.dart';
 import 'bulk_label_candidates.dart';
@@ -494,25 +495,13 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
           '混み合っています。後で再試行してください。',
           'Busy. Please retry later.',
         ),
-        _ => _t(
-          context,
-          '解析できませんでした。',
-          'Could not analyze this photo.',
-        ),
+        _ => _t(context, '解析できませんでした。', 'Could not analyze this photo.'),
       };
     }
     if (error is StateError && error.message == 'Not sake') {
-      return _t(
-        context,
-        '日本酒ではありません。',
-        'This is not sake.',
-      );
+      return _t(context, '日本酒ではありません。', 'This is not sake.');
     }
-    return _t(
-      context,
-      '解析できませんでした。',
-      'Could not analyze this photo.',
-    );
+    return _t(context, '解析できませんでした。', 'Could not analyze this photo.');
   }
 
   void _openDetails(Sake sake) {
@@ -582,23 +571,16 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
           onSurface: BulkScanStyle.ink,
         ),
         progressIndicatorTheme: const ProgressIndicatorThemeData(
-          color: BulkScanStyle.ink,
+          color: BulkScanStyle.accent,
         ),
       ),
       child: PopScope(
         canPop: !busy,
         child: Scaffold(
-          backgroundColor: Colors.white,
-          appBar: AppBar(
-            backgroundColor: Colors.white,
-            surfaceTintColor: Colors.transparent,
-            foregroundColor: BulkScanStyle.ink,
-            elevation: 0,
-            centerTitle: true,
-            title: Text(
-              _t(context, '一括解析', 'Batch scan'),
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-            ),
+          backgroundColor: BulkScanStyle.canvas,
+          appBar: MenuPhotoStyle.appBar(
+            _t(context, '一括解析', 'Batch scan'),
+            onBack: () => Navigator.of(context).maybePop(),
           ),
           body: _loading
               ? const Center(child: CircularProgressIndicator())
@@ -610,7 +592,7 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
                       'アカウントが変わりました。画面を開き直してください。',
                       'Your account changed. Reopen this screen.',
                     ),
-                    style: const TextStyle(color: BulkScanStyle.ink),
+                    style: const TextStyle(color: Colors.white),
                   ),
                 )
               : ListView(
@@ -621,19 +603,26 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
                         padding: const EdgeInsets.only(bottom: 16),
                         child: Text(
                           _error!,
-                          style: const TextStyle(color: BulkScanStyle.ink),
+                          style: const TextStyle(color: Colors.white),
                         ),
                       ),
                     if (batch == null) ...[
-                      BulkLabelRequirements(
-                        imageCount: _photos.length,
-                        place: _place,
-                        agreed: _agreed,
-                        busy: busy,
-                        onPick: _pick,
-                        onPlace: _selectPlace,
-                        onAgree: (v) => setState(() => _agreed = v),
-                        onStart: _start,
+                      Material(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: BulkLabelRequirements(
+                            imageCount: _photos.length,
+                            place: _place,
+                            agreed: _agreed,
+                            busy: busy,
+                            onPick: _pick,
+                            onPlace: _selectPlace,
+                            onAgree: (v) => setState(() => _agreed = v),
+                            onStart: _start,
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 16),
                       if (_photos.isNotEmpty)
@@ -680,7 +669,7 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
                       Text(
                         batch.place.displayName,
                         style: const TextStyle(
-                          color: BulkScanStyle.ink,
+                          color: Colors.white,
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
@@ -707,7 +696,7 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
                               ? null
                               : batch.requestStop,
                           style: TextButton.styleFrom(
-                            foregroundColor: BulkScanStyle.ink,
+                            foregroundColor: Colors.white,
                           ),
                           child: Text(
                             _t(
@@ -738,7 +727,7 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
                         OutlinedButton(
                           onPressed: () => _run(() async {}),
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: BulkScanStyle.ink,
+                            foregroundColor: Colors.white,
                           ),
                           child: Text(
                             _t(context, '酒印を見る', 'Collect your stamps'),
@@ -753,7 +742,7 @@ class _BulkLabelPageState extends State<BulkLabelPage> {
                         OutlinedButton(
                           onPressed: _newBatch,
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: BulkScanStyle.ink,
+                            foregroundColor: Colors.white,
                           ),
                           child: Text(
                             _t(context, '新しい解析', 'Start another batch'),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:mola_gemini_flutter_template/presentation/menu_search/widgets/menu_photo_style.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mola_gemini_flutter_template/l10n/generated/app_localizations.dart';
 import 'package:mola_gemini_flutter_template/domain/eintities/response/sake_menu_recognition_response/sake_menu_recognition_response.dart';
@@ -72,6 +73,14 @@ void main() {
           await t.tap(find.byKey(const Key('bulk-publication-agreement')));
           await t.pumpAndSettle();
           expect(start().onPressed, isNotNull);
+          expect(
+            start().style!.backgroundColor!.resolve({}),
+            MenuPhotoStyle.yellow,
+          );
+          expect(
+            start().style!.foregroundColor!.resolve({}),
+            MenuPhotoStyle.ink,
+          );
           await t.ensureVisible(find.byKey(const Key('bulk-start')));
           await t.tap(find.byKey(const Key('bulk-start')));
           expect(calls, 1);

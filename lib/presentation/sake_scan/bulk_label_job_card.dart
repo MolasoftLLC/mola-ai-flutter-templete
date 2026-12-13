@@ -35,7 +35,7 @@ class BulkLabelJobCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: BulkScanStyle.card,
         border: Border.all(color: BulkScanStyle.line),
         borderRadius: BorderRadius.circular(14),
       ),
@@ -69,7 +69,7 @@ class BulkLabelJobCard extends StatelessWidget {
                 maxLines: finished ? 2 : 3,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  color: BulkScanStyle.ink,
+                  color: Colors.white,
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                 ),
@@ -121,6 +121,7 @@ class BulkLabelJobCard extends StatelessWidget {
               ),
             if (onReplacePhoto != null)
               TextButton(
+                style: TextButton.styleFrom(foregroundColor: Colors.white),
                 onPressed: onReplacePhoto,
                 child: Text(_t(context, '写真を変更', 'Change photo')),
               ),
