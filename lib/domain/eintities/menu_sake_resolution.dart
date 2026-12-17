@@ -71,12 +71,14 @@ class MenuSakeResolution {
     );
   }
 
-  MenuSakeCandidate? get suggestedCandidate =>
-      candidates.firstOrNull ?? alternatives.firstOrNull;
+  // Same-brand alternatives are shown for an explicit choice.
+  MenuSakeCandidate? get suggestedCandidate => candidates.firstOrNull;
 
   SakeTasteProfileDetails? get suggestedTasteProfile {
     final candidate = suggestedCandidate;
-    return candidate == null ? fallbackTasteProfile : candidate.tasteProfile;
+    return candidate == null
+        ? (alternatives.isEmpty ? fallbackTasteProfile : null)
+        : candidate.tasteProfile;
   }
 
   final String inputName;

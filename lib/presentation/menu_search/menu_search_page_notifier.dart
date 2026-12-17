@@ -752,11 +752,14 @@ class MenuSearchPageNotifier extends StateNotifier<MenuSearchPageState>
       final known = <Sake>[];
       final unresolved = <Sake>[];
       for (final source in extractedSakes) {
+        final rowKey = menuRowKey(source.name, source.type);
+        if (_selectedMenuNames.contains(rowKey)) {
+          ready.add(source);
+          continue;
+        }
         final resolution = resolutions
             .where(
-              (item) =>
-                  item.inputName == source.name &&
-                  item.inputType == source.type,
+              (item) => menuRowKey(item.inputName, item.inputType) == rowKey,
             )
             .firstOrNull;
         final suggestion = resolution?.suggestedCandidate;

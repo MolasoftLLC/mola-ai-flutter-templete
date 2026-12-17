@@ -62,7 +62,6 @@ void main() {
                 hasFailed: false,
                 isFavorited: false,
                 isSaved: false,
-                isLoading: false,
                 matchPercent: selected.sake.sakeId == 1 ? 76 : 58,
                 isUnverified: false,
                 candidates: candidates,

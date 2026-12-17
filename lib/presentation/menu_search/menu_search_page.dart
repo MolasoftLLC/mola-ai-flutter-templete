@@ -428,18 +428,30 @@ class _MenuSearchPageState extends State<MenuSearchPage> {
                                     ),
                                   );
                                 },
-                                onScanLabel: () => Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) => SakeScanPage.wrapped(),
-                                  ),
-                                ),
+                                onScanLabel: () async {
+                                  final selected = await Navigator.of(context)
+                                      .push<Sake>(
+                                        MaterialPageRoute<Sake>(
+                                          builder: (_) => SakeScanPage.wrapped(
+                                            selectProductOnly: true,
+                                          ),
+                                        ),
+                                      );
+                                  if (!context.mounted ||
+                                      (selected?.sakeId ?? 0) <= 0) {
+                                    return;
+                                  }
+                                  notifier.selectMenuCandidate(
+                                    rowKey,
+                                    MenuSakeCandidate(sake: selected!),
+                                  );
+                                },
                                 sake: sake,
                                 detailedSake: detailedSake,
                                 hasDetails: hasDetails,
                                 isItemLoading: isItemLoading,
                                 hasFailed: hasFailed,
                                 isFavorited: isFavorited,
-                                isLoading: isLoading,
                                 matchPercent: matchPercent,
                                 tasteProfile: tasteProfiles[rowKey],
                                 isUnverified: unverifiedNames.contains(rowKey),

@@ -21,7 +21,7 @@ void main() {
     });
     expect(result.candidates, isEmpty);
     expect(result.fallback?.name, '阿櫻 特別純米');
-    expect(result.suggestedCandidate?.sake.sakeId, 7921);
+    expect(result.suggestedCandidate, isNull);
     expect(result.alternatives.single.sake.sakeId, 7921);
   });
 
@@ -62,7 +62,7 @@ void main() {
         },
       },
     });
-    expect(result.suggestedCandidate?.sake.sakeId, 18);
+    expect(result.suggestedCandidate, isNull);
     expect(result.fallbackTasteProfile, isNotNull);
     expect(result.suggestedTasteProfile, isNull);
   });

@@ -50,7 +50,6 @@ class MenuHistorySakeTile extends StatelessWidget {
       hasFailed: !hasDetails,
       isFavorited: isFavorited,
       isSaved: isSaved,
-      isLoading: false,
       matchPercent: sake.matchPercent,
       tasteProfile: sake.tasteProfile,
       isUnverified: false,

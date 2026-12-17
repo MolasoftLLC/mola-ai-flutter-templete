@@ -23,6 +23,46 @@ void main() {
       true,
     );
   });
+  testWidgets('未確定行のカメラ操作は解析中も後も使える', (tester) async {
+    var scans = 0;
+    Widget app(bool loading) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('ja'),
+      home: Scaffold(
+        body: SakeResultTile(
+          dark: true,
+          sake: const Sake(name: '秋鹿', type: '純米 しぼりたて 無濾過生'),
+          detailedSake: null,
+          hasDetails: false,
+          isItemLoading: loading,
+          hasFailed: !loading,
+          isFavorited: false,
+          isSaved: false,
+          matchPercent: null,
+          isUnverified: false,
+          candidates: const [],
+          onCandidateSelected: (_) {},
+          onOpenDetails: null,
+          onScanLabel: () => scans++,
+          onSearchByName: () {},
+          onToggleFavorite: () async {},
+          onSave: () async => false,
+          buildInfoRow: (_, value, _) => Text(value),
+          buildTypesRow: (types) => Text(types.join(',')),
+        ),
+      ),
+    );
+    await tester.pumpWidget(app(true));
+    await tester.tap(find.text('ラベルを撮影して確認'));
+    expect(scans, 1);
+    await tester.pumpWidget(app(false));
+    await tester.tap(find.text('ラベルを撮影して確認'));
+    expect(scans, 2);
+    expect(find.byIcon(Icons.error_outline).hitTestable(), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'researched product and master both offer details without discovery jargon',
     (tester) async {
@@ -47,7 +87,6 @@ void main() {
               hasFailed: false,
               isFavorited: false,
               isSaved: false,
-              isLoading: false,
               matchPercent: null,
               isUnverified: !master,
               candidates: const [],

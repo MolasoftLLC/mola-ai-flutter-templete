@@ -31,7 +31,6 @@ class SakeResultTile extends StatefulWidget {
     required this.hasFailed,
     required this.isFavorited,
     required this.isSaved,
-    required this.isLoading,
     required this.matchPercent,
     this.tasteProfile,
     this.dark = false,
@@ -61,7 +60,6 @@ class SakeResultTile extends StatefulWidget {
   final bool hasFailed;
   final bool isFavorited;
   final bool isSaved;
-  final bool isLoading;
   final int? matchPercent;
   final SakeTasteProfileDetails? tasteProfile;
   final bool isUnverified;
@@ -211,21 +209,13 @@ class _SakeResultTileState extends State<SakeResultTile> {
               ),
             ],
           )
-        : widget.candidates.isNotEmpty
-        ? const SizedBox.shrink()
-        : !widget.hasFailed
-        ? SizedBox(
+        : !widget.isItemLoading || widget.candidates.isNotEmpty
+        ? null
+        : SizedBox(
             width: 20,
             height: 20,
             child: CircularProgressIndicator(strokeWidth: 2, color: _ink),
-          )
-        : widget.isLoading
-        ? SizedBox(
-            width: 20,
-            height: 20,
-            child: CircularProgressIndicator(strokeWidth: 2, color: _ink),
-          )
-        : Icon(Icons.error_outline, color: _error);
+          );
 
     return PageStorage(
       bucket: _storageBucket,
@@ -388,7 +378,9 @@ class _SakeResultTileState extends State<SakeResultTile> {
                                   horizontal: 20,
                                 ),
                                 child: Text(
-                                  context.sakeText('候補から変更できます'),
+                                  (widget.detailedSake?.sakeId ?? 0) > 0
+                                      ? context.sakeText('候補から変更できます')
+                                      : context.l10n.whichSakeCandidate,
                                   style: const TextStyle(
                                     color: Color(0xFF143861),
                                     fontWeight: FontWeight.bold,
@@ -459,44 +451,32 @@ class _SakeResultTileState extends State<SakeResultTile> {
                           label: context.sakeText('名前で探して選ぶ'),
                         ),
                       ),
-                    if (!widget.isItemLoading &&
-                        (widget.detailedSake?.sakeId ?? 0) <= 0 &&
-                        widget.candidates.isEmpty &&
-                        widget.onScanLabel != null &&
-                        widget.detailedSake == null)
+                    if ((widget.detailedSake?.sakeId ?? 0) <= 0 &&
+                        widget.onScanLabel != null) ...[
+                      if (widget.hasFailed && widget.candidates.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Text(
+                            context.sakeText('この情報だけでは商品を特定できませんでした'),
+                            style: TextStyle(color: _muted),
+                          ),
+                        ),
+                      MenuActionButton(
+                        dark: widget.dark,
+                        onPressed: widget.onScanLabel!,
+                        icon: Icons.camera_alt_outlined,
+                        label: context.sakeText('ラベルを撮影して確認'),
+                      ),
+                    ],
+                    if (actions != null)
                       Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              widget.onDiscover != null
-                                  ? context.sakeText('AIが追加候補を見つけました')
-                                  : context.sakeText('この情報だけでは商品を特定できませんでした'),
-                              style: TextStyle(color: _ink),
-                            ),
-                            if (widget.onDiscover != null)
-                              FilledButton.icon(
-                                onPressed: widget.onDiscover,
-                                icon: const Icon(Icons.add),
-                                label: Text(context.sakeText('新発見のお酒を確認')),
-                              ),
-                            OutlinedButton.icon(
-                              onPressed: widget.onScanLabel,
-                              icon: const Icon(Icons.camera_alt_outlined),
-                              label: Text(context.sakeText('ラベルを撮影して確認')),
-                            ),
-                          ],
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: actions,
                         ),
                       ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 16),
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: actions,
-                      ),
-                    ),
-                    const SizedBox(height: 64),
+                    if (widget.hasDetails) const SizedBox(height: 12),
                   ],
                 ),
                 showTrailingIcon: false,

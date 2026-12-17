@@ -47,18 +47,21 @@ class SakeScanPage extends StatefulWidget {
     this.initialFrontImage,
     this.initialBackImage,
     this.reassignTarget,
+    this.selectProductOnly = false,
   });
 
   final bool startWithGallery;
   final File? initialFrontImage;
   final File? initialBackImage;
   final Sake? reassignTarget;
+  final bool selectProductOnly;
 
   static Widget wrapped({
     bool startWithGallery = false,
     File? initialFrontImage,
     File? initialBackImage,
     Sake? reassignTarget,
+    bool selectProductOnly = false,
   }) {
     return Builder(
       builder: (context) {
@@ -80,6 +83,7 @@ class SakeScanPage extends StatefulWidget {
             initialFrontImage: initialFrontImage,
             initialBackImage: initialBackImage,
             reassignTarget: reassignTarget,
+            selectProductOnly: selectProductOnly,
           ),
         );
       },
@@ -638,7 +642,9 @@ class _SakeScanPageState extends State<SakeScanPage>
     context.read<SakeScanNotifier>().cancelDiagnostics(
       AnalysisReason.userCancel,
     );
-    Navigator.of(context).maybePop<Sake>(state.savedSake ?? state.sake);
+    Navigator.of(context).maybePop<Sake>(
+      widget.selectProductOnly ? null : state.savedSake ?? state.sake,
+    );
   }
 
   void _resetAnalysisRecordDraft() {
@@ -671,6 +677,16 @@ class _SakeScanPageState extends State<SakeScanPage>
 
   Future<void> _startCandidateAnalysis() async {
     final notifier = context.read<SakeScanNotifier>();
+    if (widget.selectProductOnly) {
+      final candidate = context.read<SakeScanState>().selectedCandidate;
+      if (candidate == null ||
+          !candidate.isRegisteredProduct ||
+          candidate.isExplicitlyNonSake) {
+        return;
+      }
+      Navigator.of(context).pop<Sake>(candidate.toSake());
+      return;
+    }
     // 候補確定後も記録画面に留まり、感想と公開設定を確認してから進む。
     await notifier.confirmCandidate();
   }
@@ -1182,7 +1198,8 @@ class _SakeScanPageState extends State<SakeScanPage>
                 ),
               ),
               if (state.status == SakeScanViewStatus.frontScanning &&
-                  widget.reassignTarget == null)
+                  widget.reassignTarget == null &&
+                  !widget.selectProductOnly)
                 Positioned(
                   top: 8,
                   right: 8,
@@ -1603,7 +1620,11 @@ class _SakeScanPageState extends State<SakeScanPage>
             ),
             const SizedBox(height: 14),
             FilledButton.icon(
-              onPressed: state.isSubmitting
+              onPressed:
+                  state.isSubmitting ||
+                      (widget.selectProductOnly &&
+                          (!candidate.isRegisteredProduct ||
+                              candidate.isExplicitlyNonSake))
                   ? null
                   : () {
                       unawaited(HapticFeedback.selectionClick());
